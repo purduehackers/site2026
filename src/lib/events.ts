@@ -175,39 +175,3 @@ export const eventDate = {
   long: (iso: string) =>
     part(iso, { weekday: 'long', month: 'long', day: 'numeric' }),
 };
-
-/**
- * The month containing `now`, Eastern time, as a Sunday-first grid: leading
- * blanks, then each day with the kinds of events that start on it.
- */
-export function calendarMonth(events: SiteEvent[], now = Date.now()) {
-  const iso = new Date(now).toISOString();
-  const [month, year] = part(iso, { month: 'numeric', year: 'numeric' })
-    .split('/')
-    .map(Number);
-  const today = Number(part(iso, { day: 'numeric' }));
-  // Weekday names of a date-only value don't depend on the time zone.
-  const blanks = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
-  const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
-  const days = Array.from({ length }, (_, i) => ({
-    day: i + 1,
-    today: i + 1 === today,
-    kinds: [] as EventKind[],
-  }));
-  for (const event of events) {
-    const [m, d, y] = part(event.start, {
-      month: 'numeric',
-      day: 'numeric',
-      year: 'numeric',
-    })
-      .split('/')
-      .map(Number);
-    const slot = y === year && m === month ? days[d - 1] : undefined;
-    if (slot && !slot.kinds.includes(event.kind)) slot.kinds.push(event.kind);
-  }
-  return {
-    label: part(iso, { month: 'long', year: 'numeric' }),
-    blanks,
-    days,
-  };
-}

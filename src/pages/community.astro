@@ -5,9 +5,7 @@ import Scene from '../components/Scene.astro';
 import Exhibit from '../components/Exhibit.astro';
 import DitherFilters from '../components/DitherFilters.astro';
 import ShipCard from '../components/ShipCard.astro';
-import RemoteImage from '../components/RemoteImage.astro';
 import DitherButton from '../components/ph/DitherButton.astro';
-import Button from '../components/ph/Button.astro';
 import Link from '../components/ph/Link.astro';
 import RevealRow from '../components/ph/RevealRow.astro';
 import LightningText from '../components/ph/LightningText.astro';
@@ -65,15 +63,35 @@ const artifacts = [
 ];
 
 const sites = [
-  ['ships', 'Projects people finished, newest first', 'https://ships.purduehackers.com/'],
+  [
+    'ships',
+    'Projects people finished, newest first',
+    'https://ships.purduehackers.com/',
+  ],
   ['blog', 'How things got made', 'https://blog.purduehackers.com/'],
   ['events', 'Every event, with photos', 'https://events.purduehackers.com/'],
   ['ring', 'A webring of member sites', 'https://ring.purduehackers.com/'],
-  ['shelter', 'Projects looking for a new maintainer', 'https://shelter.purduehackers.com/'],
-  ['evergreen', 'How we run things, written down', 'https://evergreen.purduehackers.com/'],
-  ['github', 'Nearly all of it is open source', 'https://github.com/purduehackers'],
+  [
+    'shelter',
+    'Projects looking for a new maintainer',
+    'https://shelter.purduehackers.com/',
+  ],
+  [
+    'evergreen',
+    'How we run things, written down',
+    'https://evergreen.purduehackers.com/',
+  ],
+  [
+    'github',
+    'Nearly all of it is open source',
+    'https://github.com/purduehackers',
+  ],
   ['merch', 'The boutique and the archive', 'https://merch.purduehackers.com/'],
-  ['ask', 'Ask a question about Purdue Hackers', 'https://ask.purduehackers.com/'],
+  [
+    'ask',
+    'Ask a question about Purdue Hackers',
+    'https://ask.purduehackers.com/',
+  ],
 ] as const;
 ---
 
@@ -102,13 +120,10 @@ const sites = [
       <DitherButton href={DISCORD_URL} target="_blank" rel="noopener" cols={10}
         >join the discord</DitherButton
       >
-      <Button href="#artifacts" variant="outline" size="lg" iconEnd="arrow-down"
-        >artifacts</Button
-      >
 
-      <div slot="aside" class="live">
-        {
-          ship && (
+      {
+        ship && (
+          <div slot="aside" class="live">
             <a
               class="live__card photo-collage__card--ships"
               href="https://ships.purduehackers.com/"
@@ -119,28 +134,9 @@ const sites = [
               <ShipCard ship={ship} />
               <span class="live__plate">Latest in #ship</span>
             </a>
-          )
-        }
-        {
-          post && (
-            <a
-              class="live__card live__card--post"
-              href={post.link}
-              target="_blank"
-              rel="noopener"
-            >
-              <RemoteImage
-                src={post.ogImage}
-                alt={post.title}
-                width={640}
-                height={336}
-                loading="eager"
-              />
-              <span class="live__plate">Latest on the blog</span>
-            </a>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
     </PageHero>
 
     <section class="discord">
@@ -154,6 +150,13 @@ const sites = [
           are for Purdue students and longstanding members.
           <Link href="/hack-night">Meet us in person</Link>
         </p>
+        {
+          post && (
+            <p class="discord__post">
+              From the blog: <Link href={post.link}>{post.title}</Link>
+            </p>
+          )
+        }
       </div>
     </section>
 
@@ -249,10 +252,6 @@ const sites = [
     box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
     transition: rotate 0.3s cubic-bezier(0.2, 0, 0, 1);
   }
-  .live__card--post {
-    rotate: 1.5deg;
-    margin-left: 2.5rem;
-  }
   .live__card:hover,
   .live__card:focus-visible {
     rotate: 0deg;
@@ -275,9 +274,6 @@ const sites = [
     .live {
       justify-self: start;
     }
-    .live__card--post {
-      margin-left: 0;
-    }
   }
 
   .discord {
@@ -293,6 +289,9 @@ const sites = [
     .discord__grid {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     }
+  }
+  .discord__post {
+    grid-column: 1 / -1;
   }
   .discord__line {
     font-size: clamp(1.3rem, 2.6vw, 2rem);

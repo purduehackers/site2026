@@ -9,12 +9,10 @@ import Button from '../components/ph/Button.astro';
 import Link from '../components/ph/Link.astro';
 import EventCard from '../components/ph/EventCard.astro';
 import SegmentedToggle from '../components/ph/SegmentedToggle.astro';
-import Marquee from '../components/ph/Marquee.astro';
 import { getImage } from 'astro:assets';
 import { LWSS } from '../constants/gliderGrid';
 import {
   KIND_CATEGORY,
-  calendarMonth,
   eventDate,
   getEventPhotos,
   getEvents,
@@ -29,7 +27,6 @@ import sighorse from '../assets/sites/sighorse-table.webp';
 const events = await getEvents();
 const { upcoming, past } = splitEvents(events ?? []);
 const recent = past.slice(0, 12);
-const month = calendarMonth(events ?? []);
 const waveforumAhead = Date.now() < Date.parse('2026-12-06T05:00:00Z');
 
 // Each card gets the event's first photo, like events.purduehackers.com.
@@ -117,7 +114,7 @@ const words = [
       >
     </PageHero>
 
-    <Scene title="What the words mean" class="words-scene">
+    <Scene title="Workshops, Sessions and Circles" class="words-scene">
       <dl class="words">
         {
           words.map((word, i) => (
@@ -134,8 +131,7 @@ const words = [
 
     <Scene title="On the calendar" id="calendar">
       <Fragment slot="lede">
-        Live from <Link href={EVENTS_URL}>events.purduehackers.com</Link>.
-        Times are Eastern.
+        Times are Eastern. <Link href={EVENTS_URL}>Full event calendar</Link>
       </Fragment>
       {
         events && upcoming.length + recent.length > 0 ? (
@@ -155,12 +151,16 @@ const words = [
                   </ol>
                 </section>
               )}
+              {waveforumAhead && (
+                <p class="cal__also">
+                  Next show: <Link href="/shows#waveforum">waveforum</Link>,
+                  December 5 at 7 PM.
+                </p>
+              )}
               {recent.length > 0 && (
-                <section class="cal__group" aria-labelledby="cal-past">
+                <details class="cal__group cal__archive">
+                  <summary class="cal__label">Recent events</summary>
                   <div class="cal__past-head">
-                    <h3 class="cal__label" id="cal-past">
-                      Recently
-                    </h3>
                     <SegmentedToggle
                       name="kind"
                       label="Filter recent events"
@@ -184,55 +184,15 @@ const words = [
                       </ol>
                     </div>
                   ))}
-                </section>
+                </details>
               )}
             </div>
-            <aside class="cal__side" aria-label="This month">
-              <div class="month" aria-hidden="true">
-                <p class="month__label">{month.label}</p>
-                <ol class="month__grid">
-                  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => (
-                    <li class="month__dow">{d}</li>
-                  ))}
-                  {Array.from({ length: month.blanks }, () => (
-                    <li />
-                  ))}
-                  {month.days.map((d) => (
-                    <li
-                      class:list={['month__day', d.today && 'is-today']}
-                      data-kind={d.kinds[0]}
-                    >
-                      {d.day}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <ul class="legend">
-                <li data-kind="hack-night">Hack Night</li>
-                <li data-kind="workshop">Workshop</li>
-                <li data-kind="special">Guests and the rest</li>
-              </ul>
-              {waveforumAhead && (
-                <p class="cal__also">
-                  Also ahead: <Link href="/shows#waveforum">waveforum</Link>,
-                  the next show, December 5 at 7 PM.
-                </p>
-              )}
-              <DitherButton
-                href={EVENTS_URL}
-                target="_blank"
-                rel="noopener"
-                cols={10}
-              >
-                full calendar
-              </DitherButton>
-            </aside>
           </div>
         ) : (
           <p class="cal__empty">
             {events
               ? 'Nothing is listed right now.'
-              : 'The events feed did not answer just now, and we would rather show nothing than guess.'}{' '}
+              : 'The event calendar is temporarily unavailable.'}{' '}
             Everything lives on <Link href={EVENTS_URL}>the events site</Link>.
             Hack Night is usually Fridays at 8 PM in the HIVE.
           </p>
@@ -240,7 +200,7 @@ const words = [
       }
     </Scene>
 
-    <Scene title="Winter and summer programs">
+    <Scene title="Seasonal projects">
       <div class="long">
         <Exhibit
           photos={[
@@ -283,15 +243,6 @@ const words = [
         </div>
       </div>
     </Scene>
-
-    <a class="shows-strip" href="/shows" aria-label="The Shows">
-      <Marquee
-        text="waveforum ✷ BENTO ✷ spill ≋ ✷ BURST ✷"
-        class="ph-headline"
-        duration="70s"
-      />
-      <span class="mono">The shows →</span>
-    </a>
   </main>
 </BaseLayout>
 
@@ -359,25 +310,22 @@ const words = [
     line-height: 1.45;
   }
 
-  /* ── calendar: timeline on the left, the month on the right ── */
   .cal {
     display: grid;
-    gap: 3rem clamp(2.5rem, 6vw, 6rem);
-    align-items: start;
-  }
-  @media (min-width: 1024px) {
-    .cal {
-      grid-template-columns: minmax(0, 1fr) 19rem;
-    }
-    .cal__side {
-      position: sticky;
-      top: 6rem;
-    }
+    gap: 1.5rem;
+    max-width: 48rem;
   }
   .cal__main {
     display: grid;
-    gap: 3rem;
-    max-width: 44rem;
+    gap: 1.75rem;
+  }
+  .cal__archive summary {
+    cursor: pointer;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--border);
+  }
+  .cal__past-head {
+    margin-top: 0.75rem;
   }
   .cal__label {
     font-family: var(--ph-font-mono);
@@ -460,77 +408,6 @@ const words = [
     }
   }
 
-  .cal__side {
-    display: grid;
-    gap: 1.5rem;
-    justify-items: start;
-  }
-  .month {
-    width: 100%;
-    max-width: 19rem;
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-  }
-  .month__label {
-    margin-bottom: 1rem;
-    font-family: var(--ph-font-pixel);
-    font-size: 1.5rem;
-    line-height: 1;
-  }
-  .month__grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
-    font-family: var(--ph-font-mono);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-  }
-  .month__dow {
-    padding-bottom: 0.35rem;
-    color: var(--muted-foreground);
-  }
-  .month__day {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    color: var(--muted-foreground);
-  }
-  .month__day[data-kind] {
-    background: var(--kind);
-    color: var(--ph-black);
-  }
-  .month__day[data-kind='special'],
-  .month__day[data-kind='callout'],
-  .month__day[data-kind='other'] {
-    color: var(--ph-cream);
-  }
-  .month__day.is-today {
-    outline: 1px solid var(--foreground);
-    outline-offset: -1px;
-    color: var(--foreground);
-  }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
-    font-family: var(--ph-font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .legend li::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    background: var(--kind);
-  }
   .cal__also,
   .cal__empty {
     max-width: 40rem;
@@ -577,21 +454,5 @@ const words = [
     font-weight: 600;
     text-transform: uppercase;
     color: var(--foreground);
-  }
-  .shows-strip {
-    display: block;
-    padding-block: 3rem 3.5rem;
-    font-size: clamp(3rem, 9vw, 7rem);
-    line-height: 1.1;
-    transition: color 0.2s;
-  }
-  .shows-strip:hover,
-  .shows-strip:focus-visible {
-    color: var(--ph-yellow);
-  }
-  .shows-strip .mono {
-    display: block;
-    margin: 1.25rem 0 0 1.25rem;
-    font-size: 15px;
   }
 </style>

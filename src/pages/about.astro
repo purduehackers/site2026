@@ -6,7 +6,6 @@ import DitherButton from '../components/ph/DitherButton.astro';
 import Button from '../components/ph/Button.astro';
 import Link from '../components/ph/Link.astro';
 import RevealRow from '../components/ph/RevealRow.astro';
-import Marquee from '../components/ph/Marquee.astro';
 import { R_PENTOMINO } from '../constants/gliderGrid';
 import { CONTACT_EMAIL, DISCORD_URL } from '../data/site';
 import burst from '../assets/sites/burst-01.webp';
@@ -160,7 +159,7 @@ const answers = [
       </p>
     </PageHero>
 
-    <Scene title="Short answers">
+    <Scene title="Joining Purdue Hackers">
       <dl class="answers">
         {
           answers.map((item) => (
@@ -177,13 +176,7 @@ const answers = [
       </dl>
     </Scene>
 
-    <Marquee
-      text="make things ✷ share what you learn ✷ build together ✷"
-      class="creed ph-headline"
-      duration="90s"
-    />
-
-    <Scene title="How we got here">
+    <Scene title="Purdue Hackers history">
       <Fragment slot="lede">
         Most of it is written down on the <Link
           href="https://blog.purduehackers.com/">blog</Link
@@ -256,13 +249,6 @@ const answers = [
   .answers dd :global(a) {
     margin-left: 0.4rem;
     white-space: nowrap;
-  }
-  :global(.creed) {
-    padding-block: 2.5rem;
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    line-height: 1.1;
-    color: var(--ph-pink);
   }
   .rows {
     border-top: 1px solid var(--foreground);

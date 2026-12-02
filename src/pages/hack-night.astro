@@ -13,7 +13,6 @@ import EventCard from '../components/ph/EventCard.astro';
 import Callout from '../components/ph/Callout.astro';
 import NumberedList from '../components/ph/NumberedList.astro';
 import RevealRow from '../components/ph/RevealRow.astro';
-import Marquee from '../components/ph/Marquee.astro';
 import { PULSAR } from '../constants/gliderGrid';
 import {
   KIND_CATEGORY,
@@ -138,10 +137,10 @@ const jsonLd = next
     >
       <Fragment slot="title">Hack<br />Night</Fragment>
       <Fragment slot="lede">
-        Fridays, 8 PM, the HIVE. Free, all night, and
+        A weekly project night at the HIVE, Fridays at 8 PM. It’s free, and
         <span class="hl-yellow">anyone can come.</span>
       </Fragment>
-      <DitherButton href="#getting-there" cols={9}>get there</DitherButton>
+      <DitherButton href="#getting-there" cols={9}>directions</DitherButton>
       <Button href="#the-night" variant="outline" size="lg" iconEnd="arrow-down"
         >a typical night</Button
       >
@@ -154,30 +153,6 @@ const jsonLd = next
         {
           next ? (
             <>
-              <p
-                class="next__count ph-headline"
-                data-countdown
-                data-start={next.start}
-                data-end={next.end}
-                aria-hidden="true"
-              >
-                <>
-                  <span data-unit="days">--</span>
-                  <i>d</i>
-                </>
-                <>
-                  <span data-unit="hrs">--</span>
-                  <i>h</i>
-                </>
-                <>
-                  <span data-unit="min">--</span>
-                  <i>m</i>
-                </>
-                <>
-                  <span data-unit="sec">--</span>
-                  <i>s</i>
-                </>
-              </p>
               <EventCard
                 title={next.name}
                 href={next.url}
@@ -203,10 +178,10 @@ const jsonLd = next
       </div>
     </section>
 
-    <Scene title="A night, in five moves" id="the-night">
+    <Scene title="What happens at Hack Night?" id="the-night">
       <Fragment slot="lede">
-        The usual shape, not a schedule you owe anyone. Skip all of it and keep
-        hacking. It ends when the last person leaves.
+        Bring a project or start one here. Drop into whichever activities you
+        like. Hack Night ends when the last person leaves.
       </Fragment>
       <ol class="beats">
         {
@@ -243,10 +218,10 @@ const jsonLd = next
       <HackNightPhotos />
     </div>
 
-    <Scene title="BHEE 270/280" id="getting-there">
+    <Scene title="Getting to Hack Night" id="getting-there">
       <Fragment slot="lede">
-        The HIVE: second floor of Purdue’s electrical engineering building, on
-        Northwestern Avenue.
+        The HIVE (BHEE 270/280) is on the second floor of Purdue’s electrical
+        engineering building, on Northwestern Avenue.
       </Fragment>
       <div class="there">
         <NumberedList class="there__steps">
@@ -324,7 +299,7 @@ const jsonLd = next
       />
     </Scene>
 
-    <Scene title="How it got this way">
+    <Scene title="Hack Night history">
       <Fragment slot="lede"
         >Hack Night has been rebuilt a few times, in public.</Fragment
       >
@@ -344,11 +319,6 @@ const jsonLd = next
     </Scene>
 
     <section class="closer">
-      <Marquee
-        text="make things ✷ share what you learn ✷ build together ✷"
-        class="closer__marquee ph-headline"
-        duration="90s"
-      />
       <div class="wrap actions">
         <DitherButton
           href={DISCORD_URL}
@@ -364,33 +334,6 @@ const jsonLd = next
   </main>
 </BaseLayout>
 
-<script>
-  const count = document.querySelector<HTMLElement>('[data-countdown]');
-  if (count) {
-    const start = Date.parse(count.dataset.start!);
-    const end = Date.parse(count.dataset.end || '') || start + 6 * 3_600_000;
-    const tick = () => {
-      const left = start - Date.now();
-      if (left <= 0) {
-        count.textContent = Date.now() < end ? 'On right now' : 'Just ended';
-        return;
-      }
-      const s = Math.floor(left / 1000);
-      const values: Record<string, number> = {
-        days: Math.floor(s / 86400),
-        hrs: Math.floor(s / 3600) % 24,
-        min: Math.floor(s / 60) % 60,
-        sec: s % 60,
-      };
-      count.querySelectorAll<HTMLElement>('[data-unit]').forEach((el) => {
-        el.textContent = String(values[el.dataset.unit!]).padStart(2, '0');
-      });
-    };
-    tick();
-    setInterval(tick, 1000);
-  }
-</script>
-
 <style>
   .next {
     padding-block: 2rem;
@@ -403,22 +346,11 @@ const jsonLd = next
   }
   @media (min-width: 900px) {
     .next__grid {
-      grid-template-columns: auto minmax(0, 1fr) minmax(0, 26rem);
+      grid-template-columns: max-content minmax(0, 32rem);
     }
   }
   .next h2 {
     font-size: 13px;
-    color: var(--ph-yellow);
-  }
-  .next__count {
-    font-size: clamp(2.6rem, 7vw, 4.75rem);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .next__count i {
-    font-style: normal;
-    font-size: 0.4em;
-    margin: 0 0.45em 0 0.1em;
     color: var(--ph-yellow);
   }
   .next__none {
@@ -503,11 +435,5 @@ const jsonLd = next
 
   .closer {
     padding-block: 3.5rem 5rem;
-  }
-  .closer :global(.closer__marquee) {
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    line-height: 1.1;
-    margin-bottom: 2.5rem;
-    color: var(--ph-yellow);
   }
 </style>

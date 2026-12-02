@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Glider from '../components/GliderShader.astro';
 import { getPixelIndices } from '../utils/dither';
-import LogoGrid from '../components/LogoSoup';
-import sponsorLogos from '../data/sponsors.normalized.json';
 import PhotoCollageItems from '../components/PhotoCollageItems.astro';
 import HackNightPhotos from '../components/HackNightPhotos.astro';
 import Community from '../components/Community.astro';
@@ -23,7 +21,6 @@ const [latestShip, latestPost] = await Promise.all([
 ]);
 
 const buildPixels = getPixelIndices(50);
-const backPixels = getPixelIndices(40);
 const shouldEnablePixelCursor = true;
 ---
 
@@ -294,54 +291,11 @@ const shouldEnablePixelCursor = true;
           a <span class="highlight">young and ambitious builder</span> &mdash; and
           we're lucky to be backed by people and companies whose work we really admire.
         </p>
-        <p
-          class="font-inconsolata text-l md:text-xl font-semibold uppercase mx-auto text-center mb-8 md:mb-12"
-        >
-          <a
-            href="https://www.paulgraham.com/"
-            target="_blank"
-            class="font-inconsolata text-l md:text-xl font-semibold uppercase underline hover:text-[var(--color-secondary)] transition-colors duration-300 motion-reduce:transition-none"
-            >paul graham</a
-          >
-          *
-          <a
-            href="https://mitchellh.com/"
-            target="_blank"
-            class="font-inconsolata text-l md:text-xl font-semibold uppercase underline hover:text-[var(--color-secondary)] transition-colors duration-300 motion-reduce:transition-none"
-            >mitchell hashimoto</a
-          >
-        </p>
-        <LogoGrid logos={sponsorLogos} showGrid={false} />
-        <p
-          class="max-w-[32rem] font-polysans text-l mx-auto text-center leading-relaxed pt-16 md:pt-24 pb-6"
-        >
-          Want to help us keep making?
-        </p>
-        <a
-          href="https://hcb.hackclub.com/donations/start/purdue-hackers"
-          target="_blank"
-          class="join-session-btn"
-          style="background: var(--color-bg); --pixel-cols: 6; --pixel-color: var(--color-bg); --pixel-color-hover: var(--color-secondary); --label-color: black;"
-        >
-          <span class="join-session-btn__pixels" aria-hidden="true">
-            {
-              backPixels.map((delayIndex) => (
-                <span
-                  class="join-session-btn__pixel"
-                  style={`--i: ${delayIndex}`}
-                />
-              ))
-            }
-          </span>
-          <span class="join-session-btn__label pointer-events-none"
-            >back us</span
-          >
-        </a>
         <p class="pt-6">
           <a
             href="/support"
-            class="font-inconsolata text-l md:text-xl font-semibold uppercase underline hover:text-[var(--color-secondary)] transition-colors duration-300 motion-reduce:transition-none"
-            >Microgrants + ways to support →</a
+            class="font-inconsolata text-l md:text-xl font-semibold underline hover:text-[var(--color-secondary)] transition-colors duration-300 motion-reduce:transition-none"
+            >Meet our supporters and explore µgrants →</a
           >
         </p>
       </div>

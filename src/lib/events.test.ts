@@ -1,6 +1,5 @@
 import { expect, test } from 'bun:test';
 import {
-  calendarMonth,
   groupByMonth,
   normalizeEvents,
   splitEvents,
@@ -71,24 +70,6 @@ test('keeps the first photo id and groups by Eastern month', () => {
     ['October 2026', 1],
     ['September 2026', 1],
   ]);
-});
-
-test('lays out the current Eastern month with event days marked', () => {
-  const events = normalizeEvents({
-    docs: [
-      doc({}), // Fri Nov 20, 8 PM ET
-      doc({ slug: 'ws', eventType: 'workshop', start: '2026-11-03T00:00:00Z' }),
-      doc({ slug: 'dec', start: '2026-12-05T01:00:00Z' }),
-    ],
-  });
-  // 11 PM Eastern on Nov 30 is December in UTC; the grid must still be November
-  const month = calendarMonth(events, Date.parse('2026-12-01T04:00:00Z'));
-  expect(month.label).toBe('November 2026');
-  expect(month.blanks).toBe(0); // Nov 1 2026 is a Sunday
-  expect(month.days).toHaveLength(30);
-  expect(month.days[19].kinds).toEqual(['hack-night']);
-  expect(month.days[1].kinds).toEqual(['workshop']); // Nov 2, 7 PM ET
-  expect(month.days.filter((d) => d.today).map((d) => d.day)).toEqual([30]);
 });
 
 test('lightning time matches the codes used in Hack Night schedules', () => {
