@@ -1,12 +1,22 @@
 ---
 import footerImage from '../assets/footer.webp';
 import { NAV } from '../data/site';
+
+interface Props {
+  /** The full-screen pixel-art footer. Off: a plain black bar. */
+  art?: boolean;
+}
+const { art = true } = Astro.props;
 ---
 
 <footer
   data-header-dark
-  class="site-footer relative min-h-screen w-full flex flex-col justify-end"
+  class:list={[
+    'site-footer relative w-full flex flex-col justify-end',
+    art ? 'min-h-screen' : 'bg-black',
+  ]}
 >
+  {art && (<>
   <!-- Keep the pixel art lossless, fingerprinted and lazy. It is already
        only 820px wide, so upscaling it through the optimizer adds no detail. -->
   <img
@@ -33,6 +43,7 @@ import { NAV } from '../data/site';
     aria-hidden="true"
   >
   </div>
+  </>)}
   <div
     class="relative z-10 flex flex-col-reverse md:flex-row flex-wrap items-start md:items-end justify-between gap-8 px-8 py-8 md:px-12 md:py-12 pointer-events-none"
   >
@@ -74,7 +85,7 @@ import { NAV } from '../data/site';
         </p>
         <p class="mt-2 text-lg md:text-xl uppercase text-[var(--color-bg)]">
           {
-            [...NAV, { label: 'Shows', href: '/shows' }].map((item) => (
+            NAV.map((item) => (
               <>
                 <a
                   href={item.href}

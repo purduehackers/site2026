@@ -1,30 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Scene from '../components/Scene.astro';
-import Exhibit from '../components/Exhibit.astro';
-import SignObject from '../components/SignObject.astro';
-import DitherFilters from '../components/DitherFilters.astro';
-import HackNightPhotos from '../components/HackNightPhotos.astro';
-import DitherButton from '../components/ph/DitherButton.astro';
-import Button from '../components/ph/Button.astro';
-import Link from '../components/ph/Link.astro';
-import EventCard from '../components/ph/EventCard.astro';
-import Callout from '../components/ph/Callout.astro';
-import NumberedList from '../components/ph/NumberedList.astro';
-import RevealRow from '../components/ph/RevealRow.astro';
-import { PULSAR } from '../constants/gliderGrid';
-import {
-  KIND_CATEGORY,
-  eventDate,
-  getEvents,
-  splitEvents,
-} from '../lib/events';
+import { eventDate, getEvents, splitEvents } from '../lib/events';
 import { lightningFromClock } from '../lib/lightningTime';
 import { DISCORD_URL, EVENTS_URL, HIVE_MAP_URL, SITE_URL } from '../data/site';
-import phoneBell from '../assets/sites/burst-13.webp';
-import badges from '../assets/sites/burst-09.webp';
-import printer from '../assets/sites/burst-17.webp';
 
 const events = await getEvents();
 const next = events
@@ -32,38 +10,37 @@ const next = events
   : null;
 
 const BLOG = 'https://blog.purduehackers.com/posts';
-const OG = 'https://blog.purduehackers.com/og/posts';
 
 const beats = [
   {
     clock: [20, 0],
     time: '8:00 PM',
     title: 'Doors',
-    text: 'Find a table, plug in, start. Brought nothing? Wander and ask what people are making.',
+    text: 'Attendees can set up at a table and plug in their equipment. People without a project can ask other attendees about their work.',
   },
   {
     clock: [20, 30],
     time: '8:30 PM',
     title: 'Kickoff',
-    text: 'Two minutes of announcements, then this week’s laser-cut badge. A different member designs each one.',
+    text: 'Two minutes of announcements are followed by the presentation of the weekly laser-cut badge. A different member designs each badge.',
   },
   {
     clock: [21, 0],
     time: '9:00 PM',
     title: 'Sessions',
-    text: 'A member teaches something they care about, on the couches. Technical or not.',
+    text: 'A member teaches a short session on the couches. Topics can be technical or nontechnical.',
   },
   {
     clock: [22, 0],
     time: '10:00 PM',
     title: 'Circles',
-    text: 'Groups that meet every week. Art Circle is running this fall: bring a sketchbook.',
+    text: 'Groups meet weekly. Art Circle meets during the fall semester, and participants can bring a sketchbook.',
   },
   {
     clock: [0, 0],
     time: 'Midnight',
     title: 'Checkpoints',
-    text: 'Two minutes at the projector to show what you made tonight. Unfinished is the point.',
+    text: 'Each presenter has two minutes at the projector to share work from the evening. Projects can be in progress.',
   },
 ].map((beat) => ({
   ...beat,
@@ -73,27 +50,27 @@ const beats = [
 const lore = [
   {
     title: 'Hack Night 1.0',
-    meta: 'Nov 2022',
+    meta: 'November 2022',
     slug: 'hack-night-1point0',
-    text: 'The new Hack Night, now including Sessions, challenges, and game breaks.',
+    text: 'This update introduced Sessions, challenges, and game breaks.',
   },
   {
     title: 'Hack Night 2.0',
-    meta: 'Feb 2023',
+    meta: 'February 2023',
     slug: 'hack-night-20',
-    text: 'A recap of the new, new Hack Night.',
+    text: 'This post recaps the second revision of Hack Night.',
   },
   {
     title: 'The Best Badge We’ve Ever Made',
-    meta: 'Oct 2024',
+    meta: 'October 2024',
     slug: 'the-best-badge',
-    text: 'A vine cipher, a modded rotary phone, and a scavenger hunt.',
+    text: 'The badge project included a vine cipher, a modified rotary phone, and a scavenger hunt.',
   },
   {
     title: 'How We Cracked Demos',
-    meta: 'Feb 2025',
+    meta: 'February 2025',
     slug: 'how-we-cracked-demos',
-    text: 'How it took two years to discover Hack Night’s purpose.',
+    text: 'The post describes how Purdue Hackers identified the purpose of Hack Night over two years.',
   },
 ];
 
@@ -126,314 +103,207 @@ const jsonLd = next
 
 <BaseLayout
   title="Hack Night"
-  description="Hack Night is Purdue Hackers' free, all-night build session: Fridays at 8 PM in the HIVE (BHEE 270/280). Anyone can come. See the next date, what a night looks like, and how to get there."
+  description="Purdue Hackers holds Hack Night, a free weekly project session, on Fridays at 8 PM during the semester. The usual venue is the HIVE (BHEE 270/280)."
   jsonLd={jsonLd}
 >
-  <main id="main" class="ph-scope dark" data-header-dark>
-    <DitherFilters />
-    <PageHero
-      speed={240}
-      seeds={[{ cells: PULSAR, at: [0.46, 0.2], atSmall: [2, 2] }]}
-    >
-      <Fragment slot="title">Hack<br />Night</Fragment>
-      <Fragment slot="lede">
-        A weekly project night at the HIVE, Fridays at 8 PM. It’s free, and
-        <span class="hl-yellow">anyone can come.</span>
-      </Fragment>
-      <DitherButton href="#getting-there" cols={9}>directions</DitherButton>
-      <Button href="#the-night" variant="outline" size="lg" iconEnd="arrow-down"
-        >a typical night</Button
-      >
-      <SignObject slot="aside" />
-    </PageHero>
+  <main id="main" class="content-page">
+    <h1>Hack Night</h1>
+    <p>
+      Purdue Hackers holds Hack Night, a free weekly project session, on Fridays
+      at 8 PM during the semester. The usual venue is the HIVE (BHEE 270/280).
+    </p>
 
-    <section class="next" aria-labelledby="next-title">
-      <div class="wrap next__grid">
-        <h2 id="next-title" class="mono">Next Hack Night</h2>
-        {
-          next ? (
-            <>
-              <EventCard
-                title={next.name}
-                href={next.url}
-                date={eventDate.long(next.start)}
-                time={eventDate.time(next.start)}
-                location={next.location ?? 'HIVE (BHEE 270/280)'}
-                category={KIND_CATEGORY[next.kind]}
-              />
-            </>
-          ) : (
-            <p class="next__none">
-              {events
-                ? 'Nothing on the calendar right now, which usually means a break.'
-                : 'The calendar did not load just now.'}
-              It is normally Fridays at 8 PM during the semester.
-              <Link href={`${EVENTS_URL}/?cat=hack-night`}>
-                Check the calendar
-              </Link>{' '}
-              before you head over.
-            </p>
-          )
-        }
-      </div>
+    <section aria-labelledby="next-title">
+      <h2 id="next-title">Next Hack Night</h2>
+      {
+        next ? (
+          <p>
+            <a href={next.url}>{next.name}</a> is scheduled for{' '}
+            {eventDate.long(next.start)} at {eventDate.time(next.start)}. The
+            venue is {next.location ?? 'HIVE (BHEE 270/280)'}.
+          </p>
+        ) : (
+          <p>
+            {events
+              ? 'The calendar has no upcoming Hack Night, which usually indicates a break.'
+              : 'The event calendar is temporarily unavailable.'}
+            Hack Night usually meets on Fridays at 8 PM during the semester. The{' '}
+            <a
+              href={`${EVENTS_URL}/?cat=hack-night`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Hack Night calendar
+            </a>{' '}
+            lists upcoming dates.
+          </p>
+        )
+      }
+      <!-- added: https://events.purduehackers.com/events/hack-night/7.11 -->
+      <p>
+        Purdue Hackers numbers Hack Nights by season. <a
+          href={`${EVENTS_URL}/events/hack-night/7.11`}>Hack Night 7.11</a
+        > is an example.
+      </p>
+      <!-- added: 922b5a2:src/pages/hack-night.astro and https://events.purduehackers.com/ -->
+      <p>
+        The schedule and venue can change, including around academic breaks and
+        finals. The <a href={`${EVENTS_URL}/?cat=hack-night`}
+          >Hack Night calendar</a
+        > lists the date and venue for each event.
+      </p>
     </section>
 
-    <Scene title="What happens at Hack Night?" id="the-night">
-      <Fragment slot="lede">
-        Bring a project or start one here. Drop into whichever activities you
-        like. Hack Night ends when the last person leaves.
-      </Fragment>
-      <ol class="beats">
+    <section>
+      <h2>Eligibility</h2>
+      <!-- added: origin/main:src/pages/index.astro -->
+      <!-- verify: Earlier page copy said anyone can attend, while the homepage invites anyone at Purdue. Confirm whether people without a Purdue affiliation may attend. -->
+      <p>
+        Hack Night welcomes people at Purdue from every major and at any
+        experience level. Attendance is free.
+      </p>
+    </section>
+
+    <section id="the-night">
+      <h2>Activities and schedule</h2>
+      <p>
+        Attendees can bring a project or start one during Hack Night.
+        Participation in scheduled activities is optional.
+      </p>
+      <!-- added: origin/main:src/pages/index.astro -->
+      <p>
+        Members can attend or lead workshops. They can share their progress at
+        Checkpoints or on the <a
+          href={DISCORD_URL}
+          target="_blank"
+          rel="noopener">Purdue Hackers Discord server</a
+        >.
+      </p>
+      <!-- added: origin/main:src/pages/index.astro and https://events.purduehackers.com/events/hack-night/7.11 -->
+      <!-- verify: The homepage reports that Hack Night can run until 6 AM or later. Calendar listings commonly end at 2 AM. Confirm which end time attendees should plan around. -->
+      <p>
+        Hack Night ends when the last attendee leaves. The Purdue Hackers
+        homepage reports that this is often 6 AM or later. Calendar listings
+        commonly show 8 PM to 2 AM.
+      </p>
+      <ol>
         {
-          beats.map((beat, i) => (
-            <li data-reveal style={`--i: ${i}`}>
-              <p class="beats__when">
-                <span>{beat.time}</span>
-                <span
-                  class="beats__lt"
-                  title="The same moment in Lightning Time"
-                >
-                  {beat.lt.colors.map((c) => (
-                    <i style={`background:${c}`} />
-                  ))}
-                  {beat.lt.text}
-                </span>
-              </p>
-              <h3 class="ph-headline">{beat.title}</h3>
-              <p>{beat.text}</p>
+          beats.map((beat) => (
+            <li>
+              The scheduled time for <strong>{beat.title}</strong> is{' '}
+              {beat.time}
+              {` (${beat.lt.text} in Lightning Time). `}
+              {beat.text}
             </li>
           ))
         }
       </ol>
-      <p class="beats__foot">
-        The hex codes are <Link href="https://time.purduehackers.com/"
-          >Lightning Time</Link
-        >, our own clock. This week’s lineup is on <Link
-          href={`${EVENTS_URL}/?cat=hack-night`}>the calendar</Link
-        >.
+      <p>
+        <a
+          href="https://time.purduehackers.com/"
+          target="_blank"
+          rel="noopener noreferrer">Lightning Time</a
+        > is Purdue Hackers’ hexadecimal clock. The <a
+          href={`${EVENTS_URL}/?cat=hack-night`}
+          target="_blank"
+          rel="noopener noreferrer">Hack Night calendar</a
+        > lists the activities for each week.
       </p>
-    </Scene>
+    </section>
 
-    <div class="photos">
-      <HackNightPhotos />
-    </div>
-
-    <Scene title="Getting to Hack Night" id="getting-there">
-      <Fragment slot="lede">
-        The HIVE (BHEE 270/280) is on the second floor of Purdue’s electrical
-        engineering building, on Northwestern Avenue.
-      </Fragment>
-      <div class="there">
-        <NumberedList class="there__steps">
-          <li>
-            Check the date above. There are weeks off around breaks and finals.
-          </li>
-          <li>Walk up to the second floor and follow the noise.</li>
-          <li>
-            Tell anyone running things it is your first time. You get a tour and
-            a badge.
-          </li>
-        </NumberedList>
-        <div class="there__side">
-          <Callout title="Door locked?" icon="exclamation-triangle">
-            Building doors can lock late at night. Post in Discord and someone
-            inside will come get you.
-          </Callout>
-          <div class="actions">
-            <DitherButton
-              href={HIVE_MAP_URL}
-              target="_blank"
-              rel="noopener"
-              cols={9}>open in maps</DitherButton
-            >
-            <Button
-              href="https://engineering.purdue.edu/HIVE"
-              target="_blank"
-              rel="noopener"
-              variant="outline"
-              size="lg">about the HIVE</Button
-            >
-          </div>
-        </div>
-      </div>
-    </Scene>
-
-    <Scene title="Started on a Friday">
-      <Fragment slot="lede">
-        Most projects here are personal. A few became part of the room.
-        <Link href="/community#artifacts">See all the artifacts</Link>
-      </Fragment>
-      <Exhibit
-        photos={[
-          {
-            src: badges,
-            alt: 'A hand picking a red acrylic badge from rows of them on a table.',
-            label: 'Badges',
-            note: 'one new design a week',
-            href: `${BLOG}/the-best-badge`,
-            col: '1 / span 5',
-            tilt: -2,
-          },
-          {
-            src: phoneBell,
-            alt: 'A visitor holding the handset of a rotary phone on a plinth.',
-            label: 'Phone Bell',
-            note: 'dial to ring the doorbell',
-            href: 'https://burst.purduehackers.com/',
-            col: '5 / span 5',
-            drop: '5rem',
-            tilt: 1.5,
-            z: 3,
-          },
-          {
-            src: printer,
-            alt: 'A receipt printer on a gallery wall with a pile of printed paper on the floor.',
-            label: 'Awestruck Printer',
-            note: 'prints the room, live',
-            href: 'https://burst.purduehackers.com/',
-            col: '9 / span 4',
-            drop: '1.5rem',
-            tilt: -1,
-          },
-        ]}
-      />
-    </Scene>
-
-    <Scene title="Hack Night history">
-      <Fragment slot="lede"
-        >Hack Night has been rebuilt a few times, in public.</Fragment
-      >
-      <div>
-        {
-          lore.map((post) => (
-            <RevealRow
-              title={post.title}
-              meta={post.meta}
-              href={`${BLOG}/${post.slug}`}
-              image={`${OG}/${post.slug}.png`}
-              description={post.text}
-            />
-          ))
-        }
-      </div>
-    </Scene>
-
-    <section class="closer">
-      <div class="wrap actions">
-        <DitherButton
+    <section id="getting-there">
+      <h2>Venue and directions</h2>
+      <!-- added: https://engineering.purdue.edu/HIVE and https://events.purduehackers.com/events/hack-night/7.0 -->
+      <!-- verify: Confirm second-floor access and the building entrance on Northwestern Avenue. Earlier events used the Bechtel Center. -->
+      <p>
+        <a
+          href="https://engineering.purdue.edu/HIVE"
+          target="_blank"
+          rel="noopener">Purdue HIVE</a
+        > is in the Duncan Annex of Purdue’s electrical engineering building on Northwestern
+        Avenue. The meeting rooms are BHEE 270/280, on the second floor. Earlier Hack
+        Nights took place at the Bechtel Center.
+      </p>
+      <ol>
+        <li>
+          Attendees can confirm the venue and date in the calendar before
+          leaving.
+        </li>
+        <li>
+          The <a href={HIVE_MAP_URL} target="_blank" rel="noopener">HIVE map</a> shows
+          the building location.
+        </li>
+        <li>
+          First-time attendees can tell an organizer that it is their first
+          visit. An organizer provides a tour and a badge.
+        </li>
+      </ol>
+      <h3>After-hours access</h3>
+      <p>
+        The building doors may lock late at night. Attendees can post on the <a
           href={DISCORD_URL}
           target="_blank"
-          rel="noopener"
-          cols={10}>join the discord</DitherButton
-        >
-        <Button href="/events" variant="ghost" size="lg" iconEnd="arrow-right"
-          >everything else we run</Button
-        >
-      </div>
+          rel="noopener">Purdue Hackers Discord server</a
+        > for someone inside to let them in.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects from Hack Night</h2>
+      <p>
+        Most Hack Night projects are personal projects. Some have become
+        fixtures of the space. The <a href="/community#artifacts"
+          >Purdue Hackers projects list</a
+        > describes more examples.
+      </p>
+      <ul>
+        <!-- added: 922b5a2:src/pages/hack-night.astro and https://www.purduehackers.com/ -->
+        <li>
+          Members design and laser-cut a new acrylic badge for each Hack Night.
+        </li>
+        <!-- added: 922b5a2:src/pages/hack-night.astro and https://burst.purduehackers.com/ -->
+        <li>
+          Dialing the Phone Bell, a rotary telephone shown at BURST, rings the
+          doorbell.
+        </li>
+        <!-- added: 922b5a2:src/pages/hack-night.astro -->
+        <li>
+          The Awestruck Printer is a receipt printer that prints activity from
+          the room as it happens. It was shown at BURST.
+        </li>
+        <!-- verify: credit available at https://blog.purduehackers.com/posts/sign -->
+        <li>
+          The Sign is a meter-tall glider that displays the time in color. The <a
+            href={`${BLOG}/sign`}
+            target="_blank"
+            rel="noopener noreferrer">Sign build write-up</a
+          > describes its construction.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Hack Night history</h2>
+      <p>
+        Purdue Hackers has documented several changes to Hack Night on its blog.
+      </p>
+      <ul>
+        {
+          lore.map((post) => (
+            <li>
+              <a
+                href={`${BLOG}/${post.slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {post.title}
+              </a>
+              {` (${post.meta}). `}
+              {post.text}
+            </li>
+          ))
+        }
+      </ul>
     </section>
   </main>
 </BaseLayout>
-
-<style>
-  .next {
-    padding-block: 2rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .next__grid {
-    display: grid;
-    gap: 1rem 3rem;
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .next__grid {
-      grid-template-columns: max-content minmax(0, 32rem);
-    }
-  }
-  .next h2 {
-    font-size: 13px;
-    color: var(--ph-yellow);
-  }
-  .next__none {
-    max-width: 40rem;
-  }
-
-  .beats {
-    display: grid;
-    gap: 2rem 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-  }
-  .beats li {
-    padding-top: 1rem;
-    border-top: 1px solid var(--foreground);
-  }
-  .beats__when {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-family: var(--ph-font-mono);
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--ph-yellow);
-  }
-  .beats__lt {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    color: var(--foreground);
-    text-transform: none;
-  }
-  .beats__lt i {
-    width: 9px;
-    height: 9px;
-  }
-  .beats__lt i:last-of-type {
-    margin-right: 5px;
-  }
-  .beats h3 {
-    font-size: 2.1rem;
-    margin: 1.1rem 0 0.6rem;
-  }
-  .beats li > p:last-child {
-    font-size: 15px;
-  }
-  .beats__foot {
-    margin-top: 2.5rem;
-    font-size: 15px;
-  }
-
-  .photos {
-    padding-block: 1.5rem 0.5rem;
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-  }
-
-  .there {
-    display: grid;
-    gap: 2.5rem 4rem;
-  }
-  @media (min-width: 900px) {
-    .there {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .there :global(.there__steps) {
-    gap: 0;
-    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  }
-  .there :global(.there__steps > li) {
-    padding-block: 1rem;
-    border-top: 1px solid var(--border);
-  }
-  .there__side {
-    display: grid;
-    gap: 1.5rem;
-    align-content: start;
-  }
-
-  .closer {
-    padding-block: 3.5rem 5rem;
-  }
-</style>

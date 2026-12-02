@@ -82,45 +82,6 @@ body.menu-open #site-header {
   box-shadow: none;
 }
 
-.mobile-menu__link--page {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding-block: 0.7rem;
-  font-size: clamp(1.9rem, 9vw, 2.6rem);
-  line-height: 1;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(255, 251, 241, 0.18);
-}
-.mobile-menu__link--page small {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  opacity: 0.6;
-}
-.mobile-menu__index {
-  font-size: 0.8rem;
-  color: var(--color-secondary);
-  min-width: 1.5rem;
-}
-.mobile-menu__link[aria-current='page'] {
-  color: var(--color-secondary);
-}
-.mobile-menu__discord {
-  margin-top: 1.75rem;
-  padding: 0.8rem 1rem;
-  font-size: 1.25rem;
-  text-transform: uppercase;
-  text-align: center;
-  background: var(--color-primary);
-}
-.mobile-menu.is-open .mobile-menu__link--page {
-  animation: ph-enter 0.4s cubic-bezier(0.2, 0, 0, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 45ms + 180ms);
-}
-
 /* ── component-theme scope ──────────────────────────────────────
    The homepage defines its own --color-primary/secondary/accent on :root.
    Inside .ph-scope they go back to the theme's semantic tokens so the
@@ -367,9 +328,6 @@ body.menu-open #site-header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-menu.is-open .mobile-menu__link--page {
-    animation: none;
-  }
   .js [data-reveal] {
     opacity: 1;
     translate: none;
@@ -387,4 +345,60 @@ body.menu-open #site-header {
 .ph-dither-btn.keep-case,
 .keep-case {
   text-transform: none;
+}
+
+/* Single-column content pages */
+body:has(> .content-page) {
+  background: #fff;
+}
+.content-page {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 6rem 1.25rem 3rem;
+  font:
+    1rem / 1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.content-page :is(h1, h2, h3, dt) {
+  font-weight: 700;
+}
+.content-page h1 {
+  font-size: 2rem;
+}
+.content-page h2 {
+  margin-block-start: 2rem;
+  font-size: 1.375rem;
+}
+.content-page h3 {
+  margin-block-start: 1rem;
+}
+.content-page :where(p, ul, ol, dl, details) {
+  margin-block: 0.5rem 1rem;
+}
+.content-page :is(li + li, dl > div + div) {
+  margin-block-start: 0.5rem;
+}
+.content-page :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.content-page ul {
+  list-style: disc;
+}
+.content-page ol {
+  list-style: decimal;
+}
+.content-page a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.content-page section[id] {
+  scroll-margin-top: 6rem;
+}
+.content-page summary {
+  cursor: pointer;
+}
+.content-page select {
+  border: 1px solid currentColor;
+  padding: 0.2em;
 }

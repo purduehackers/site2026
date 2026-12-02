@@ -152,32 +152,11 @@ const structuredData: Record<string, unknown>[] = [
           </svg>
         </a>
 
-        <!-- desktop nav -->
-        <nav
-          class="hidden lg:flex items-center gap-3 xl:gap-6 header-links"
-          aria-label="Main"
-        >
-          {
-            NAV.map((item) => (
-              <a
-                href={item.href}
-                aria-current={current === item ? 'page' : undefined}
-                class="nav-link text-base text-black tracking-wide font-semibold uppercase"
-              >
-                {item.label}
-              </a>
-            ))
-          }
-          <a href={DISCORD_URL} target="_blank" class="nav-cta">
-            Join Discord <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-
-        <!-- mobile hamburger -->
+        <!-- hamburger menu: the only navigation, at every width -->
         <button
           type="button"
           id="menu-toggle"
-          class="mobile-menu-btn lg:hidden ml-auto flex flex-col justify-center items-center w-10 h-10 gap-1.5 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black"
+          class="mobile-menu-btn ml-auto flex flex-col justify-center items-center w-10 h-10 gap-1.5 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black"
           aria-expanded="false"
           aria-label="Open menu"
           aria-controls="mobile-menu"
@@ -198,38 +177,27 @@ const structuredData: Record<string, unknown>[] = [
       inert
     >
       <nav
-        class="mobile-menu__nav flex flex-col justify-center min-h-full px-8 pt-24 pb-10"
+        class="mobile-menu__nav flex flex-col justify-center min-h-full px-8 py-24 gap-6"
         aria-label="Main"
       >
         {
-          NAV.map((item, index) => (
+          NAV.map((item) => (
             <a
               href={item.href}
               aria-current={current === item ? 'page' : undefined}
-              class="mobile-menu__link mobile-menu__link--page"
-              style={`--i: ${index}`}
+              class="mobile-menu__link"
             >
-              <span class="mobile-menu__index" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span>
-                {item.label}
-                <small>{item.blurb}</small>
-              </span>
+              {item.label.toUpperCase()}
             </a>
           ))
         }
-        <a
-          href={DISCORD_URL}
-          target="_blank"
-          class="mobile-menu__link mobile-menu__discord"
-        >
-          Join Discord ↗
+        <a href={DISCORD_URL} target="_blank" class="mobile-menu__link">
+          DISCORD
         </a>
       </nav>
     </div>
     <slot />
-    <SiteFooter />
+    <SiteFooter art={path === '/'} />
     <script src="../scripts/header.ts"></script>
     <!-- <script src="../scripts/hoverSound.ts"></script> -->
   </body>

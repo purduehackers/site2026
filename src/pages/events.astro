@@ -1,257 +1,303 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Scene from '../components/Scene.astro';
-import Exhibit from '../components/Exhibit.astro';
-import DitherFilters from '../components/DitherFilters.astro';
-import DitherButton from '../components/ph/DitherButton.astro';
-import Button from '../components/ph/Button.astro';
-import Link from '../components/ph/Link.astro';
-import EventCard from '../components/ph/EventCard.astro';
-import SegmentedToggle from '../components/ph/SegmentedToggle.astro';
-import { getImage } from 'astro:assets';
-import { LWSS } from '../constants/gliderGrid';
 import {
   KIND_CATEGORY,
   eventDate,
-  getEventPhotos,
   getEvents,
   groupByMonth,
   splitEvents,
   type SiteEvent,
 } from '../lib/events';
-import { IMAGE_QUALITY, canOptimizeRemoteImage } from '../lib/images';
-import { EVENTS_URL } from '../data/site';
-import sighorse from '../assets/sites/sighorse-table.webp';
+import { CONTACT_EMAIL, EVENTS_URL } from '../data/site';
 
 const events = await getEvents();
 const { upcoming, past } = splitEvents(events ?? []);
 const recent = past.slice(0, 12);
 const waveforumAhead = Date.now() < Date.parse('2026-12-06T05:00:00Z');
 
-// Each card gets the event's first photo, like events.purduehackers.com.
-const photos = await getEventPhotos(
-  [...upcoming, ...recent].flatMap((e) => (e.photoId ? [e.photoId] : []))
-);
-const thumbs = new Map<SiteEvent, string>();
-await Promise.all(
-  [...upcoming, ...recent].map(async (event) => {
-    const url = event.photoId ? photos.get(event.photoId) : undefined;
-    const src =
-      url && canOptimizeRemoteImage(url)
-        ? (
-            await getImage({
-              src: url,
-              width: 240,
-              height: 240,
-              fit: 'cover',
-              quality: IMAGE_QUALITY,
-            }).catch(() => null)
-          )?.src
-        : undefined;
-    thumbs.set(event, src ?? '/event-placeholder.svg');
-  })
-);
-const card = (event: SiteEvent) => ({
-  title: event.name,
-  href: event.url,
-  date: `${eventDate.weekday(event.start)}, ${eventDate.month(event.start)} ${eventDate.day(event.start)}`,
-  time: eventDate.time(event.start),
-  location: event.location ?? undefined,
-  category: KIND_CATEGORY[event.kind],
-  image: thumbs.get(event),
-});
+const eventDetails = (event: SiteEvent) =>
+  [
+    eventDate.long(event.start),
+    eventDate.time(event.start),
+    event.location,
+    KIND_CATEGORY[event.kind],
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+const reviewedSummaries = [
+  [
+    'Every Friday night, we run Hack Night',
+    'Purdue Hackers holds a weekly pop-up makerspace at the HIVE (BHEE 270/280). The club provides space, power, and snacks. All experience levels are welcome.',
+  ],
+  [
+    'Hack Night is back in the HIVE!',
+    'Hack Night returned to the HIVE before Fall Break. The event listing includes a recap.',
+  ],
+  [
+    'Get tips on your YC application',
+    'The workshop covered YC applications and helped attendees record application videos. A tripod, microphones, and a backdrop were available.',
+  ],
+  [
+    'Sentry is stopping by',
+    'Sentry hosted a Lunch & Learn about developer tools for error tracking and performance monitoring. Its tools serve organizations ranging from startups to Fortune 500 companies.',
+  ],
+  [
+    'Build your first website with Neocities!',
+    'Attendees built a first website with Neocities. The workshop required no prior experience.',
+  ],
+  [
+    'Neuralink engineers will be giving',
+    'Engineers from Neuralink presented the company’s technology and discussed its development and technical challenges.',
+  ],
+] as const;
+
+const reviewedTitles = new Set([
+  'Apply to YC Workshop',
+  'Sentry Lunch & Learn',
+  'Personal Website Workshop',
+  'Neuralink Tech Talk',
+]);
+
+function eventCopy(event: SiteEvent) {
+  if (
+    event.summary?.includes('is the creator of curl') &&
+    event.name.startsWith('Fireside Chat')
+  ) {
+    return {
+      title: 'Fireside chat',
+      summary: 'The event featured the creator of curl.',
+    };
+  }
+  const title =
+    reviewedTitles.has(event.name) ||
+    /^Hack Night [0-9]+(?:\.[0-9]+)+$/.test(event.name)
+      ? event.name
+      : KIND_CATEGORY[event.kind];
+  const summary = reviewedSummaries.find(([opening]) =>
+    event.summary?.startsWith(opening)
+  )?.[1];
+  return { title, summary };
+}
 
 const words = [
   {
     name: 'Workshop',
-    kind: 'workshop',
-    text: 'A beginner-friendly build. Everyone makes the same small thing, then makes it their own. This fall: Rust, personal websites, applying to YC.',
+    text: 'Participants build the same small project before adapting it. Workshops are suitable for beginners. Fall topics include Rust, personal websites, and applications to YC.',
   },
   {
     name: 'Session',
-    kind: 'hack-night',
-    text: 'A member teaches something they care about, right in the middle of Hack Night. Anyone can run one.',
+    text: 'A member teaches a topic of their choice during Hack Night. Any member can lead a Session.',
   },
   {
     name: 'Circle',
-    kind: 'hack-night',
-    text: 'A small group that meets at every Hack Night for a semester around one interest. Right now: Art Circle.',
+    text: 'A small group meets at each Hack Night during the semester to pursue a shared interest. Art Circle is currently active.',
   },
   {
-    name: 'Guest',
-    kind: 'special',
-    text: 'Talks, AMAs and lunches with people whose work we admire. Listed as Special on the calendar.',
+    name: 'Guest event',
+    text: 'Purdue Hackers hosts guest talks, question-and-answer sessions, and lunches. The calendar lists these events as Special.',
   },
 ] as const;
 ---
 
 <BaseLayout
   title="Events"
-  description="What is on at Purdue Hackers: the live calendar of Hack Nights, workshops, guest talks and callouts, plus what Sessions, Circles and Checkpoints are, and programs like Commit Overflow and SIGHORSE."
+  description="The Purdue Hackers event calendar lists Hack Nights, workshops, guest talks, and callouts. The club also organizes Commit Overflow, SIGHORSE, and public shows."
 >
-  <main id="main" class="ph-scope dark" data-header-dark>
-    <DitherFilters />
-    <PageHero
-      color="#efb9ff"
-      speed={110}
-      seeds={[
-        { cells: LWSS, at: [0.9, 0.3], atSmall: [0.8, 0.1] },
-        { cells: LWSS, at: [0.7, 0.5], atSmall: [0.3, 0.14] },
-        { cells: LWSS, at: [0.55, 0.22], atSmall: [2, 2] },
-        { cells: LWSS, at: [0.82, 0.72], atSmall: [2, 2] },
-      ]}
-    >
-      <Fragment slot="title">Events</Fragment>
-      <Fragment slot="lede">
-        <Link href="/hack-night">Hack Night</Link> is the weekly one. Around it:
-        <span class="hl-pink">workshops, guests,</span> and a show when the semester
-        ends.
-      </Fragment>
-      <DitherButton href="#calendar" cols={9}>what’s on</DitherButton>
-      <Button href="/shows" variant="outline" size="lg" iconEnd="arrow-right"
-        >the shows</Button
-      >
-    </PageHero>
+  <main id="main" class="content-page">
+    <h1>Events</h1>
+    <p>
+      Purdue Hackers holds <a href="/hack-night">Hack Night</a> weekly and schedules
+      workshops and guest events during the semester. Its <a href="/shows"
+        >public shows</a
+      > usually take place near the end of a semester.
+      <!-- added: https://www.purduehackers.com/ and https://events.purduehackers.com/ -->
+      <!-- verify: The homepage describes an end-of-year show. The calendar records shows in December and April. Confirm the usual schedule. -->
+    </p>
 
-    <Scene title="Workshops, Sessions and Circles" class="words-scene">
-      <dl class="words">
+    <section>
+      <h2>Event types and Hack Night activities</h2>
+      <dl>
         {
-          words.map((word, i) => (
-            <div data-reveal style={`--i: ${i}`}>
-              <dt class="ph-headline" data-kind={word.kind}>
-                {word.name}
-              </dt>
+          words.map((word) => (
+            <div>
+              <dt>{word.name}</dt>
               <dd>{word.text}</dd>
             </div>
           ))
         }
+        <!-- added: https://events.purduehackers.com/ and src/lib/events.ts -->
+        <!-- verify: Confirm the Callout definition and whether B-Involved should be listed as a recruitment example. -->
+        <div>
+          <dt>Callout</dt>
+          <dd>
+            A callout introduces prospective members to Purdue Hackers at the
+            start of a semester. Recruitment also takes place at fairs such as
+            B-Involved and the CS club fair.
+          </dd>
+        </div>
+        <!-- added: src/pages/hack-night.astro -->
+        <div>
+          <dt>Checkpoint</dt>
+          <dd>
+            A participant has two minutes at the projector to show the progress
+            they made at Hack Night. Checkpoints usually start around midnight.
+          </dd>
+        </div>
       </dl>
-    </Scene>
+    </section>
 
-    <Scene title="On the calendar" id="calendar">
-      <Fragment slot="lede">
-        Times are Eastern. <Link href={EVENTS_URL}>Full event calendar</Link>
-      </Fragment>
+    <section id="calendar">
+      <h2>Event calendar</h2>
+      <p>
+        All event times are Eastern. The full schedule is available in the <a
+          href={EVENTS_URL}
+          target="_blank"
+          rel="noopener noreferrer">Purdue Hackers event calendar</a
+        >.
+      </p>
+      <!-- added: event summaries from https://events.purduehackers.com/ via src/lib/events.ts -->
+      <!-- verify: Review new titles and summaries for personal names and first-person copy before reproducing them. Unreviewed listings still link to the event. -->
+      <!-- added: https://events.purduehackers.com/events/show/waveforum -->
+      <!-- verify: The waveforum event link returned a listing on December 2, 2026. Confirm that it remains live. -->
       {
-        events && upcoming.length + recent.length > 0 ? (
-          <div class="cal">
-            <div class="cal__main">
-              {upcoming.length > 0 && (
-                <section class="cal__group" aria-labelledby="cal-soon">
-                  <h3 class="cal__label" id="cal-soon">
-                    Coming up
-                  </h3>
-                  <ol class="cal__list">
-                    {upcoming.map((event) => (
-                      <li data-kind={event.kind}>
-                        <EventCard {...card(event)} />
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              )}
-              {waveforumAhead && (
-                <p class="cal__also">
-                  Next show: <Link href="/shows#waveforum">waveforum</Link>,
-                  December 5 at 7 PM.
-                </p>
-              )}
-              {recent.length > 0 && (
-                <details class="cal__group cal__archive">
-                  <summary class="cal__label">Recent events</summary>
-                  <div class="cal__past-head">
-                    <SegmentedToggle
-                      name="kind"
-                      label="Filter recent events"
-                      options={[
-                        { value: 'all', label: 'All' },
-                        { value: 'hack-night', label: 'Hack nights' },
-                        { value: 'workshop', label: 'Workshops' },
-                        { value: 'special', label: 'Guests' },
-                      ]}
-                    />
-                  </div>
-                  {groupByMonth(recent).map((group) => (
-                    <div class="cal__month" data-month>
-                      <h4>{group.month}</h4>
-                      <ol class="cal__list">
-                        {group.events.map((event) => (
-                          <li data-kind={event.kind}>
-                            <EventCard {...card(event)} />
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  ))}
-                </details>
-              )}
-            </div>
-          </div>
-        ) : (
-          <p class="cal__empty">
-            {events
-              ? 'Nothing is listed right now.'
-              : 'The event calendar is temporarily unavailable.'}{' '}
-            Everything lives on <Link href={EVENTS_URL}>the events site</Link>.
-            Hack Night is usually Fridays at 8 PM in the HIVE.
+        waveforumAhead && (
+          <p>
+            Purdue Hackers has scheduled{' '}
+            <a href="/shows#waveforum">waveforum</a> for December 5 at 7 PM. The{' '}
+            <a href={`${EVENTS_URL}/events/show/waveforum`}>
+              waveforum event listing
+            </a>{' '}
+            includes RSVP information.
           </p>
         )
       }
-    </Scene>
+      {
+        events && upcoming.length + recent.length > 0 ? (
+          <>
+            {upcoming.length > 0 && (
+              <>
+                <h3 id="cal-soon">Upcoming events</h3>
+                <ul>
+                  {upcoming.map((event) => {
+                    const { title, summary } = eventCopy(event);
+                    return (
+                      <li>
+                        <a href={event.url}>{title}</a>
+                        {' · '}
+                        {eventDetails(event)}
+                        {summary && <p>{summary}</p>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
+            {recent.length > 0 && (
+              <details>
+                <summary>Recent events</summary>
+                <p>
+                  <label>
+                    Filter recent events
+                    <select name="kind">
+                      <option value="all">All</option>
+                      <option value="hack-night">Hack nights</option>
+                      <option value="workshop">Workshops</option>
+                      <option value="special">Guests</option>
+                    </select>
+                  </label>
+                </p>
+                {groupByMonth(recent).map((group) => (
+                  <div data-month>
+                    <h3>{group.month}</h3>
+                    <ul>
+                      {group.events.map((event) => {
+                        const { title, summary } = eventCopy(event);
+                        return (
+                          <li data-kind={event.kind}>
+                            <a href={event.url}>{title}</a>
+                            {' · '}
+                            {eventDetails(event)}
+                            {summary && <p>{summary}</p>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </details>
+            )}
+          </>
+        ) : (
+          <p>
+            {events
+              ? 'The calendar has no upcoming or recent events to display.'
+              : 'The event calendar is temporarily unavailable.'}{' '}
+            The complete schedule is on{' '}
+            <a href={EVENTS_URL} target="_blank" rel="noopener noreferrer">
+              the Purdue Hackers events site
+            </a>
+            . Hack Night is usually Fridays at 8 PM in the HIVE.
+          </p>
+        )
+      }
+    </section>
 
-    <Scene title="Seasonal projects">
-      <div class="long">
-        <Exhibit
-          photos={[
-            {
-              src: sighorse,
-              alt: 'Printed copies of the SIGHORSE journal stacked on a table.',
-              label: 'SIGHORSE 2025',
-              note: '307 pages',
-              href: 'https://sig.horse/',
-              col: '1 / -1',
-              tilt: -1.5,
-              ratio: '4 / 3',
-            },
-          ]}
-        />
-        <div class="long__copy">
-          <h3 class="ph-headline">Commit Overflow</h3>
-          <p>
-            A winter-break challenge: work on a project every day and post the
-            progress in the Discord. Code, art, hardware and writing all count.
-          </p>
-          <p class="long__stats ph-headline">
-            <span>59<i>hackers</i></span><span>1121<i>commits</i></span><span
-              >21<i>days</i></span
-            >
-          </p>
-          <p class="long__when">
-            2025 round, December 22 to January 12 ·
-            <Link href="https://commit.purduehackers.com/">recap</Link>
-          </p>
-          <h3 class="ph-headline">SIGHORSE</h3>
-          <p>
-            The Special Interest Group in HORSEing around: a parody academic
-            journal of what members built over the summer, presented at spill.
-            Free to read as a PDF.
-          </p>
-          <p class="long__when">
-            2025 edition · <Link href="https://sig.horse/">sig.horse</Link>
-          </p>
-        </div>
-      </div>
-    </Scene>
+    <section>
+      <h2>Seasonal programs</h2>
+      <h3>Commit Overflow</h3>
+      <p>
+        Commit Overflow is a winter-break challenge. Participants work on their
+        projects every day and share updates on Discord. Eligible projects
+        include code, art, hardware, and writing.
+      </p>
+      <!-- added: https://commit.purduehackers.com/ -->
+      <!-- verify: The recap reports 21 days of building. The published dates cover 22 calendar days when counted inclusively. -->
+      <p>
+        The 2025 round ran from December 22, 2025 to January 12, 2026. The <a
+          href="https://commit.purduehackers.com/"
+          target="_blank"
+          rel="noopener noreferrer">Commit Overflow recap</a
+        > reports 21 days of building. It records 59 participants, 1,121 commits,
+        and 6,871 messages.
+      </p>
+
+      <h3>SIGHORSE</h3>
+      <!-- added: https://sig.horse/ -->
+      <p>
+        SIGHORSE stands for the Special Interest Group in HORSEing around. It is
+        a parody academic journal about projects that members made in summer
+        2025. Purdue Hackers first presented the issue at spill on December 6,
+        2025. The <a
+          href="https://sig.horse/"
+          target="_blank"
+          rel="noopener noreferrer">SIGHORSE website</a
+        > provides a free PDF.
+      </p>
+      <!-- added: https://sig.horse/ -->
+      <p>
+        The perfect-bound A5 print edition has 307 pages, including 189 in
+        color. The print run received 63 orders.
+      </p>
+      <!-- added: https://sig.horse/ -->
+      <p>
+        Requests for another print run can be sent to <a
+          href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a
+        >.
+      </p>
+    </section>
   </main>
 </BaseLayout>
 
 <script>
   // Filter the recent list by kind; months with nothing left hide too.
   const months = document.querySelectorAll<HTMLElement>('[data-month]');
-  document.addEventListener('ph:change', (e) => {
-    const { name, value } = (e as CustomEvent).detail;
-    if (name !== 'kind') return;
+  const filter = document.querySelector<HTMLSelectElement>(
+    '#calendar select[name="kind"]'
+  );
+
+  filter?.addEventListener('change', () => {
+    const { value } = filter;
     months.forEach((month) => {
       let shown = 0;
       month.querySelectorAll<HTMLElement>('li[data-kind]').forEach((item) => {
@@ -262,197 +308,3 @@ const words = [
     });
   });
 </script>
-
-<style>
-  /* category colours, the same ones EventCard uses */
-  [data-kind] {
-    --kind: var(--ph-purple);
-  }
-  [data-kind='hack-night'] {
-    --kind: var(--ph-yellow);
-  }
-  [data-kind='workshop'] {
-    --kind: var(--ph-pink);
-  }
-
-  /* ── the words: four ideas with room around them ── */
-  .words {
-    display: grid;
-    gap: 3rem clamp(2rem, 4vw, 4rem);
-  }
-  @media (min-width: 640px) {
-    .words {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1024px) {
-    .words {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  .words dt {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: clamp(2.2rem, 3.4vw, 2.9rem);
-  }
-  .words dt::before {
-    content: '';
-    flex: none;
-    width: 0.32em;
-    aspect-ratio: 1;
-    background: var(--kind);
-  }
-  .words dd {
-    max-width: 19rem;
-    margin-top: 0.9rem;
-    font-size: 1.05rem;
-    line-height: 1.45;
-  }
-
-  .cal {
-    display: grid;
-    gap: 1.5rem;
-    max-width: 48rem;
-  }
-  .cal__main {
-    display: grid;
-    gap: 1.75rem;
-  }
-  .cal__archive summary {
-    cursor: pointer;
-    padding-block: 0.75rem;
-    border-block-start: 1px solid var(--border);
-  }
-  .cal__past-head {
-    margin-top: 0.75rem;
-  }
-  .cal__label {
-    font-family: var(--ph-font-mono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ph-yellow);
-  }
-  .cal__past-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1rem;
-  }
-  .cal__past-head :global([data-ph-toggle]) {
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  @media (max-width: 480px) {
-    .cal__past-head :global([data-ph-toggle]) {
-      width: 100%;
-      font-size: 13px;
-    }
-  }
-  .cal__month h4 {
-    margin: 2rem 0 1rem;
-    font-family: var(--ph-font-pixel);
-    font-weight: 400;
-    font-size: 1.6rem;
-    line-height: 1;
-  }
-  .cal__month[hidden] {
-    display: none;
-  }
-  .cal__label + .cal__list {
-    margin-top: 1rem;
-  }
-  /* a rail with one square per event, like the events site */
-  .cal__list {
-    display: grid;
-    gap: 0.75rem;
-    margin-left: 0.3rem;
-    padding-left: 1.4rem;
-    border-left: 1px solid var(--rule);
-  }
-  .cal__list li {
-    position: relative;
-  }
-  .cal__list li[hidden] {
-    display: none;
-  }
-  .cal__list li::before {
-    content: '';
-    position: absolute;
-    left: calc(-1.4rem - 4px);
-    top: 1.5rem;
-    width: 7px;
-    height: 7px;
-    background: var(--kind);
-  }
-  .cal__list :global(.ph-event-card h3) {
-    font-size: 1.2rem;
-  }
-  @media (max-width: 480px) {
-    .cal__list {
-      margin-left: 0;
-      padding-left: 0.9rem;
-    }
-    .cal__list li::before {
-      left: calc(-0.9rem - 4px);
-    }
-    .cal__list :global(.ph-event-card > div:first-child) {
-      width: 4.5rem;
-      height: 4.5rem;
-    }
-    .cal__list :global(.ph-event-card p) {
-      font-size: 12px;
-    }
-  }
-
-  .cal__also,
-  .cal__empty {
-    max-width: 40rem;
-  }
-
-  /* ── programs ── */
-  .long {
-    display: grid;
-    gap: 2.5rem 5rem;
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .long {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .long__copy h3 {
-    font-size: 2.6rem;
-    margin-bottom: 0.6rem;
-  }
-  .long__copy p {
-    max-width: 30rem;
-  }
-  .long__when + h3 {
-    margin-top: 3rem;
-  }
-  .long__when {
-    margin-top: 0.75rem;
-    font-size: 14px;
-  }
-  .long__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-    margin-top: 1.25rem;
-    font-size: 2.6rem;
-    color: var(--ph-yellow);
-  }
-  .long__stats i {
-    margin-left: 0.4rem;
-    font-family: var(--ph-font-mono);
-    font-style: normal;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--foreground);
-  }
-</style>

@@ -10,6 +10,7 @@ export const CONTACT_EMAIL = 'phackers@purdue.edu';
 export const NAV = [
   { label: 'Hack Night', href: '/hack-night', blurb: 'Fridays, 8 PM, HIVE' },
   { label: 'Events', href: '/events', blurb: 'Workshops, guests, shows' },
+  { label: 'Shows', href: '/shows', blurb: 'BURST, spill, BENTO' },
   { label: 'Makerspace', href: '/makerspace', blurb: 'Tools in BHEE 280N' },
   {
     label: 'Community',
@@ -20,5 +21,5 @@ export const NAV = [
   { label: 'About', href: '/about', blurb: 'Start here' },
 ] as const;
 
-/** Every crawlable page. `/shows` sits under Events in the nav. */
-export const ROUTES = ['/', ...NAV.map((item) => item.href), '/shows'];
+/** Every crawlable page. */
+export const ROUTES = ['/', ...NAV.map((item) => item.href)];
