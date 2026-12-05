@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, DISCORD_URL } from '../data/site';
+
+const BLOG = 'https://blog.purduehackers.com/posts';
+
+const timeline = [
+  {
+    title: 'Purdue Hackers is founded',
+    meta: '2013',
+    text: 'Purdue Hackers began as a club for students who wanted to work on projects outside class.',
+  },
+  {
+    title: 'Lightning Time',
+    meta: 'October 2022',
+    text: 'Purdue Hackers introduced a hexadecimal system for measuring time.',
+    href: `${BLOG}/lightning-time`,
+  },
+  {
+    title: 'Hack Night 1.0',
+    meta: 'November 2022',
+    text: 'Hack Night added Sessions, challenges, and game breaks.',
+    href: `${BLOG}/hack-night-1point0`,
+  },
+  {
+    title: 'Hack Night 2.0',
+    meta: 'February 2023',
+    text: 'Purdue Hackers revised the format of Hack Night again.',
+    href: `${BLOG}/hack-night-20`,
+  },
+  {
+    title: 'College Clubs Are Awesome',
+    meta: 'May 2023',
+    text: 'The post describes the distinct role student clubs can play on campus.',
+    href: `${BLOG}/college-clubs-are-awesome`,
+  },
+  {
+    title: 'Papers, Please',
+    meta: 'April 2024',
+    text: 'Purdue Hackers introduced NFC-enabled passports.',
+    href: `${BLOG}/papers-please`,
+  },
+  {
+    title: 'Galactic Empire',
+    meta: 'May 2024',
+    text: 'The post outlines a long-term plan for Purdue Hackers.',
+    href: `${BLOG}/galactic-empire`,
+  },
+  {
+    title: 'The Best Badge We’ve Ever Made',
+    meta: 'October 2024',
+    text: 'The badge project included a vine cipher, a modified rotary phone, and a scavenger hunt.',
+    href: `${BLOG}/the-best-badge`,
+  },
+  {
+    title: 'BURST',
+    meta: 'December 2024',
+    text: 'Purdue Hackers held its first public show in a gallery. It drew 250 visitors.',
+    href: '/shows#burst',
+  },
+  {
+    title: 'How We Cracked Demos',
+    meta: 'February 2025',
+    text: 'The post describes how Purdue Hackers identified the purpose of Hack Night over two years.',
+    href: `${BLOG}/how-we-cracked-demos`,
+  },
+  {
+    title: 'spill',
+    meta: 'December 2025',
+    text: 'The showcase brought 200 people and 23 projects to a coffee shop.',
+    href: '/shows#spill',
+  },
+  {
+    title: 'SIGHORSE 2025',
+    meta: 'December 2025',
+    text: 'Purdue Hackers presented the journal of summer projects at spill.',
+    href: 'https://sig.horse/',
+  },
+  {
+    title: 'Commit Overflow',
+    meta: 'December 2025 to January 2026',
+    text: 'The winter-break project challenge ran from December 22, 2025 to January 12, 2026.',
+    href: 'https://commit.purduehackers.com/',
+  },
+  {
+    title: 'BENTO',
+    meta: 'April 2026',
+    text: 'The event consisted of lightning talks.',
+    href: '/shows#bento',
+  },
+  {
+    title: 'waveforum',
+    meta: 'December 2026',
+    text: 'Purdue Hackers scheduled waveforum for December 5.',
+    href: '/shows#waveforum',
+  },
+];
+
+const answers = [
+  {
+    q: 'Description',
+    a: 'Purdue Hackers is a community of Purdue students, hobbyists, engineers, and artists. Members build creative projects in software, hardware, design, and art.',
+  },
+  {
+    q: 'Eligibility',
+    a: 'Anyone at Purdue can attend, regardless of major, year, or experience. Beginners take part in the same activities as experienced attendees.',
+    href: '/hack-night',
+    label: 'Hack Night',
+  },
+  {
+    q: 'Cost',
+    a: 'Hack Night is free. Membership has no dues or required time commitment.',
+  },
+  {
+    q: 'Time and location',
+    a: 'Hack Night usually begins at 8 PM on Fridays at the HIVE (BHEE 270/280). It ends when the last attendee leaves.',
+    href: '/hack-night#getting-there',
+    label: 'Hack Night venue and directions',
+  },
+  {
+    q: 'Non-Purdue members',
+    a: 'People outside Purdue can join the Discord server. Access to spaces, tools, and grants is reserved for Purdue students and longstanding members.',
+    href: '/community',
+    label: 'Purdue Hackers community information',
+  },
+  {
+    q: 'Resources',
+    a: 'Purdue Hackers offers a makerspace and µgrants of up to $1000. Members can help one another with projects.',
+    href: '/makerspace',
+    label: 'Makerspace equipment and access',
+    href2: '/support',
+    label2: 'µgrants',
+  },
+  {
+    q: 'Getting more involved',
+    a: 'Members can lead a Session, design a badge, or present at Checkpoints. They can also exhibit at a show or adopt an open-source project.',
+    href: 'https://phack.rs/roles',
+    label: 'Purdue Hackers open roles',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Purdue Hackers is a year-round project community founded in 2013. Members work on software, hardware, design, and art."
+>
+  <main id="main" class="content-page">
+    <h1>About</h1>
+    <p>
+      Purdue Hackers is a community for Purdue students who build projects
+      outside class. It was founded in 2013.
+    </p>
+
+    <section>
+      <h2>Mission and activities</h2>
+      <!-- added: origin/main:src/pages/index.astro -->
+      <p>
+        Purdue Hackers aims to make Purdue one of the best places in the world
+        to be a young and ambitious builder. The club supports talented and
+        curious people working on ambitious projects in software, hardware, and
+        design.
+      </p>
+      <!-- added: approved brief and origin/main:src/pages/index.astro -->
+      <p>
+        Purdue Hackers is a year-round club. It is separate from hackathons. <a
+          href="/hack-night">Hack Night</a
+        > provides time each week to work on a project. Members may also attend hackathons.
+      </p>
+      <!-- added: https://evergreen.purduehackers.com/ -->
+      <!-- verify: Confirm whether the club wants to publish the Organizer and Hack Bishop role names on this page. -->
+      <p>
+        <a href="https://evergreen.purduehackers.com/">Evergreen</a> documents two
+        roles, Organizers and Hack Bishops.
+      </p>
+    </section>
+
+    <section>
+      <h2>Participation and membership</h2>
+      <!-- added: approved brief, membership policy -->
+      <!-- verify: Confirm the no-dues and no-required-commitment policy against the club’s current membership information. -->
+      <!-- verify: Confirm whether Hack Night admits people without a Purdue affiliation and how longstanding membership affects access to club resources. -->
+      <dl>
+        {
+          answers.map((item) => (
+            <div>
+              <dt>{item.q}</dt>
+              <dd>
+                {item.a}
+                {item.href && (
+                  <Fragment>
+                    {' '}
+                    <a
+                      href={item.href}
+                      target={
+                        item.href.startsWith('https://') ? '_blank' : undefined
+                      }
+                      rel={
+                        item.href.startsWith('https://')
+                          ? 'noopener noreferrer'
+                          : undefined
+                      }
+                    >
+                      {item.label}
+                    </a>
+                  </Fragment>
+                )}
+                {item.href2 && (
+                  <Fragment>
+                    {' '}
+                    <a href={item.href2}>{item.label2}</a>
+                  </Fragment>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>Purdue Hackers history</h2>
+      <p>
+        The <a
+          href="https://blog.purduehackers.com/"
+          target="_blank"
+          rel="noopener noreferrer">Purdue Hackers blog</a
+        > documents the club’s history, including unsuccessful changes.
+      </p>
+      <!-- added: src/pages/hack-night.astro for Hack Night 2.0 and The Best Badge We’ve Ever Made -->
+      <!-- added: src/pages/events.astro, https://sig.horse/, and https://commit.purduehackers.com/ for SIGHORSE 2025 and Commit Overflow -->
+      <ol>
+        {
+          timeline.map((row) => (
+            <li>
+              {row.href ? (
+                <a
+                  href={row.href}
+                  target={
+                    row.href.startsWith('https://') ? '_blank' : undefined
+                  }
+                  rel={
+                    row.href.startsWith('https://')
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
+                >
+                  {row.title}
+                </a>
+              ) : (
+                row.title
+              )}
+              {` (${row.meta}). `}
+              {row.text}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>
+        The <a href={DISCORD_URL} target="_blank" rel="noopener"
+          >Purdue Hackers Discord server</a
+        > is the fastest way to reach the club. The email address for press, partnerships,
+        and sponsorship is <a href={`mailto:${CONTACT_EMAIL}`}
+          >{CONTACT_EMAIL}</a
+        >.
+      </p>
+    </section>
+  </main>
+</BaseLayout>

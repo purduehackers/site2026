@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" shape-rendering="crispEdges">
+  <rect width="72" height="72"/>
+  <!-- pixel question mark on a 6px grid: waveforum is still to come -->
+  <path fill="#fff" d="M24 12h24v6H24zM18 18h12v6H18zM42 18h12v6H42zM42 24h12v6H42zM36 30h12v6H36zM30 36h12v6H30zM30 42h12v6H30zM30 54h12v6H30z"/>
+</svg>

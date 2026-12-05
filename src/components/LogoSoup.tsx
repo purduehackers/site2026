@@ -10,6 +10,14 @@ export interface NormalizedLogo {
   height: number;
   /** Optical-center nudge, already expressed in em. Null when already centered. */
   transform?: string | null;
+  /** Extra grid space for wide lockups whose lettering needs a larger size. */
+  columns?: number;
+  /** Preserve opaque light/dark detail that a flat white silhouette would lose. */
+  preserveContrast?: boolean;
+  /** Optional solid color for the hover/focus layer. */
+  brandColor?: string;
+  /** Restrict the color reveal to part of the artwork, leaving the rest white. */
+  brandClip?: string;
 }
 
 interface LogoGridProps {
@@ -51,12 +59,15 @@ export default function LogoGrid({
             target={logo.url ? '_blank' : undefined}
             style={{
               width: `${logo.width / BASE_SIZE}em`,
-              height: `${logo.height / BASE_SIZE}em`,
+              maxWidth: '100%',
+              aspectRatio: `${logo.width} / ${logo.height}`,
               transform: logo.transform ?? undefined,
+              gridColumn: logo.columns ? `span ${logo.columns}` : undefined,
             }}
           >
-            {/* Two copies of the same artwork: a white silhouette at rest, with
-                the brand-coloured original fading in over it on hover. The colour
+            {/* Two copies of the same artwork: monochrome at rest, with
+                the brand-coloured original fading in over it on hover. Logos
+                with opaque internal detail retain their grayscale contrast. The colour
                 swap can't be a filter transition — see the note in global.css. */}
             <img
               src={logo.src}
@@ -66,17 +77,34 @@ export default function LogoGrid({
               loading="lazy"
               decoding="async"
               className="logo-grid-img logo-grid-img--wash"
+              style={
+                logo.preserveContrast ? { filter: 'grayscale(1)' } : undefined
+              }
             />
-            <img
-              src={logo.src}
-              alt=""
-              aria-hidden="true"
-              width={logo.width}
-              height={logo.height}
-              loading="lazy"
-              decoding="async"
-              className="logo-grid-img logo-grid-img--brand"
-            />
+            {logo.brandColor ? (
+              <span
+                aria-hidden="true"
+                className="logo-grid-img logo-grid-img--brand logo-grid-img--tint"
+                style={{
+                  backgroundColor: logo.brandColor,
+                  maskImage: `url("${logo.src}")`,
+                }}
+              />
+            ) : (
+              <img
+                src={logo.src}
+                alt=""
+                aria-hidden="true"
+                width={logo.width}
+                height={logo.height}
+                loading="lazy"
+                decoding="async"
+                className="logo-grid-img logo-grid-img--brand"
+                style={
+                  logo.brandClip ? { clipPath: logo.brandClip } : undefined
+                }
+              />
+            )}
           </Cell>
         );
       })}

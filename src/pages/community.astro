@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RelativeTime from '../components/RelativeTime.astro';
+import { getLatestShip } from '../lib/ships';
+import { getLatestPost } from '../lib/blog';
+import { DISCORD_URL } from '../data/site';
+
+const [ship, post] = await Promise.all([getLatestShip(), getLatestPost()]);
+const BLOG = 'https://blog.purduehackers.com/posts';
+
+const artifacts = [
+  {
+    title: 'Passports',
+    text: 'are handmade booklets that contain an NFC chip. They serve as official identification for the Republic of Hackerland.',
+    href: `${BLOG}/papers-please`,
+  },
+  {
+    title: 'The Sign',
+    text: 'is a meter-tall glider that lights up in colors that represent the current time.',
+    href: `${BLOG}/sign`,
+  },
+  {
+    title: 'Lightning Time',
+    text: 'expresses the time of day in hexadecimal and assigns three colors to each moment.',
+    href: `${BLOG}/lightning-time`,
+  },
+  {
+    title: 'Door Opener',
+    text: 'opens the door to Hack Night when a passport is scanned. The second version added a Bluetooth-controlled door actuator.',
+    href: `${BLOG}/door-opener-2`,
+  },
+  {
+    title: 'SIGHORSE',
+    text: 'is a parody academic journal that documents projects members built over the summer.',
+    href: 'https://sig.horse/',
+  },
+];
+
+const sites = [
+  [
+    'Purdue Hackers Ships',
+    'lists completed projects in reverse chronological order.',
+    'https://ships.purduehackers.com/',
+  ],
+  [
+    'The Purdue Hackers blog',
+    'documents how members made their projects.',
+    'https://blog.purduehackers.com/',
+  ],
+  [
+    'The Purdue Hackers event calendar',
+    'lists events and includes photos.',
+    'https://events.purduehackers.com/',
+  ],
+  [
+    'The Purdue Hackers Webring',
+    'connects member websites.',
+    'https://ring.purduehackers.com/',
+  ],
+  [
+    'Shelter',
+    'lists projects seeking new maintainers.',
+    'https://shelter.purduehackers.com/',
+  ],
+  [
+    'The Purdue Hackers merchandise site',
+    'hosts the merchandise shop and archive.',
+    'https://merch.purduehackers.com/',
+  ],
+  [
+    'Ask Purdue Hackers',
+    'accepts questions about Purdue Hackers.',
+    'https://ask.purduehackers.com/',
+  ],
+] as const;
+---
+
+<BaseLayout
+  title="Community"
+  description="Purdue Hackers has more than 3,000 people on Discord. Members meet at Friday Hack Nights and share projects through the Ships feed and the Purdue Hackers blog."
+>
+  <main id="main" class="content-page">
+    <h1>Community</h1>
+    <p>
+      More than 3,000 people belong to the <a
+        href={DISCORD_URL}
+        target="_blank"
+        rel="noopener">Purdue Hackers Discord server</a
+      >. Members meet in person at Friday <a href="/hack-night">Hack Nights</a> and
+      build projects for the community.
+    </p>
+
+    <!-- verify: Review the latest ship before reproducing its text or author credit. The Ships feed links to the original content. -->
+    {
+      ship && (
+        <section>
+          <h2>Latest project in #ship</h2>
+          <p>
+            The latest project was posted{' '}
+            <RelativeTime datetime={ship.shippedAt} />. The project is on{' '}
+            <a
+              href="https://ships.purduehackers.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              Purdue Hackers Ships
+            </a>
+            .
+          </p>
+        </section>
+      )
+    }
+
+    <section>
+      <h2>Discord and membership</h2>
+      <!-- added: origin/main:src/pages/index.astro and https://makerspace.purduehackers.com/ -->
+      <ul>
+        <li>Members share finished projects in <b>#ship</b>.</li>
+        <li>Members ask for technical help in <b>#code</b>.</li>
+        <li>Members use <b>#lounge</b> for general conversation.</li>
+        <li>
+          Members use <b>#makerspace</b> to arrange makerspace access and request
+          project lockers.
+        </li>
+      </ul>
+      <!-- added: approved brief, membership policy -->
+      <!-- verify: Confirm the no-dues and no-required-commitment policy against the club’s current membership information. -->
+      <!-- verify: This page and About say longstanding members. Confirm whether all community members can use the makerspace and which restrictions apply to other resources. -->
+      <p>
+        Anyone can join the Discord server, including people without a Purdue
+        affiliation. Membership has no dues or required time commitment. Access
+        to space, tools, and funding is reserved for Purdue students and
+        longstanding members.
+      </p>
+      <!-- verify: Check new blog headlines for personal names before using the headline as the link label. -->
+      {
+        post && (
+          <p>
+            <a href={post.link} target="_blank" rel="noopener noreferrer">
+              {/^Bits Newsletter [0-9]+$/.test(post.title)
+                ? post.title
+                : 'The latest Purdue Hackers blog post'}
+            </a>{' '}
+            is available on the club blog.
+          </p>
+        )
+      }
+      <!-- added: review of https://evergreen.purduehackers.com/ and the public Purdue Hackers site -->
+      <!-- verify: Check whether Purdue Hackers has a public code of conduct and link to it if one exists. -->
+    </section>
+
+    <section id="artifacts">
+      <h2>Projects built by members</h2>
+      <p>
+        The <a
+          href="https://time.purduehackers.com/"
+          target="_blank"
+          rel="noopener noreferrer">Lightning Time clock</a
+        > shows the current time.
+      </p>
+      <ul>
+        <!-- verify: project credits available at https://blog.purduehackers.com/ -->
+        <!-- added: https://blog.purduehackers.com/posts/door-opener-2 for the Bluetooth-controlled door actuator -->
+        <!-- verify: credit available at https://blog.purduehackers.com/posts/door-opener-2 -->
+        {
+          artifacts.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.title}
+              </a>{' '}
+              {item.text}
+            </li>
+          ))
+        }
+        <!-- added: 922b5a2:src/pages/community.astro and https://burst.purduehackers.com/ -->
+        <li>
+          Weekly acrylic badges made by Hack Night members were displayed at
+          BURST in 2024. The <a href={`${BLOG}/the-best-badge`}
+            >badge project write-up</a
+          > describes one of the designs.
+        </li>
+        <!-- added: 922b5a2:src/pages/community.astro and 922b5a2:src/pages/hack-night.astro -->
+        <li>
+          The Phone Bell is a rotary phone that rings the doorbell when dialed.
+          It was displayed at <a href="https://burst.purduehackers.com/"
+            >BURST</a
+          >.
+        </li>
+        <!-- added: 922b5a2:src/pages/community.astro and 922b5a2:src/pages/hack-night.astro -->
+        <li>
+          The Awestruck Printer uses a receipt printer to print activity from
+          the room as it happens. It was displayed at <a
+            href="https://burst.purduehackers.com/">BURST</a
+          >.
+        </li>
+      </ul>
+      <p>
+        Wack Hacker is a bot that helps run the Discord server. A Hack Night
+        dashboard and other projects are available on <a
+          href="https://github.com/purduehackers"
+          target="_blank"
+          rel="noopener noreferrer">Purdue Hackers’ GitHub</a
+        >.
+      </p>
+    </section>
+
+    <section>
+      <h2>Purdue Hackers websites</h2>
+      <ul>
+        {
+          sites.map(([name, text, href]) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener">
+                {name}
+              </a>{' '}
+              {text}
+            </li>
+          ))
+        }
+        <!-- added: https://evergreen.purduehackers.com/ -->
+        <li>
+          Purdue Hackers began developing <a
+            href="https://evergreen.purduehackers.com/">Evergreen</a
+          >, its knowledge base, in January 2025. It documents how the club
+          operates. Members and alumni contribute through pull requests.
+        </li>
+        <!-- added: https://commit.purduehackers.com/ -->
+        <li>
+          The <a href="https://commit.purduehackers.com/"
+            >Commit Overflow website</a
+          > documents the annual winter-break project challenge.
+        </li>
+        <!-- added: https://grants.purduehackers.com/ -->
+        <li>
+          The <a href="https://grants.purduehackers.com/">µgrants website</a> explains
+          the funding program.
+        </li>
+        <!-- added: https://makerspace.purduehackers.com/ -->
+        <li>
+          The <a href="https://makerspace.purduehackers.com/"
+            >makerspace website</a
+          > lists equipment and visiting hours.
+        </li>
+        <!-- added: src/lib/printHive.ts -->
+        <li>
+          <a href="https://print.purduehackers.com/">PrintHive</a> hosts the public
+          print queue.
+        </li>
+        <!-- added: https://time.purduehackers.com/ -->
+        <li>
+          The <a href="https://time.purduehackers.com/">Lightning Time site</a> displays
+          the hexadecimal clock.
+        </li>
+        <!-- added: https://lunar.purduehackers.com/ -->
+        <!-- verify: Confirm the Lunar Lander description. The site describes a multiplayer lunar lander game. -->
+        <li>
+          <a href="https://lunar.purduehackers.com/">Lunar Lander</a> is a multiplayer
+          game.
+        </li>
+        <!-- added: https://phack.rs/roles -->
+        <li>
+          The <a href="https://phack.rs/roles">Purdue Hackers open roles page</a
+          > lists ways to get involved.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Purdue Hackers on other platforms</h2>
+      <!-- added: src/layouts/BaseLayout.astro sameAs and src/components/SiteFooter.astro -->
+      <ul>
+        <li>
+          Most Purdue Hackers projects are open source and available on <a
+            href="https://github.com/purduehackers">GitHub</a
+          >.
+        </li>
+        <li>
+          <a href="https://www.instagram.com/purduehackers/"
+            >Purdue Hackers on Instagram</a
+          >
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/company/purdue-hackers/"
+            >Purdue Hackers on LinkedIn</a
+          >
+        </li>
+        <li><a href="https://x.com/purduehackers/">Purdue Hackers on X</a></li>
+        <li>
+          <a href="https://www.youtube.com/@PurdueHackers/"
+            >Purdue Hackers on YouTube</a
+          >
+        </li>
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

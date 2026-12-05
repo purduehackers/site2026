@@ -20,9 +20,16 @@
     "url": "https://neuralink.com"
   },
   {
-    "name": "Million",
-    "src": "/logos/million-color.svg",
-    "url": "https://million.dev"
+    "name": "Cognition",
+    "src": "/logos/cognition-color.svg",
+    "url": "https://cognition.com",
+    "brandColor": "#2200ff"
+  },
+  {
+    "name": "PlanetScale",
+    "src": "/logos/planetscale-color.svg",
+    "url": "https://planetscale.com",
+    "brandColor": "#f35815"
   },
   {
     "name": "Kleiner Perkins",
@@ -36,9 +43,10 @@
   },
   { "name": "Zed", "src": "/logos/zed-color.svg", "url": "https://zed.dev" },
   {
-    "name": "Walmart",
-    "src": "/logos/walmart-color.svg",
-    "url": "https://www.walmart.com"
+    "name": "SpaceXAI",
+    "src": "/logos/spacexai-color.svg",
+    "url": "https://x.ai",
+    "brandColor": "#b0b0b0"
   },
   {
     "name": "Paper",
@@ -56,9 +64,9 @@
     "url": "https://thebrowser.company"
   },
   {
-    "name": "SpaceXAI",
-    "src": "/logos/spacexai-color.svg",
-    "url": "https://x.ai"
+    "name": "Walmart",
+    "src": "/logos/walmart-color.svg",
+    "url": "https://www.walmart.com"
   },
   {
     "name": "Cloudflare",
@@ -66,9 +74,28 @@
     "url": "https://www.cloudflare.com"
   },
   {
+    "name": "Million",
+    "src": "/logos/million-color.svg",
+    "url": "https://million.dev"
+  },
+  {
+    "name": "Bechtel Innovation Design Center",
+    "src": "/logos/bechtel-color.png",
+    "url": "https://www.purdue.edu/bidc/",
+    "scale": 2,
+    "columns": 2,
+    "preserveContrast": true
+  },
+  {
+    "name": "AndyMark",
+    "src": "/logos/andymark-color.png",
+    "url": "https://andymark.com/"
+  },
+  {
     "name": "Duckietown",
     "src": "/logos/duckietown-color.png",
     "url": "https://duckietown.com",
-    "scale": 2
+    "scale": 1.5,
+    "brandClip": "inset(0 69% 0 0)"
   }
 ]

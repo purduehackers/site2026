@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import sponsors from '../data/sponsors.normalized.json';
+import { CONTACT_EMAIL, DONATE_URL } from '../data/site';
+
+const GRANTS = 'https://grants.purduehackers.com/';
+
+const funded = [
+  ['The Sign', 'displays the time.'],
+  ['Portraits of a Star', 'is a series of paintings.'],
+  ['Spread The Love', 'is a dating simulation game.'],
+  ['Beacons', 'are devices that help people introduce one another.'],
+  ['Mini Notebooks', 'have custom pages.'],
+  ['What Was Left Behind', 'is an artwork.'],
+] as const;
+---
+
+<BaseLayout
+  title="Support"
+  description="Purdue Hackers offers µgrants of up to $1000 for student projects and artworks at Purdue. Donations support µgrants and other club activities."
+>
+  <main id="main" class="content-page">
+    <h1>Support</h1>
+    <!-- added: https://grants.purduehackers.com/ -->
+    <p>
+      Purdue Hackers offers µgrants of up to $1000 for student projects and
+      artworks at Purdue. Donations also fund club activities and materials.
+    </p>
+
+    <section>
+      <h2>µgrant applications</h2>
+      <!-- added: https://grants.purduehackers.com/ and https://phack.rs/grants-form -->
+      <!-- verify: Recheck the Fall 2026 application status and whether the intake form is still accepting applications. -->
+      <p>
+        Students can apply through the <a
+          href="https://phack.rs/grants-form"
+          target="_blank"
+          rel="noopener noreferrer">µgrants intake form</a
+        >. The <a href={GRANTS} target="_blank" rel="noopener noreferrer"
+          >µgrants website</a
+        > posts the status of applications. On December 2, 2026, the site said Fall
+        2026 applications were under review.
+      </p>
+      <!-- added: https://grants.purduehackers.com/ -->
+      <!-- verify: Ask for detailed eligibility rules, application deadlines, and grant reporting requirements. The public µgrants page does not list them. -->
+      <p>
+        The public µgrants website does not list detailed eligibility rules,
+        deadlines, or reporting requirements.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects funded by µgrants</h2>
+      <ul>
+        <!-- added: https://grants.purduehackers.com/ and origin/main:src/components/PhotoCollageItems.astro -->
+        <!-- verify: credit available at https://grants.purduehackers.com/ -->
+        <li>
+          The <a
+            href="https://github.com/qter-project/qter"
+            target="_blank"
+            rel="noopener noreferrer">Qter Robot project</a
+          > is a computer architecture that performs computations through moves on
+          a Rubik’s Cube. It was shown at spill.
+        </li>
+        <!-- added: https://grants.purduehackers.com/ -->
+        <!-- verify: credit available at https://grants.purduehackers.com/. Confirm that the 2048 AI exhibit was shown at spill. -->
+        <li>
+          2048 AI uses a neural network trained on human games to play 2048. The
+          interactive exhibit used a CRT monitor and a joystick. The project was
+          shown at spill.
+        </li>
+        <!-- added: https://grants.purduehackers.com/ -->
+        <!-- verify: credit available at https://grants.purduehackers.com/ -->
+        <li>
+          The Game Controller Chair doubles as a game controller. It was built
+          at the Bechtel Innovation Design Center.
+        </li>
+        <!-- added: https://grants.purduehackers.com/ -->
+        <!-- verify: credit available at https://grants.purduehackers.com/ -->
+        <li>
+          The Autonomous RC Car uses LiDAR and GPS to navigate. A Jetson
+          computer processes the navigation data onboard.
+        </li>
+        <!-- added: https://grants.purduehackers.com/ -->
+        <!-- verify: credit available at https://grants.purduehackers.com/ -->
+        <li>Echo is a bipedal droid.</li>
+        <!-- verify: credits available at https://grants.purduehackers.com/ -->
+        {
+          funded.map(([name, description]) => (
+            <li>
+              <strong>{name}</strong> {description}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sponsors and individual supporters</h2>
+      <!-- verify: individual supporter credits available at origin/main:src/pages/index.astro -->
+      <p>Companies and individual supporters back Purdue Hackers.</p>
+      <ul>
+        {
+          sponsors.map(({ name, url }) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="back-us" aria-labelledby="back-us-title">
+      <h2 id="back-us-title">Donations and other support</h2>
+      <p>
+        Donations go through <a href={DONATE_URL} target="_blank" rel="noopener"
+          >HCB</a
+        > to <b>Hackers at Purdue</b>. Hack Club, a 501(c)(3) nonprofit, is the
+        fiscal sponsor.
+      </p>
+      <p>
+        Donations support <a href={GRANTS}>µgrants</a> and <a
+          href="https://blog.purduehackers.com/posts/the-best-badge">badges</a
+        >. They also fund <a href="/makerspace">filament</a>, <a
+          href="/hack-night">pizza</a
+        >, and <a href="/shows">shows</a>.
+      </p>
+      <p>
+        Individual donors can contact <a href={`mailto:${CONTACT_EMAIL}`}
+          >{CONTACT_EMAIL}</a
+        > to fund µgrants directly. Other ways to support the club include leading
+        a talk or workshop at a <a href="/events">Purdue Hackers event</a> and adopting
+        a project through <a
+          href="https://shelter.purduehackers.com/"
+          target="_blank"
+          rel="noopener noreferrer">Shelter</a
+        >. Members can also bring a friend to Friday <a href="/hack-night"
+          >Hack Night</a
+        >.
+      </p>
+    </section>
+  </main>
+</BaseLayout>

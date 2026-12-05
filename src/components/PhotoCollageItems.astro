@@ -19,8 +19,7 @@ const { ship, post } = Astro.props;
 
 const blogHref = post?.link ?? 'https://blog.purduehackers.com/';
 const blogTitle = post?.title ?? 'Latest Purdue Hackers blog post';
-const blogImage =
-  post?.ogImage ?? 'https://blog.purduehackers.com/og/posts/sighorse.png';
+const blogImage = post?.ogImage;
 ---
 
 <a
@@ -48,30 +47,42 @@ const blogImage =
   data-caption-title="Latest Blog"
   data-caption-desc="Stories and write-ups from the community"
 >
-  <RemoteImage
-    src={blogImage}
-    alt={blogTitle}
-    width={1200}
-    height={630}
-    widths={[320, 480, 640, 800, 960, 1280]}
-    sizes="340px"
-  />
+  {
+    blogImage ? (
+      <RemoteImage
+        src={blogImage}
+        alt={blogTitle}
+        width={1200}
+        height={630}
+        widths={[320, 480, 640, 800, 960, 1280]}
+        sizes="340px"
+      />
+    ) : (
+      <span class="collage-fallback">{blogTitle}</span>
+    )
+  }
 </a>
 <a
   href="https://ships.purduehackers.com/"
   target="_blank"
   class="photo-collage__piece photo-collage__piece--4 photo-collage__card photo-collage__card--ships"
-  data-caption-title="Latest #ship"
+  data-caption-title={ship ? 'Latest #ship' : 'Purdue Hackers Ships'}
   data-caption-desc="Share what you've made in our Discord"
 >
-  <ShipCard ship={ship} />
+  {
+    ship ? (
+      <ShipCard ship={ship} />
+    ) : (
+      <span class="collage-fallback">Explore #ship</span>
+    )
+  }
 </a>
 <a
-  href="https://events.purduehackers.com/"
+  href="/hack-night"
   target="_blank"
   class="photo-collage__piece photo-collage__piece--5 photo-collage__piece--photo"
   data-caption-title="Hack Night"
-  data-caption-desc="Every Friday night at the Bechtel Center, working on technical creative projects until the last person leaves"
+  data-caption-desc="Friday nights at the HIVE (BHEE 270/280), working on technical creative projects until the last person leaves"
 >
   <DitheredPhoto src={img3} alt="Hack Night" desktopWidth={276} />
 </a>
@@ -93,3 +104,16 @@ const blogImage =
 >
   <DitheredPhoto src={img5} alt="Qter" desktopWidth={316} />
 </a>
+
+<style>
+  .collage-fallback {
+    display: grid;
+    min-height: 8rem;
+    align-content: center;
+    padding: 1.25rem;
+    background: #151515;
+    color: var(--color-bg);
+    font-family: var(--font-inconsolata);
+    font-size: 1.25rem;
+  }
+</style>

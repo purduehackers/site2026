@@ -1,0 +1,310 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  KIND_CATEGORY,
+  eventDate,
+  getEvents,
+  groupByMonth,
+  splitEvents,
+  type SiteEvent,
+} from '../lib/events';
+import { CONTACT_EMAIL, EVENTS_URL } from '../data/site';
+
+const events = await getEvents();
+const { upcoming, past } = splitEvents(events ?? []);
+const recent = past.slice(0, 12);
+const waveforumAhead = Date.now() < Date.parse('2026-12-06T05:00:00Z');
+
+const eventDetails = (event: SiteEvent) =>
+  [
+    eventDate.long(event.start),
+    eventDate.time(event.start),
+    event.location,
+    KIND_CATEGORY[event.kind],
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+const reviewedSummaries = [
+  [
+    'Every Friday night, we run Hack Night',
+    'Purdue Hackers holds a weekly pop-up makerspace at the HIVE (BHEE 270/280). The club provides space, power, and snacks. All experience levels are welcome.',
+  ],
+  [
+    'Hack Night is back in the HIVE!',
+    'Hack Night returned to the HIVE before Fall Break. The event listing includes a recap.',
+  ],
+  [
+    'Get tips on your YC application',
+    'The workshop covered YC applications and helped attendees record application videos. A tripod, microphones, and a backdrop were available.',
+  ],
+  [
+    'Sentry is stopping by',
+    'Sentry hosted a Lunch & Learn about developer tools for error tracking and performance monitoring. Its tools serve organizations ranging from startups to Fortune 500 companies.',
+  ],
+  [
+    'Build your first website with Neocities!',
+    'Attendees built a first website with Neocities. The workshop required no prior experience.',
+  ],
+  [
+    'Neuralink engineers will be giving',
+    'Engineers from Neuralink presented the company’s technology and discussed its development and technical challenges.',
+  ],
+] as const;
+
+const reviewedTitles = new Set([
+  'Apply to YC Workshop',
+  'Sentry Lunch & Learn',
+  'Personal Website Workshop',
+  'Neuralink Tech Talk',
+]);
+
+function eventCopy(event: SiteEvent) {
+  if (
+    event.summary?.includes('is the creator of curl') &&
+    event.name.startsWith('Fireside Chat')
+  ) {
+    return {
+      title: 'Fireside chat',
+      summary: 'The event featured the creator of curl.',
+    };
+  }
+  const title =
+    reviewedTitles.has(event.name) ||
+    /^Hack Night [0-9]+(?:\.[0-9]+)+$/.test(event.name)
+      ? event.name
+      : KIND_CATEGORY[event.kind];
+  const summary = reviewedSummaries.find(([opening]) =>
+    event.summary?.startsWith(opening)
+  )?.[1];
+  return { title, summary };
+}
+
+const words = [
+  {
+    name: 'Workshop',
+    text: 'Participants build the same small project before adapting it. Workshops are suitable for beginners. Fall topics include Rust, personal websites, and applications to YC.',
+  },
+  {
+    name: 'Session',
+    text: 'A member teaches a topic of their choice during Hack Night. Any member can lead a Session.',
+  },
+  {
+    name: 'Circle',
+    text: 'A small group meets at each Hack Night during the semester to pursue a shared interest. Art Circle is currently active.',
+  },
+  {
+    name: 'Guest event',
+    text: 'Purdue Hackers hosts guest talks, question-and-answer sessions, and lunches. The calendar lists these events as Special.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Events"
+  description="The Purdue Hackers event calendar lists Hack Nights, workshops, guest talks, and callouts. The club also organizes Commit Overflow, SIGHORSE, and public shows."
+>
+  <main id="main" class="content-page">
+    <h1>Events</h1>
+    <p>
+      Purdue Hackers holds <a href="/hack-night">Hack Night</a> weekly and schedules
+      workshops and guest events during the semester. Its <a href="/shows"
+        >public shows</a
+      > usually take place near the end of a semester.
+      <!-- added: https://www.purduehackers.com/ and https://events.purduehackers.com/ -->
+      <!-- verify: The homepage describes an end-of-year show. The calendar records shows in December and April. Confirm the usual schedule. -->
+    </p>
+
+    <section>
+      <h2>Event types and Hack Night activities</h2>
+      <dl>
+        {
+          words.map((word) => (
+            <div>
+              <dt>{word.name}</dt>
+              <dd>{word.text}</dd>
+            </div>
+          ))
+        }
+        <!-- added: https://events.purduehackers.com/ and src/lib/events.ts -->
+        <!-- verify: Confirm the Callout definition and whether B-Involved should be listed as a recruitment example. -->
+        <div>
+          <dt>Callout</dt>
+          <dd>
+            A callout introduces prospective members to Purdue Hackers at the
+            start of a semester. Recruitment also takes place at fairs such as
+            B-Involved and the CS club fair.
+          </dd>
+        </div>
+        <!-- added: src/pages/hack-night.astro -->
+        <div>
+          <dt>Checkpoint</dt>
+          <dd>
+            A participant has two minutes at the projector to show the progress
+            they made at Hack Night. Checkpoints usually start around midnight.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="calendar">
+      <h2>Event calendar</h2>
+      <p>
+        All event times are Eastern. The full schedule is available in the <a
+          href={EVENTS_URL}
+          target="_blank"
+          rel="noopener noreferrer">Purdue Hackers event calendar</a
+        >.
+      </p>
+      <!-- added: event summaries from https://events.purduehackers.com/ via src/lib/events.ts -->
+      <!-- verify: Review new titles and summaries for personal names and first-person copy before reproducing them. Unreviewed listings still link to the event. -->
+      <!-- added: https://events.purduehackers.com/events/show/waveforum -->
+      <!-- verify: The waveforum event link returned a listing on December 2, 2026. Confirm that it remains live. -->
+      {
+        waveforumAhead && (
+          <p>
+            Purdue Hackers has scheduled{' '}
+            <a href="/shows#waveforum">waveforum</a> for December 5 at 7 PM. The{' '}
+            <a href={`${EVENTS_URL}/events/show/waveforum`}>
+              waveforum event listing
+            </a>{' '}
+            includes RSVP information.
+          </p>
+        )
+      }
+      {
+        events && upcoming.length + recent.length > 0 ? (
+          <>
+            {upcoming.length > 0 && (
+              <>
+                <h3 id="cal-soon">Upcoming events</h3>
+                <ul>
+                  {upcoming.map((event) => {
+                    const { title, summary } = eventCopy(event);
+                    return (
+                      <li>
+                        <a href={event.url}>{title}</a>
+                        {' · '}
+                        {eventDetails(event)}
+                        {summary && <p>{summary}</p>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
+            {recent.length > 0 && (
+              <details>
+                <summary>Recent events</summary>
+                <p>
+                  <label>
+                    Filter recent events
+                    <select name="kind">
+                      <option value="all">All</option>
+                      <option value="hack-night">Hack nights</option>
+                      <option value="workshop">Workshops</option>
+                      <option value="special">Guests</option>
+                    </select>
+                  </label>
+                </p>
+                {groupByMonth(recent).map((group) => (
+                  <div data-month>
+                    <h3>{group.month}</h3>
+                    <ul>
+                      {group.events.map((event) => {
+                        const { title, summary } = eventCopy(event);
+                        return (
+                          <li data-kind={event.kind}>
+                            <a href={event.url}>{title}</a>
+                            {' · '}
+                            {eventDetails(event)}
+                            {summary && <p>{summary}</p>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </details>
+            )}
+          </>
+        ) : (
+          <p>
+            {events
+              ? 'The calendar has no upcoming or recent events to display.'
+              : 'The event calendar is temporarily unavailable.'}{' '}
+            The complete schedule is on{' '}
+            <a href={EVENTS_URL} target="_blank" rel="noopener noreferrer">
+              the Purdue Hackers events site
+            </a>
+            . Hack Night is usually Fridays at 8 PM in the HIVE.
+          </p>
+        )
+      }
+    </section>
+
+    <section>
+      <h2>Seasonal programs</h2>
+      <h3>Commit Overflow</h3>
+      <p>
+        Commit Overflow is a winter-break challenge. Participants work on their
+        projects every day and share updates on Discord. Eligible projects
+        include code, art, hardware, and writing.
+      </p>
+      <!-- added: https://commit.purduehackers.com/ -->
+      <!-- verify: The recap reports 21 days of building. The published dates cover 22 calendar days when counted inclusively. -->
+      <p>
+        The 2025 round ran from December 22, 2025 to January 12, 2026. The <a
+          href="https://commit.purduehackers.com/"
+          target="_blank"
+          rel="noopener noreferrer">Commit Overflow recap</a
+        > reports 21 days of building. It records 59 participants, 1,121 commits,
+        and 6,871 messages.
+      </p>
+
+      <h3>SIGHORSE</h3>
+      <!-- added: https://sig.horse/ -->
+      <p>
+        SIGHORSE stands for the Special Interest Group in HORSEing around. It is
+        a parody academic journal about projects that members made in summer
+        2025. Purdue Hackers first presented the issue at spill on December 6,
+        2025. The <a
+          href="https://sig.horse/"
+          target="_blank"
+          rel="noopener noreferrer">SIGHORSE website</a
+        > provides a free PDF.
+      </p>
+      <!-- added: https://sig.horse/ -->
+      <p>
+        The perfect-bound A5 print edition has 307 pages, including 189 in
+        color. The print run received 63 orders.
+      </p>
+      <!-- added: https://sig.horse/ -->
+      <p>
+        Requests for another print run can be sent to <a
+          href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a
+        >.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  // Filter the recent list by kind; months with nothing left hide too.
+  const months = document.querySelectorAll<HTMLElement>('[data-month]');
+  const filter = document.querySelector<HTMLSelectElement>(
+    '#calendar select[name="kind"]'
+  );
+
+  filter?.addEventListener('change', () => {
+    const { value } = filter;
+    months.forEach((month) => {
+      let shown = 0;
+      month.querySelectorAll<HTMLElement>('li[data-kind]').forEach((item) => {
+        item.hidden = value !== 'all' && item.dataset.kind !== value;
+        if (!item.hidden) shown++;
+      });
+      month.hidden = shown === 0;
+    });
+  });
+</script>

@@ -5,7 +5,7 @@ export interface LatestPost {
   title: string;
   link: string;
   slug: string;
-  ogImage: string;
+  ogImage: string | null;
   date: string;
 }
 
@@ -64,11 +64,20 @@ export async function getLatestPost(): Promise<LatestPost | null> {
     const slug = slugFromLink(link);
     if (!title || !link || !slug) throw new Error("Incomplete feed item");
 
+    // Posts without generated art use a text preview.
+    const ogImage = `${OG_BASE}/${slug}.png`;
+    const hasArt = await fetch(ogImage, {
+      method: "HEAD",
+      signal: AbortSignal.timeout(2000),
+    })
+      .then((response) => response.ok)
+      .catch(() => false);
+
     const post: LatestPost = {
       title,
       link,
       slug,
-      ogImage: `${OG_BASE}/${slug}.png`,
+      ogImage: hasArt ? ogImage : null,
       date: formatDate(tag(block, "pubDate")),
     };
 

@@ -1,0 +1,534 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HackNightPhotos from '../components/HackNightPhotos.astro';
+import { getEvents, splitEvents } from '../lib/events';
+import { SITE_URL } from '../data/site';
+import { Image } from 'astro:assets';
+import { hackNightPhotos } from '../data/hackNightPhotos';
+import { IMAGE_QUALITY, photoWidths } from '../lib/images';
+
+const photo = (id: number) => hackNightPhotos.find((p) => p.id === id)!;
+
+// wide HIVE shot: ceiling up top, crowd low in the frame
+const banner = photo(3609).src;
+
+const events = await getEvents();
+const next = events
+  ? (splitEvents(events).upcoming.find((e) => e.kind === 'hack-night') ?? null)
+  : null;
+
+// The clock runs 8:00 to 12:00 across the section: Doors with the hands at
+// 8, Checkpoints with both hands at 12 (midnight). No times are shown.
+const beats = [
+  {
+    title: 'Doors',
+    photo: photo(3480),
+    text: 'Find a table and plug in. No project yet? Ask around and see what people are working on.',
+  },
+  {
+    title: 'Kickoff',
+    photo: photo(3546),
+    text: 'Two minutes of announcements, then the weekly laser-cut badge is handed out. A different member designs each one.',
+  },
+  {
+    title: 'Sessions',
+    photo: photo(3643),
+    text: 'A member teaches a short session on the couches. Topics can be technical or not.',
+  },
+  {
+    title: 'Circles',
+    photo: photo(3600),
+    text: 'Small groups that meet every week. Art Circle meets in the fall, so bring a sketchbook.',
+  },
+  {
+    title: 'Checkpoints',
+    photo: photo(3596),
+    text: 'Two minutes at the projector to share what you worked on tonight. Work in progress is welcome.',
+  },
+];
+
+const jsonLd = next
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: next.name,
+        startDate: next.start,
+        ...(next.end ? { endDate: next.end } : {}),
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        eventStatus: 'https://schema.org/EventScheduled',
+        isAccessibleForFree: true,
+        url: next.url,
+        location: {
+          '@type': 'Place',
+          name: next.location ?? 'HIVE (BHEE 270/280), Purdue University',
+          address: 'West Lafayette, IN',
+        },
+        organizer: {
+          '@type': 'Organization',
+          name: 'Purdue Hackers',
+          url: SITE_URL,
+        },
+      },
+    ]
+  : [];
+---
+
+<BaseLayout
+  title="Hack Night"
+  description="Hack Night is a free weekly session where people from every major, at any experience level, work on projects together. Fridays at 8 PM in the HIVE (BHEE 270/280)."
+  jsonLd={jsonLd}
+>
+  <main id="main" class="hn" data-header-dark>
+    <!-- Intro fills the first screen; only the clock's rim peeks in below -->
+    <div class="hn-intro">
+    <Image
+      class="hn-banner"
+      src={banner}
+      alt=""
+      aria-hidden="true"
+      widths={photoWidths(banner.width)}
+      sizes="100vw"
+      quality={IMAGE_QUALITY}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <!-- Hero: title left, Lightning Time countdown right -->
+    <section class="hn-hero">
+      <div class="hn-title">
+        <h1
+          class="font-pixel-hackers text-7xl sm:text-8xl md:text-[8.5rem] leading-[0.85] noselect"
+        >
+          Hack<br />Night
+        </h1>
+        <!-- the Hack Night moon, same pixel crescent as on the home page -->
+        <svg
+          class="hn-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <polygon
+            points="22 17 22 19 21 19 21 20 20 20 20 21 18 21 18 22 16 22 16 23 10 23 10 22 8 22 8 21 6 21 6 20 5 20 5 19 4 19 4 17 3 17 3 15 2 15 2 9 3 9 3 7 4 7 4 5 5 5 5 4 6 4 6 3 8 3 8 2 10 2 10 1 15 1 15 2 13 2 13 3 11 3 11 4 10 4 10 6 9 6 9 8 8 8 8 12 9 12 9 14 10 14 10 16 11 16 11 17 13 17 13 18 15 18 15 19 19 19 19 18 21 18 21 17 22 17"
+          ></polygon>
+        </svg>
+      </div>
+      <div class="hn-countdown" aria-live="off">
+        <p class="hn-countdown__value font-inconsolata">
+          <span data-cd-days>–</span>
+          <span data-cd-lt>–~–~–|–</span>
+        </p>
+        <p class="hn-countdown__label font-inconsolata">
+          until Checkpoints, Saturday 12 AM, in <a
+            href="https://time.purduehackers.com/"
+            target="_blank"
+            rel="noopener noreferrer">Lightning Time</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <p class="hn-blurb font-inconsolata">
+      Hack Night is a free weekly session where people from every major, at any
+      experience level, come together to work on projects. It's at <a
+        href="https://engineering.purdue.edu/HIVE"
+        target="_blank"
+        rel="noopener noreferrer">the HIVE (BHEE 270/280)</a
+      >, every Friday at 8 PM.
+    </p>
+    </div>
+
+    <!-- Schedule: cropped clock sticks on the left; hands turn and the steps
+         orbit its centre as you scroll -->
+    <section
+      class="hn-night"
+      aria-labelledby="hn-night-title"
+      style={`--n:${beats.length}`}
+    >
+      <h2 id="hn-night-title" class="sr-only">What happens at Hack Night</h2>
+      <div class="hn-stage">
+      <div class="hn-clock" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200">
+          <circle r="96" class="hn-clock__rim"></circle>
+          <g class="hn-clock__hour" data-clock-hour>
+            <line y1="8" y2="-40"></line>
+          </g>
+          <g class="hn-clock__minute" data-clock-minute>
+            <line y1="12" y2="-80"></line>
+          </g>
+          <circle r="4.5" class="hn-clock__pin"></circle>
+        </svg>
+      </div>
+      <ol class="hn-steps">
+        {
+          beats.map((beat, i) => (
+            <li class="hn-step" style={`--off:${i};opacity:${i ? 0 : 1}`}>
+              <div class="hn-step__body">
+                <h3 class="font-pixel-hackers">{beat.title}</h3>
+                <p class="font-polysans">{beat.text}</p>
+                <Image
+                  class="hn-step__photo"
+                  src={beat.photo.src}
+                  alt={beat.photo.alt}
+                  width={640}
+                  quality={IMAGE_QUALITY}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
+    </section>
+
+    <HackNightPhotos seeMore={false} scale={1.6} />
+
+    <section class="hn-ship" aria-labelledby="hn-ship-title">
+      <h2 id="hn-ship-title" class="font-pixel-hackers">Checkpoints and ships</h2>
+      <p class="font-polysans">
+        A checkpoint is a snapshot of a project in progress: two minutes to
+        share what you got done this evening, finished or not. A ship is for
+        when the project is done and you want to show it off.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import { lightningFromMs } from '../lib/lightningTime';
+
+  // Countdown to the next Saturday 00:00 (end of Friday).
+  // ponytail: uses the visitor's local clock, so it's off for anyone outside
+  // Eastern time; pin to America/Indiana/Indianapolis if that matters.
+  const days = document.querySelector<HTMLElement>('[data-cd-days]');
+  const lt = document.querySelector<HTMLElement>('[data-cd-lt]');
+  const DAY = 86_400_000;
+
+  function nextCheckpoint(now: Date) {
+    const t = new Date(now);
+    t.setHours(24, 0, 0, 0); // tomorrow 00:00
+    while (t.getDay() !== 6) t.setDate(t.getDate() + 1);
+    return t;
+  }
+
+  function tick() {
+    const now = new Date();
+    const left = nextCheckpoint(now).getTime() - now.getTime();
+    const d = Math.floor(left / DAY);
+    const time = lightningFromMs(left % DAY);
+    if (days) days.textContent = d ? `${d}d` : '';
+    if (lt) {
+      const [bolt, zap, spark, charge] = time.text.split(/[~|]/);
+      const [c1, c2, c3] = time.colors;
+      lt.innerHTML = `<span style="color:${c1}">${bolt}</span>~<span style="color:${c2}">${zap}</span>~<span style="color:${c3}">${spark}</span>|${charge}`;
+    }
+  }
+  tick();
+  setInterval(tick, 500);
+
+  // The clock runs 8:00 to 12:00 across the section: Doors with the hands at
+  // 8, Checkpoints with both hands at 12 (midnight). No times are shown.
+  const night = document.querySelector<HTMLElement>('.hn-night');
+  const hour = document.querySelector<SVGGElement>('[data-clock-hour]');
+  const minute = document.querySelector<SVGGElement>('[data-clock-minute]');
+  const steps = [...document.querySelectorAll<HTMLElement>('.hn-step')];
+
+  if (night && hour && minute) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const rect = night.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      const p = Math.min(Math.max(-rect.top / range, 0), 1);
+      // 4 hours: hour hand 8 -> 12 (240 -> 360deg), minute hand 4 turns.
+      hour.style.transform = `rotate(${240 + p * 120}deg)`;
+      minute.style.transform = `rotate(${p * 1440}deg)`;
+      // Steps sit on spokes a quarter turn apart around the clock centre; the
+      // current one points right and only it is visible at rest. Smoothstep within each segment so every step settles briefly.
+      const q = p * (steps.length - 1);
+      const f = q - Math.floor(q);
+      const at = Math.floor(q) + f * f * (3 - 2 * f);
+      steps.forEach((s, i) => {
+        const off = i - at;
+        s.style.setProperty('--off', String(off));
+        s.style.opacity = String(Math.max(0, 1 - Math.abs(off) * 1.6));
+      });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    update();
+
+    // Snap onto the steps, Doors to Checkpoints, once scrolling stops. A
+    // small nudge eases back; it takes over a third of the way to move on.
+    // Above Doors and below Checkpoints scroll freely.
+    const RESIST = 0.35;
+    let settled = 0; // step last snapped to
+    let timer = 0;
+    const snap = () => {
+      const rect = night.getBoundingClientRect();
+      const gap = (rect.height - window.innerHeight) / (steps.length - 1);
+      const q = -rect.top / gap;
+      if (q <= 0) return void (settled = 0);
+      if (q >= steps.length - 1) return void (settled = steps.length - 1);
+      const target =
+        q > settled ? Math.floor(q + 1 - RESIST) : Math.ceil(q - 1 + RESIST);
+      settled = target;
+      if (Math.abs(q - target) * gap < 1) return;
+      window.scrollTo({
+        top: window.scrollY + rect.top + target * gap,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+      });
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(timer);
+        timer = window.setTimeout(snap, 120);
+      },
+      { passive: true }
+    );
+  }
+</script>
+
+<style>
+  .hn {
+    background: #000;
+    color: var(--color-bg);
+    overflow-x: clip;
+    padding-bottom: 8rem;
+  }
+
+  .hn a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .hn a:hover {
+    color: var(--color-secondary);
+  }
+
+  /* Hero */
+  .hn-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(7rem, 16vh, 10rem) clamp(1rem, 10vw, 10rem) 0;
+  }
+
+  .hn-title {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  /* one title line tall, sitting beside "Hack" */
+  .hn-moon {
+    flex: none;
+    width: clamp(3.5rem, 7vw, 6.5rem);
+    height: auto;
+    color: var(--color-secondary);
+  }
+
+  .hn-countdown {
+    text-align: right;
+  }
+
+  .hn-countdown__value {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hn-countdown__label {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    opacity: 0.7;
+  }
+
+  .hn-intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .hn-intro > :not(.hn-banner) {
+    position: relative;
+  }
+
+  /* photo across the top, fading into the night well below the title, so
+     its "horizon" sits low */
+  .hn-banner {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 72vh;
+    object-fit: cover;
+    object-position: center 55%;
+    opacity: 0.4;
+    mask-image: linear-gradient(#000 35%, transparent);
+    pointer-events: none;
+  }
+
+  /* Blurb sits low on the first screen, just above the clock's rim */
+  .hn-blurb {
+    max-width: 40rem;
+    margin: auto auto clamp(5rem, 14vh, 9rem);
+    padding-inline: 1.25rem;
+    text-align: center;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  /* Schedule: tall scroll track; a sticky stage holds the clock and steps */
+  .hn-night {
+    --size: min(66vw, 76vh);
+    /* crop: push just over a quarter of the face off the left edge, so the
+       hour hand (which sweeps 8 to 12, the left side) stays in view */
+    --crop: 0.27;
+    --cx: calc(var(--size) * (0.5 - var(--crop))); /* clock centre x */
+    position: relative;
+    height: calc(var(--n) * 120vh);
+    /* pull up so the clock's top edge sits 5vh above the first screen's
+       bottom: the rim peeks in, the first step's heading stays below */
+    margin-top: calc(var(--size) / 2 - 55vh);
+    margin-bottom: clamp(6rem, 16vh, 10rem);
+  }
+
+  .hn-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .hn-clock {
+    position: absolute;
+    top: calc(50% - var(--size) / 2);
+    left: calc(var(--size) * -1 * var(--crop));
+    width: var(--size);
+    height: var(--size);
+  }
+
+  .hn-clock svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hn-clock__rim {
+    fill: none;
+    stroke: var(--color-bg);
+    stroke-width: 1.5;
+  }
+
+  .hn-clock__hour {
+    stroke: var(--color-bg);
+    stroke-width: 7;
+  }
+
+  .hn-clock__minute {
+    stroke: var(--color-secondary);
+    stroke-width: 3.5;
+  }
+
+  .hn-clock__pin {
+    fill: var(--color-secondary);
+  }
+
+  .hn-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* each step is a spoke pivoting on the clock centre */
+  .hn-step {
+    position: absolute;
+    top: 50%;
+    left: var(--cx);
+    width: calc(100% - var(--cx) - clamp(1rem, 6vw, 6rem));
+    transform-origin: 0 0;
+    transform: rotate(calc(var(--off) * 90deg));
+    will-change: transform, opacity;
+  }
+
+  .hn-step__body {
+    max-width: calc(var(--size) / 2 + 42rem);
+    padding-left: calc(var(--size) / 2 + clamp(1rem, 4vw, 3.5rem));
+    transform: translateY(-50%);
+  }
+
+  .hn-step h3 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+  }
+
+  .hn-step p {
+    margin-top: 1.25rem;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.45;
+  }
+
+  .hn-step__photo {
+    display: block;
+    width: min(100%, 22rem);
+    height: auto;
+    max-height: 30vh;
+    object-fit: cover;
+    margin-top: 1.75rem;
+    rotate: -2deg;
+  }
+
+
+  /* Closing blurb */
+  .hn-ship {
+    max-width: 36rem;
+    margin: 4rem auto 0;
+    padding-inline: 1.25rem;
+    text-align: center;
+  }
+
+  .hn-ship h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+  }
+
+  .hn-ship p {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  /* Phones: clock pins small at the top-left, steps scroll beside it */
+  @media (max-width: 40rem) {
+    .hn-countdown {
+      text-align: left;
+    }
+
+    .hn-night {
+      --size: 70vw;
+      --crop: 0.32;
+    }
+
+    .hn-step h3 {
+      font-size: 2.25rem;
+    }
+
+    .hn-step p {
+      font-size: 1.05rem;
+    }
+  }
+</style>
