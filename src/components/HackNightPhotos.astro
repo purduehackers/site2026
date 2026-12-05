@@ -2,9 +2,16 @@
 import { Image } from 'astro:assets';
 import { hackNightPhotos } from '../data/hackNightPhotos';
 import { IMAGE_QUALITY, photoWidths } from '../lib/images';
+
+// scale: photo height multiplier, so pages can show a bigger strip
+const { seeMore = true, scale = 1 } = Astro.props;
 ---
 
-<section class="hack-night-photos" aria-label="Life at Hack Night">
+<section
+  class="hack-night-photos"
+  aria-label="Life at Hack Night"
+  style={`--photo-scale: ${scale};`}
+>
   <div
     class="hack-night-photos__viewport"
     id="hack-night-photo-strip"
@@ -36,7 +43,7 @@ import { IMAGE_QUALITY, photoWidths } from '../lib/images';
                     alt={copy ? '' : photo.alt}
                     width={640}
                     widths={photoWidths(Math.min(photo.src.width, 1280))}
-                    sizes={`(min-width: 80rem) ${(16 * photo.src.width) / photo.src.height}rem, (min-width: 55rem) ${(20 * photo.src.width) / photo.src.height}vw, ${(11 * photo.src.width) / photo.src.height}rem`}
+                    sizes={`(min-width: 80rem) ${(16 * scale * photo.src.width) / photo.src.height}rem, (min-width: 55rem) ${(20 * scale * photo.src.width) / photo.src.height}vw, ${(11 * scale * photo.src.width) / photo.src.height}rem`}
                     quality={IMAGE_QUALITY}
                     loading="lazy"
                     decoding="async"
@@ -52,15 +59,19 @@ import { IMAGE_QUALITY, photoWidths } from '../lib/images';
       }
     </div>
   </div>
-  <div class="hack-night-photos__controls">
-    <a
-      href="https://events.purduehackers.com/?cat=hack-night"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      SEE MORE <span aria-hidden="true">↗</span>
-    </a>
-  </div>
+  {
+    seeMore && (
+      <div class="hack-night-photos__controls">
+        <a
+          href="https://events.purduehackers.com/?cat=hack-night"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SEE MORE <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    )
+  }
 </section>
 
 <script>
@@ -186,7 +197,7 @@ import { IMAGE_QUALITY, photoWidths } from '../lib/images';
 
 <style>
   .hack-night-photos {
-    --photo-height: clamp(11rem, 20vw, 16rem);
+    --photo-height: calc(clamp(11rem, 20vw, 16rem) * var(--photo-scale, 1));
     position: relative;
     width: 100vw;
     margin: 2.5rem 0 0.5rem calc(50% - 50vw);
@@ -196,11 +207,6 @@ import { IMAGE_QUALITY, photoWidths } from '../lib/images';
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .hack-night-photos__viewport::-webkit-scrollbar {
-    display: none;
   }
 
   .hack-night-photos__track,
