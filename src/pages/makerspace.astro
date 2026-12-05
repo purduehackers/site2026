@@ -6,62 +6,103 @@ import { eventDate } from '../lib/events';
 
 const SITE = 'https://makerspace.purduehackers.com';
 const queue = await getPrintQueue();
+const ext = (href: string, text: string) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
-const areas = [
+// ids match the pickable areas in src/scripts/makerspaceScene.ts.
+// Equipment mirrors makerspace.purduehackers.com/#equipment.
+const areas: {
+  id: string;
+  label: string;
+  line: string;
+  groups: [string, string][];
+}[] = [
   {
-    label: '3D printing',
-    line: 'The printer shelf holds two enclosed printers. Visitors can ask in #makerspace before bringing filament.',
+    id: 'printers',
+    label: 'Printer shelf',
+    line: 'Two enclosed printers. Ask in #makerspace before bringing your own filament.',
     groups: [
       [
         'Bambu Lab H2D Pro',
-        'The printer has dual nozzles and supports multicolor printing with AMS. The total build volume is 350 × 320 × 325 mm.',
+        'Dual nozzle, multicolor with AMS. 350 × 320 × 325 mm total.',
       ],
+      ['Prusa CORE One', 'Single nozzle. 250 × 220 × 270 mm.'],
+      ['Filament', 'PLA, and PETG in limited stock.'],
       [
-        'Prusa CORE One',
-        'The printer has one nozzle and a build volume of 250 × 220 × 270 mm.',
-      ],
-      [
-        'Filament',
-        'The makerspace stocks PLA and has limited quantities of PETG.',
+        'PrintHive',
+        `Upload a model at ${ext(PRINTHIVE_URL, 'print.purduehackers.com')} and an organizer prints it.${
+          queue
+            ? ` As of ${eventDate.time(queue.checkedAt)}: ${queue.printing} printing, ${queue.queued} waiting.`
+            : ''
+        }`,
       ],
     ],
   },
   {
-    label: 'Electronics',
-    line: 'The electronics bench supports circuit assembly and prototyping. It has no reflow oven or hot plate.',
+    id: 'electronics',
+    label: 'Electronics bench',
+    line: 'From a bag of parts to blinking. No reflow oven or hot plate.',
     groups: [
       [
         'Soldering',
-        'The bench provides soldering irons, a Pinecil with heat-set insert tips, and a hot-air gun.',
+        'Soldering irons, a Pinecil with heat-set insert tips, a hot-air gun.',
       ],
-      [
-        'Wire',
-        'Tools include JST and ferrule crimpers, wire strippers, cutters, and tweezers.',
-      ],
+      ['Wire', 'JST and ferrule crimpers, wire strippers, cutters, tweezers.'],
       [
         'Prototyping',
-        'Supplies include microcontrollers, breadboards, wire, a resistor kit, and assorted components.',
+        'Microcontrollers, breadboards, wire, a resistor kit, assorted parts.',
       ],
     ],
   },
   {
-    label: 'Tools',
-    line: 'The workbench has hand and power tools. Safety glasses are required when using the drill or the Dremel.',
+    id: 'workbench',
+    label: 'Workbench',
+    line: 'For the holes you forgot to model. Safety glasses on for the drill and the Dremel.',
     groups: [
-      [
-        'Power',
-        'Power tools include a drill and bits, a Dremel, and a multitool.',
-      ],
+      ['Power', 'Drill and bits, Dremel, multitool.'],
       [
         'Hand',
-        'Hand tools and supplies include iFixit precision screwdrivers, Allen keys, a socket set, pliers, files, and sandpaper.',
+        'iFixit precision screwdrivers, Allen keys, a socket set, pliers, files, sandpaper.',
       ],
     ],
   },
   {
-    label: 'Storage',
-    line: 'Project lockers allow members to leave work in progress at the makerspace. Members can request a locker in #makerspace.',
-    groups: [],
+    id: 'lockers',
+    label: 'Project lockers',
+    line: 'A build in progress can stay here instead of crossing campus with you.',
+    groups: [['Get one', 'Ask in #makerspace on Discord.']],
+  },
+  {
+    id: 'table',
+    label: 'Shared table',
+    line: 'Bring a laptop, spread out, work next to people.',
+    groups: [
+      [
+        'Materials',
+        'Purdue Hackers <a href="/support">µgrants</a> can cover project materials.',
+      ],
+    ],
+  },
+  {
+    id: 'door',
+    label: 'Door',
+    line: 'The HIVE doors stay locked. The shop opens only while an organizer is in.',
+    groups: [
+      [
+        'First visit',
+        `Post in #makerspace on the ${ext(DISCORD_URL, 'Discord')} before you come. An organizer lets you in and gives you a tour.`,
+      ],
+      [
+        'Hours',
+        `Weekly on the ${ext(`${SITE}/hours`, 'hours page')}. They change week to week.`,
+      ],
+      // verify: This page says Purdue students and members of the community. Community and About use “longstanding members.” Confirm the eligibility rule for shop access.
+      ['Who', 'Purdue students and members of the Purdue Hackers community.'],
+      [
+        'Rules',
+        'Tools stay in the room; ask an organizer to borrow one. Clean up, and put everything away if you leave for more than 30 minutes.',
+      ],
+    ],
   },
 ];
 ---
@@ -70,117 +111,387 @@ const areas = [
   title="Makerspace"
   description="Purdue HIVE and Purdue Hackers share a makerspace in BHEE 280N. It offers 3D printing, electronics equipment, hand and power tools, and project lockers."
 >
-  <main id="main" class="content-page">
-    <h1>Makerspace</h1>
-    <!-- added: 922b5a2:src/pages/makerspace.astro and https://makerspace.purduehackers.com/ -->
-    <p>
-      Purdue HIVE and Purdue Hackers share a workshop inside the HIVE in BHEE
-      280N. The workshop has 3D printers, soldering irons, and a drill.
-    </p>
+  <main id="main" class="ms" data-header-dark data-ms>
+    <h1 class="ms-title font-pixel-hackers noselect">
+      Maker<br />space
+    </h1>
 
-    <section>
-      <h2>Equipment and storage</h2>
-      <p>
-        The makerspace site keeps the
-        <a href={`${SITE}/#equipment`} target="_blank" rel="noopener noreferrer"
-          >makerspace equipment list</a
-        >.
+    <div class="ms-stage">
+      <canvas
+        data-ms-canvas
+        aria-label="3D layout of the makerspace. Use the buttons beside it to pick an area."
+      ></canvas>
+    </div>
+
+    <div class="ms-info">
+      <!-- visually hidden: the 3D room is the picker; these keep it usable by keyboard and screen reader -->
+      <div class="ms-items sr-only" role="group" aria-label="Areas of the room">
+        {
+          areas.map((a, i) => (
+            <button
+              type="button"
+              class="font-inconsolata"
+              data-item={a.id}
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">{i + 1}</span>
+              {a.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="ms-line font-polysans">
+        We offer the Makerspace (BHEE 280N) for all your hardware and 3D
+        printing needs, to ship projects you could hold. Click around, see what
+        we have.
       </p>
-      <!-- added: 922b5a2:src/components/RoomGuide.astro and src/pages/makerspace.astro -->
-      <p>
-        The room has a shared table, an electronics bench, a 3D printer shelf,
-        and a workbench.
-      </p>
+    </div>
+
+    <!-- post-it with the picked area's details, pinned above it in the room -->
+    <div class="ms-note" data-note hidden aria-live="polite">
+      <button
+        type="button"
+        class="ms-note__close"
+        data-note-close
+        aria-label="Close"
+      >
+        ×
+      </button>
       {
-        areas.map((area) => (
-          <>
-            <h3>{area.label}</h3>
-            <p>{area.line}</p>
-            {area.groups.length > 0 && (
-              <dl>
-                {area.groups.map(([name, text]) => (
-                  <div>
-                    <dt>{name}</dt>
-                    <dd>{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </>
+        areas.map((a) => (
+          <section data-panel={a.id} hidden class="font-polysans">
+            <h2 class="font-pixel-hackers">{a.label}</h2>
+            <p>{a.line}</p>
+            <dl>
+              {a.groups.map(([name, text]) => (
+                <div>
+                  <dt class="font-inconsolata">{name}</dt>
+                  <dd set:html={text} />
+                </div>
+              ))}
+            </dl>
+          </section>
         ))
       }
-    </section>
-
-    <section>
-      <h2>PrintHive queue</h2>
-      <!-- added: src/lib/printHive.ts -->
-      <p>
-        PrintHive is the public print queue at <a
-          href={PRINTHIVE_URL}
-          target="_blank"
-          rel="noopener">print.purduehackers.com</a
-        >. Users upload a model and select a material. An organizer prints the
-        model.
-      </p>
-      {
-        queue && (
-          <p>
-            As of {eventDate.time(queue.checkedAt)}, the queue showed{' '}
-            {queue.printing} printing and {queue.queued} waiting.
-          </p>
-        )
-      }
-    </section>
-
-    <section id="first-visit">
-      <h2>Visiting the makerspace</h2>
-      <p>
-        First-time visitors should post in <b>#makerspace</b> on the <a
-          href={DISCORD_URL}
-          target="_blank"
-          rel="noopener">Purdue Hackers Discord server</a
-        > before arriving. An organizer can let them in and give them a tour. The
-        HIVE doors remain locked, and the shop opens only while an organizer is present.
-      </p>
-      <!-- added: https://makerspace.purduehackers.com/hours -->
-      <p>
-        The <a href={`${SITE}/hours`} target="_blank" rel="noopener"
-          >makerspace hours page</a
-        > posts the current weekly schedule. Hours can change each week.
-      </p>
-      <!-- verify: This page says Purdue students and members of the community. Community and About use “longstanding members.” Confirm the eligibility rule for shop access. -->
-      <p>
-        The makerspace is available to Purdue students and members of the Purdue
-        Hackers community.
-      </p>
-      <!-- added: https://makerspace.purduehackers.com/ and https://print.purduehackers.com/ -->
-      <!-- verify: Confirm printing and filament costs. Neither public overview lists prices. -->
-      <p>
-        The public makerspace and PrintHive pages do not list prices for
-        printing or filament.
-      </p>
-      <h3>Shop rules</h3>
-      <ol>
-        <li>An organizer must be present while the shop is in use.</li>
-        <li>
-          Tools must remain in the makerspace. Anyone who needs to borrow
-          equipment should ask an organizer first.
-        </li>
-        <li>Safety glasses are required when using the drill or the Dremel.</li>
-        <li>
-          Visitors are responsible for cleaning their work areas. Equipment and
-          materials must be put away when a visitor leaves for more than 30
-          minutes.
-        </li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Funding for project materials</h2>
-      <p>
-        Purdue Hackers offers <a href="/support">µgrants</a> that can cover project
-        materials.
-      </p>
-    </section>
+    </div>
   </main>
 </BaseLayout>
+
+<script>
+  import { initMakerspaceScene, type ItemId } from '../scripts/makerspaceScene';
+
+  const root = document.querySelector<HTMLElement>('[data-ms]')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('[data-ms-canvas]')!;
+  const note = root.querySelector<HTMLElement>('[data-note]')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-item]')];
+  const panels = [...note.querySelectorAll<HTMLElement>('[data-panel]')];
+
+  const show = (id: ItemId | null) => {
+    for (const b of buttons)
+      b.setAttribute('aria-pressed', String(b.dataset.item === id));
+    for (const p of panels) p.hidden = p.dataset.panel !== id;
+    note.hidden = !id;
+    if (id) {
+      // replay the pop-in for each new pick
+      note.classList.remove('ms-note--pop');
+      void note.offsetWidth;
+      note.classList.add('ms-note--pop');
+    }
+  };
+
+  // Pin the note above the picked thing (canvas px from the scene). With no
+  // room above, it sits beside it instead (right, else left), so it never
+  // covers what was picked. It lives in the page, offset from the canvas, so
+  // it scrolls natively with the room: no scroll handler, no lag, no bump.
+  const GAP = 18;
+  const TOP = 72; // clear of the header
+  const place = (x: number, y: number) => {
+    if (note.hidden) return;
+    const c = canvas.getBoundingClientRect();
+    const m = root.getBoundingClientRect();
+    const { offsetWidth: w, offsetHeight: h } = note;
+    let left = x - w / 2;
+    let top = y - h - GAP;
+    if (top < TOP) {
+      top = y;
+      left = x + w + GAP * 2 < c.width ? x + GAP * 2 : x - w - GAP * 2;
+    }
+    left = Math.min(Math.max(left, 16), c.width - w - 16);
+    top = Math.min(Math.max(top, TOP), c.height - h - 16);
+    note.style.translate = `${c.left - m.left + left}px ${c.top - m.top + top}px`;
+  };
+
+  const scene = initMakerspaceScene(canvas, show, place);
+  const pick = (id: ItemId | null) => {
+    show(id);
+    scene?.select(id);
+  };
+  for (const b of buttons)
+    b.addEventListener('click', () =>
+      pick(
+        b.getAttribute('aria-pressed') === 'true'
+          ? null
+          : (b.dataset.item as ItemId)
+      )
+    );
+  note
+    .querySelector('[data-note-close]')!
+    .addEventListener('click', () => pick(null));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !note.hidden) pick(null);
+  });
+</script>
+
+<style>
+  .ms {
+    position: relative; /* the post-it is placed against this */
+    display: grid;
+    grid-template-areas: 'title' 'stage' 'info';
+    gap: 2rem;
+    min-height: 100svh;
+    padding: 7rem clamp(1rem, 5vw, 4rem) 6rem;
+    background: #000;
+    color: var(--color-bg);
+    overflow-x: clip;
+  }
+  @media (min-width: 1024px) {
+    .ms {
+      grid-template-areas: 'title stage' 'info stage';
+      grid-template-columns: minmax(20rem, 0.6fr) minmax(0, 1.8fr);
+      grid-template-rows: auto 1fr;
+      gap: 2.5rem clamp(2rem, 4vw, 4rem);
+      padding-block: 8rem 4rem;
+    }
+  }
+
+  .ms-title,
+  .ms-info {
+    position: relative;
+    z-index: 1; /* above the stage where its blurred edge runs under them */
+  }
+  .ms-title {
+    grid-area: title;
+    mix-blend-mode: difference; /* inverts where it crosses the white room */
+    pointer-events: none; /* clicks reach the room behind it */
+    font-size: clamp(5.5rem, 24vw, 10rem);
+    line-height: 0.82;
+    text-transform: uppercase;
+  }
+  @media (min-width: 1024px) {
+    .ms-title {
+      font-size: clamp(5.5rem, 9.2vw, 11.5rem);
+    }
+  }
+
+  .ms-stage {
+    grid-area: stage;
+    position: relative;
+    height: 70svh;
+    min-height: 22rem;
+  }
+  @media (min-width: 1024px) {
+    .ms-stage {
+      /* the whole screen, behind the text, so the room sits centred on it */
+      grid-column: 1 / -1;
+      grid-row: 1 / -1;
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      margin-block: -8rem -4rem;
+      margin-inline: calc(-1 * clamp(1rem, 5vw, 4rem));
+    }
+  }
+  .ms-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  .ms-info {
+    grid-area: info;
+    align-self: end; /* bottom left; a longer panel grows upward */
+    max-width: 34rem;
+  }
+  .ms-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .ms-items button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+    border: 1px solid currentColor;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #000;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .ms-items button > span {
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: var(--color-bg);
+    color: #000;
+  }
+  .ms-items button:hover,
+  .ms-items button[aria-pressed='true'] {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #000;
+  }
+  .ms-items button[aria-pressed='true'] > span {
+    background: #000;
+    color: var(--color-secondary);
+  }
+
+  .ms-line {
+    font-size: 1.2rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  /* Post-it: in the page so it scrolls with the room; placed by script */
+  .ms-note {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: min(19rem, calc(100vw - 2rem));
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--color-secondary);
+    color: #000;
+    box-shadow: var(--note-flat);
+    rotate: -2deg;
+    transform-origin: 50% 0; /* hinged at the tape */
+    --note-flat: 0 10px 22px -10px rgb(0 0 0 / 0.7);
+  }
+  /* a strip of masking tape on top: a real photo, pixelated. Photo crop from
+     "Malerkrepp.jpg" by Neitram, CC BY-SA 3.0, Wikimedia Commons */
+  .ms-note::before {
+    content: '';
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    translate: -50% 0;
+    rotate: 3deg;
+    background: url('/makerspace/tape.png') center / 100% 100%;
+    image-rendering: pixelated;
+    filter: sepia(1) saturate(0.7) brightness(1.08); /* photo reads green */
+    opacity: 0.92;
+    /* torn ends, stepped to the pixel grid */
+    clip-path: polygon(
+      4% 0, 96% 0, 96% 20%, 100% 20%, 100% 50%, 96% 50%, 96% 75%, 99% 75%,
+      99% 100%, 3% 100%, 3% 80%, 0 80%, 0 45%, 4% 45%, 4% 25%, 1% 25%, 1% 0
+    );
+  }
+  /* rolls down from the tape, bottom edge toward you, and settles flat: one
+     eased fall, held on 9 frames (step-end) for a choppy pixel feel.
+     Generated: angle/shadow follow ease-out-cubic over k/8. */
+  .ms-note--pop {
+    animation: ms-note-unroll 0.5s step-end;
+  }
+  @keyframes ms-note-unroll {
+    0% {
+      transform: perspective(700px) rotateX(80.0deg) scale(1.040);
+      clip-path: inset(-2rem -2rem 90.0% -2rem);
+      box-shadow: 0 30.0px 34.0px -6.0px rgb(0 0 0 / 0.35);
+    }
+    12.5% {
+      transform: perspective(700px) rotateX(53.6deg) scale(1.027);
+      clip-path: inset(-2rem -2rem 53.7% -2rem);
+      box-shadow: 0 23.4px 30.0px -7.3px rgb(0 0 0 / 0.47);
+    }
+    25% {
+      transform: perspective(700px) rotateX(33.8deg) scale(1.017);
+      clip-path: inset(-2rem -2rem 26.4% -2rem);
+      box-shadow: 0 18.4px 27.1px -8.3px rgb(0 0 0 / 0.55);
+    }
+    37.5% {
+      transform: perspective(700px) rotateX(19.5deg) scale(1.010);
+      clip-path: inset(-2rem -2rem 6.9% -2rem);
+      box-shadow: 0 14.9px 24.9px -9.0px rgb(0 0 0 / 0.61);
+    }
+    50% {
+      transform: perspective(700px) rotateX(10.0deg) scale(1.005);
+      clip-path: inset(-2rem -2rem -6.2% -2rem);
+      box-shadow: 0 12.5px 23.5px -9.5px rgb(0 0 0 / 0.66);
+    }
+    62.5% {
+      transform: perspective(700px) rotateX(4.2deg) scale(1.002);
+      clip-path: inset(-2rem -2rem -14.2% -2rem);
+      box-shadow: 0 11.1px 22.6px -9.8px rgb(0 0 0 / 0.68);
+    }
+    75% {
+      transform: perspective(700px) rotateX(1.2deg) scale(1.001);
+      clip-path: inset(-2rem -2rem -18.3% -2rem);
+      box-shadow: 0 10.3px 22.2px -9.9px rgb(0 0 0 / 0.69);
+    }
+    87.5% {
+      transform: perspective(700px) rotateX(0.2deg) scale(1.000);
+      clip-path: inset(-2rem -2rem -19.8% -2rem);
+      box-shadow: 0 10.0px 22.0px -10.0px rgb(0 0 0 / 0.70);
+    }
+    100% {
+      transform: perspective(700px) rotateX(0.0deg) scale(1.000);
+      clip-path: inset(-2rem -2rem -20.0% -2rem);
+      box-shadow: 0 10.0px 22.0px -10.0px rgb(0 0 0 / 0.70);
+    }
+  }
+  .ms-note__close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.55rem;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ms-note h2 {
+    padding-right: 1.5rem;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .ms-note p {
+    margin-top: 0.5rem;
+    font-size: 15px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .ms-note dl {
+    margin-top: 0.75rem;
+  }
+  .ms-note dl > div {
+    padding-block: 0.45rem;
+    border-top: 1px solid rgb(0 0 0 / 0.2);
+  }
+  .ms-note dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ms-note dd {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .ms-note :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ms-note--pop {
+      animation: none;
+    }
+  }
+</style>
