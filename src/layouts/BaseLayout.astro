@@ -152,11 +152,20 @@ const structuredData: Record<string, unknown>[] = [
           </svg>
         </a>
 
-        <!-- hamburger menu: the only navigation, at every width -->
+        <a
+          href={DISCORD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link ml-auto mr-3 text-black font-bold uppercase tracking-wide"
+        >
+          Discord
+        </a>
+
+        <!-- hamburger menu: the site navigation, at every width -->
         <button
           type="button"
           id="menu-toggle"
-          class="mobile-menu-btn ml-auto flex flex-col justify-center items-center w-10 h-10 gap-1.5 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black"
+          class="mobile-menu-btn flex flex-col justify-center items-center w-10 h-10 gap-1.5 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black"
           aria-expanded="false"
           aria-label="Open menu"
           aria-controls="mobile-menu"
@@ -191,9 +200,6 @@ const structuredData: Record<string, unknown>[] = [
             </a>
           ))
         }
-        <a href={DISCORD_URL} target="_blank" class="mobile-menu__link">
-          DISCORD
-        </a>
       </nav>
     </div>
     <slot />
