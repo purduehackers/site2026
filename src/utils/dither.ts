@@ -1,4 +1,4 @@
-const BAYER_4 = [
+export const BAYER_4 = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
   [3, 11, 1, 9],
@@ -49,3 +49,25 @@ export function getPixelIndices(count: number = 30): number[] {
   }
   return pixelIndices;
 }
+
+/**
+ * A pixel circle, 96 cells across, as SVG: solid out to 65% of the radius,
+ * then Bayer-dithered out to the edge. Rows are merged into runs.
+ */
+export const haloSvg = (() => {
+  const n = 96;
+  let rects = '';
+  for (let j = 0; j < n; j++) {
+    let from = -1;
+    for (let i = 0; i <= n; i++) {
+      const d = Math.hypot(i + 0.5 - n / 2, j + 0.5 - n / 2) / (n / 2);
+      const on = i < n && (1 - d) / 0.35 > (BAYER_4[j % 4][i % 4] + 0.5) / 16;
+      if (on && from < 0) from = i;
+      if (!on && from >= 0) {
+        rects += `<rect x="${from}" y="${j}" width="${i - from}" height="1"/>`;
+        from = -1;
+      }
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" fill="#fff">${rects}</svg>`;
+})();

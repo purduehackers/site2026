@@ -1,19 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/ph/Badge.astro';
+import Link from '../components/ph/Link.astro';
+import { getPixelIndices, haloSvg } from '../utils/dither';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { IMAGE_QUALITY } from '../lib/images';
+import waveforumPhoto from '../assets/shows/waveforum.jpg';
+import bentoPhoto from '../assets/shows/bento-dj.webp';
+import spillPhoto from '../assets/shows/spill-robot.webp';
+import burstPhoto from '../assets/shows/burst.webp';
 
 const upcoming = Date.now() < Date.parse('2026-12-06T05:00:00Z');
 
 const shows: {
   id: string;
   name: string;
+  season: string;
   facts: string;
   text: string;
   href: string;
   cta: string;
+  logo: string;
+  photo: ImageMetadata;
+  color: string;
   more?: { href: string; label: string };
 }[] = [
   {
     id: 'waveforum',
+    season: 'Fall 2026',
+    photo: waveforumPhoto,
+    color: '#83e5f5',
+    logo: '/shows/waveforum.svg',
     name: 'waveforum',
     facts: upcoming
       ? 'Purdue Hackers scheduled its next public show for December 5, 2026 at 7 PM.'
@@ -26,6 +44,10 @@ const shows: {
   },
   {
     id: 'bento',
+    season: 'Spring 2026',
+    photo: bentoPhoto,
+    color: '#b9a3ff',
+    logo: '/shows/bento.svg',
     name: 'BENTO',
     facts:
       'The Spring 2026 BENTO event took place on April 11, 2026 from 7 PM to 10 PM in KRAN 140.',
@@ -35,6 +57,10 @@ const shows: {
   },
   {
     id: 'spill',
+    season: 'Fall 2025',
+    photo: spillPhoto,
+    color: '#ffc481',
+    logo: '/shows/spill.webp',
     name: 'spill ≋',
     facts:
       'The Fall 2025 showcase took place at Vienna Coffee House on December 6, 2025 from 7 PM to 10 PM. It drew 200 people and featured 23 projects.',
@@ -48,6 +74,10 @@ const shows: {
   },
   {
     id: 'burst',
+    season: 'Fall 2024',
+    photo: burstPhoto,
+    color: '#ff8296',
+    logo: '/shows/burst.svg',
     name: 'BURST ✷',
     facts:
       'The Fall 2024 exhibition took place on December 8, 2024, in a gallery in West Lafayette. The exhibition ran for four hours and drew 250 visitors.',
@@ -56,6 +86,72 @@ const shows: {
     cta: 'BURST website',
   },
 ];
+
+// clear space behind the front logo (the splat cuts the same hole in its paint)
+const halo = `url("data:image/svg+xml,${encodeURIComponent(haloSvg)}")`;
+
+// photos revealed by the splat when a logo is clicked
+const photos = await Promise.all(
+  shows.map((show) =>
+    getImage({
+      src: show.photo,
+      width: Math.min(1600, show.photo.width),
+      quality: IMAGE_QUALITY,
+    })
+  )
+);
+
+// DNA strand: a rung every eighth step. Shows take steps 0..n-1, with their
+// logos on the whole steps; the page title shares step 0 with the first. Extra rungs above
+// and below keep the strand full at both ends.
+const steps = shows.length;
+const rungs = Array.from(
+  { length: (steps + 3) * 8 + 1 },
+  (_, k) => k / 8 - 2
+).map((t0) => ({
+  t0,
+  show: Number.isInteger(t0) && t0 >= 0 ? shows[t0] : undefined,
+}));
+
+// Pixel dissolve for the text panels: 8 x 8 tiles sweep in along the
+// panel's direction of travel, leading edge first, with random jitter so
+// the edge stays ragged. --dir flips the sweep on the far side of centre,
+// so the part nearest the centre is the last to go.
+const tiles = 8;
+const jitter = 0.4; // share of each tile's timing that is random
+const order = getPixelIndices(tiles * tiles);
+const k = (63 * (1 - jitter)) / 2 / 1.42; // 1.42 bounds |cy cos - cx sin|
+const mask = order
+  .map((r, i) => {
+    const cx = ((i % tiles) / (tiles - 1)) * 2 - 1;
+    const cy = (Math.floor(i / tiles) / (tiles - 1)) * 2 - 1;
+    const base = r * jitter + (63 * (1 - jitter)) / 2;
+    return (
+      'linear-gradient(rgb(0 0 0 / clamp(0, calc(var(--reveal, 1) * 64 - ' +
+      base.toFixed(2) +
+      ' - var(--dir, 1) * (' +
+      (k * cy).toFixed(2) +
+      ' * var(--cos) - ' +
+      (k * cx).toFixed(2) +
+      ' * var(--sin))), 1)) 0 0)'
+    );
+  })
+  .join(',');
+const maskPosition = order
+  .map(
+    (_, i) =>
+      ((i % tiles) / (tiles - 1)) * 100 +
+      '% ' +
+      (Math.floor(i / tiles) / (tiles - 1)) * 100 +
+      '%'
+  )
+  .join(',');
+const dissolve =
+  '.helix__text { mask-image: ' +
+  mask +
+  '; mask-position: ' +
+  maskPosition +
+  '; }';
 ---
 
 <BaseLayout
@@ -63,14 +159,6 @@ const shows: {
   description="Purdue Hackers holds public shows and lightning talks. Past venues have included a gallery, a coffee shop, and a lecture hall."
 >
   <main id="main" class="content-page">
-    <h1>The Shows</h1>
-    <!-- added: https://www.purduehackers.com/ and https://events.purduehackers.com/ -->
-    <!-- verify: The homepage describes an end-of-year show. Shows have taken place in December and April. Confirm the usual cadence. -->
-    <p>
-      Purdue Hackers holds public shows, usually at the end of a semester. Past
-      venues have included a gallery, a coffee shop, and a lecture hall.
-    </p>
-
     <!-- added: https://spill.purduehackers.com/, https://bento.purduehackers.com/, and https://burst.purduehackers.com/ for show times and duration -->
     <!-- verify: The spill site says Vienna Coffee House. The calendar lists Vienna Espresso Bar. Confirm the preferred venue name. -->
     <!-- added: https://waveforum.purduehackers.com/ for the application and RSVP fields -->
@@ -81,84 +169,143 @@ const shows: {
     <!-- added: origin/main:src/components/PhotoCollageItems.astro for Qter at spill -->
     <!-- verify: credit available at https://grants.purduehackers.com/ -->
     <!-- added: https://burst.purduehackers.com/ for the badge and mocktail -->
-    {
-      shows.map((show) => (
-        <section id={show.id}>
-          <h2>{show.name}</h2>
-          <p>{show.facts}</p>
-          <p>{show.text}</p>
+    <style is:inline set:html={dissolve}></style>
+    <section
+      class="helix"
+      aria-label="Shows"
+      style={`--n:${steps}; --halo:${halo}`}
+    >
+      {
+        Array.from({ length: steps }, (_, i) => (
+          <span class="helix__snap" style={`--i:${i}`} />
+        ))
+      }
+      <div class="helix__stage">
+        <canvas class="helix__splat" aria-hidden="true"></canvas>
+        <div class="helix__strand">
+          {
+            rungs.map(({ t0, show }) => (
+              <div class="helix__rung" data-t0={t0}>
+                <span class="helix__bar" />
+                <span class="helix__dot" />
+                {show ? (
+                  <button
+                    type="button"
+                    class="helix__logo"
+                    aria-label={`${show.name}: splat a photo`}
+                    data-photo={photos[t0].src}
+                    data-color={show.color}
+                    data-corner={t0 % 2 ? 'br' : 'tl'}
+                  >
+                    <img
+                      src={show.logo}
+                      alt={`${show.name} logo`}
+                      width="160"
+                      height="160"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="helix__name">{show.name}</span>
+                  </button>
+                ) : (
+                  <span class="helix__dot helix__dot--front" />
+                )}
+              </div>
+            ))
+          }
+        </div>
+        <div
+          class="helix__text helix__text--intro"
+          data-t0="0"
+          data-side="left"
+        >
+          <h1>The Show</h1>
+          <!-- added: https://www.purduehackers.com/ and https://events.purduehackers.com/ -->
+          <!-- verify: The homepage describes an end-of-year show. Shows have taken place in December and April. Confirm the usual cadence. -->
           <p>
-            <a href={show.href} target="_blank" rel="noopener">
-              {show.cta}
-            </a>
-            {show.more && (
-              <Fragment>
-                {' · '}
-                <a
-                  href={show.more.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {show.more.label}
-                </a>
-              </Fragment>
-            )}
+            Purdue Hackers holds public shows, usually at the end of a semester.
+            Past venues have included a gallery, a coffee shop, and a lecture
+            hall.
           </p>
+        </div>
+        {
+          shows.map((show, i) => (
+            <section
+              id={show.id}
+              class="helix__text"
+              data-t0={i}
+              data-side={i % 2 ? 'left' : 'right'}
+            >
+              <Badge>{show.season}</Badge>
+              <h2>{show.name}</h2>
+              <p>{show.facts}</p>
+              <p>{show.text}</p>
+              <p>
+                <Link href={show.href}>{show.cta}</Link>
+                {show.more && (
+                  <Fragment>
+                    {' · '}
+                    <Link href={show.more.href}>{show.more.label}</Link>
+                  </Fragment>
+                )}
+              </p>
 
-          {show.id === 'waveforum' && (
-            <Fragment>
-              <p>
-                The demo application requests names, a Discord username, a
-                project title, and a short project description. The RSVP form
-                requests a name and email address.
-              </p>
-              <p>
-                As of December 2, 2026, neither the event website nor the event
-                calendar listed a venue.
-              </p>
-            </Fragment>
-          )}
-          {show.id === 'bento' && (
-            <Fragment>
-              <p>
-                The{' '}
-                <a
-                  href="https://puhack.horse/bento-video"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  BENTO talk recordings
-                </a>{' '}
-                are available online.
-              </p>
-            </Fragment>
-          )}
-          {show.id === 'spill' && (
-            <Fragment>
-              <p>
-                Projects included a robot arm that plays Connect Four, a sign
-                made of light tubing in a clear case, and a typewriter fitted
-                with electronics.
-              </p>
-              <p>
-                The showcase also featured{' '}
-                <a href="https://github.com/qter-project/qter">Qter</a>, a
-                computer architecture based on Rubik’s Cube moves.
-              </p>
-            </Fragment>
-          )}
-          {show.id === 'burst' && (
-            <Fragment>
-              <p>Visitors received a badge and a mocktail.</p>
-              <p>
-                The exhibit included a badge wall and passports for the Republic
-                of Hackerland.
-              </p>
-            </Fragment>
-          )}
-        </section>
-      ))
-    }
+              {show.id === 'waveforum' && (
+                <Fragment>
+                  <p>
+                    The demo application requests names, a Discord username, a
+                    project title, and a short project description. The RSVP
+                    form requests a name and email address.
+                  </p>
+                  <p>
+                    As of December 2, 2026, neither the event website nor the
+                    event calendar listed a venue.
+                  </p>
+                </Fragment>
+              )}
+              {show.id === 'bento' && (
+                <Fragment>
+                  <p>
+                    The{' '}
+                    <a
+                      href="https://puhack.horse/bento-video"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      BENTO talk recordings
+                    </a>{' '}
+                    are available online.
+                  </p>
+                </Fragment>
+              )}
+              {show.id === 'spill' && (
+                <Fragment>
+                  <p>
+                    Projects included a robot arm that plays Connect Four, a
+                    sign made of light tubing in a clear case, and a typewriter
+                    fitted with electronics.
+                  </p>
+                  <p>
+                    The showcase also featured{' '}
+                    <a href="https://github.com/qter-project/qter">Qter</a>, a
+                    computer architecture based on Rubik’s Cube moves.
+                  </p>
+                </Fragment>
+              )}
+              {show.id === 'burst' && (
+                <Fragment>
+                  <p>Visitors received a badge and a mocktail.</p>
+                  <p>
+                    The exhibit included a badge wall and passports for the
+                    Republic of Hackerland.
+                  </p>
+                </Fragment>
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </section>
 
     <section>
       <h2>Participation in public shows</h2>
@@ -172,3 +319,398 @@ const shows: {
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  import { addSplat, clearSplats, dissolveSplats, holeSplats } from '../scripts/splat';
+
+  // Scroll winds the strand: rungs rise and turn around its axis, which the
+  // CSS tilts to run from the top-right corner to the bottom-left.
+  // t is a rung's offset from centre in show steps; each step is a half turn,
+  // so the current logo faces front at the centre of the stage.
+  const helix = document.querySelector<HTMLElement>('.helix');
+  const stage = document.querySelector<HTMLElement>('.helix__stage');
+  const rungs = [...document.querySelectorAll<HTMLElement>('.helix [data-t0]')];
+  const splatCanvas = document.querySelector<HTMLCanvasElement>('.helix__splat');
+  let at = 0; // current step
+  let splatAt = NaN; // step of the show that was splatted
+  let splats = 0; // stacked since
+
+  if (helix && stage) {
+    const n = Number(getComputedStyle(helix).getPropertyValue('--n'));
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const rect = helix.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      const p = Math.min(Math.max(-rect.top / range, 0), 1);
+      at = p * (n - 1); // current step; CSS snap lands it on a whole one
+      // the paint keeps a hole around the front logo
+      if (splats) {
+        const front = rungs.find(
+          (r) => r.querySelector('.helix__logo') && Math.abs(Number(r.dataset.t0) - at) <= 0.25
+        );
+        const img = front?.querySelector('img')?.getBoundingClientRect();
+        const st = stage.getBoundingClientRect();
+        if (img)
+          holeSplats(
+            img.left + img.width / 2 - st.left,
+            img.top + img.height / 2 - st.top,
+            img.width * 2
+          );
+      }
+      // scrolling away dissolves the splats in blocks, like the text
+      if (splats && Math.abs(splatAt - at) > 0.15) {
+        dissolveSplats();
+        splats = 0;
+        splatAt = NaN;
+      }
+      // logos sit a quarter of the screen diagonal apart, so the strand
+      // spans corner to corner on any screen
+      stage.style.setProperty(
+        '--gap',
+        `${Math.hypot(window.innerWidth, window.innerHeight) / 4}px`
+      );
+      for (const r of rungs) {
+        const t = Number(r.dataset.t0) - at;
+        const a = t * Math.PI;
+        r.style.setProperty('--y', String(t));
+        r.style.setProperty('--x', Math.sin(a).toFixed(4));
+        r.style.setProperty('--z', Math.cos(a).toFixed(4));
+        // text shows only while its logo is near the front
+        const o = r.classList.contains('helix__text')
+          ? 1.2 - Math.abs(t) * 2.6
+          : (1.3 - Math.abs(t)) / 0.6; // gone well before the corners
+        const v = String(Math.min(Math.max(o, 0), 1));
+        if (r.classList.contains('helix__text')) {
+          r.style.setProperty('--reveal', v);
+          r.style.setProperty('--dir', t >= 0 ? '1' : '-1');
+        } else r.style.opacity = v;
+        r.style.visibility = o > 0 ? '' : 'hidden';
+        // only the logo at the front can be clicked
+        const button = r.querySelector('button');
+        if (button) button.disabled = Math.abs(t) > 0.25;
+        // depth order; a logo sits above the rungs beside it, which share
+        // nearly the same depth
+        const lift = r.querySelector('.helix__logo') ? 40 : 0;
+        // the page title sits under the splat paint (z-index 1)
+        r.style.zIndex = r.classList.contains('helix__text--intro')
+          ? '0'
+          : String(Math.round(Math.cos(a) * 100) + 100 + lift);
+      }
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    update();
+
+    // clicking a logo sprays its show's photo into the empty corner opposite
+    // its text (phones: the top, above the strand). Each click again stacks
+    // another splat at a new angle with the next show's photo and colour.
+    const logos = [...stage.querySelectorAll<HTMLElement>('.helix__logo')];
+    stage.addEventListener('click', (e) => {
+      const logo = (e.target as Element).closest<HTMLElement>('.helix__logo');
+      if (!logo || !splatCanvas) return;
+      const t0 = Number(logo.closest<HTMLElement>('[data-t0]')!.dataset.t0);
+      if (t0 !== splatAt) {
+        clearSplats();
+        splats = 0;
+        splatAt = t0;
+      }
+      const s = stage.getBoundingClientRect();
+      const l = logo.querySelector('img')!.getBoundingClientRect();
+      const ox = l.left + l.width / 2 - s.left;
+      const oy = l.top + l.height / 2 - s.top;
+      const phone = s.width < 768;
+      const br = logo.dataset.corner === 'br' && !phone;
+      let dx = s.width * (br ? 0.8 : 0.2) - ox;
+      let dy = s.height * (br ? 0.75 : phone ? 0.15 : 0.32) - oy;
+      if (splats) {
+        // swing the throw to one side or the other, and vary its length
+        const a = (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.6);
+        const k = 0.7 + Math.random() * 0.5;
+        [dx, dy] = [
+          (dx * Math.cos(a) - dy * Math.sin(a)) * k,
+          (dx * Math.sin(a) + dy * Math.cos(a)) * k,
+        ];
+      }
+      const next = logos[(logos.indexOf(logo) + splats) % logos.length];
+      splats++;
+      update();
+      addSplat(
+        splatCanvas,
+        ox,
+        oy,
+        ox + dx,
+        oy + dy,
+        next.dataset.photo!,
+        next.dataset.color!
+      );
+    });
+  }
+</script>
+
+<style>
+  /* full bleed, out of the narrow content column */
+  .helix {
+    position: relative;
+    height: calc(var(--n) * 90vh);
+    /* cancel the content column's top padding: the strand starts the page */
+    margin: -6rem calc(50% - 50vw) 2rem;
+  }
+
+  /* Snap: the browser carries scroll momentum and eases it onto the nearest
+     show. One snap point per show, plus the page end so the footer stays
+     reachable. */
+  :global(html:has(.helix)) {
+    scroll-snap-type: y mandatory;
+  }
+
+  :global(html:has(.helix) body > footer) {
+    scroll-snap-align: end;
+  }
+
+  .helix__snap {
+    position: absolute;
+    top: calc(var(--i) * (100% - 100vh) / (var(--n) - 1));
+    height: 100vh;
+    scroll-snap-align: start;
+  }
+
+  .helix__stage {
+    /* --gap (distance between logos) is set by the script */
+    --amp: min(16vw, 9rem); /* strand radius */
+    --tilt: atan2(100vw, 100vh); /* axis through the top-right corner */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background:
+      linear-gradient(#0000000d 1px, transparent 1px) center / 2.5rem 2.5rem,
+      linear-gradient(90deg, #0000000d 1px, transparent 1px) center / 2.5rem
+        2.5rem,
+      #fff;
+  }
+
+  /* over the strand, under the text; the front logo shows through a hole */
+  .helix__splat {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .helix__strand {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--tilt));
+  }
+
+  /* each rung is a horizontal line through the axis; --x/--z come from the
+     script: x = sin, z = cos of the rung's turn */
+  .helix__rung {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    transform: translateY(calc(var(--y, 0) * var(--gap)));
+    will-change: transform, opacity;
+  }
+
+  .helix__bar {
+    position: absolute;
+    left: calc(var(--amp) * -1);
+    width: calc(var(--amp) * 2);
+    height: 2px;
+    margin-top: -1px;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 6px
+    );
+    opacity: 0.4;
+    transform: scaleX(var(--x, 0));
+  }
+
+  .helix__dot,
+  .helix__logo {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .helix__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    background: currentColor;
+    /* back strand: opposite side, opposite depth */
+    transform: translate(calc(var(--x, 0) * var(--amp) * -1 - 50%), -50%)
+      scale(calc(0.85 - var(--z, 0) * 0.35)) rotate(calc(var(--tilt) * -1)); /* upright pixels */
+    opacity: calc(0.65 - var(--z, 0) * 0.35);
+  }
+
+  .helix__dot--front {
+    transform: translate(calc(var(--x, 0) * var(--amp) - 50%), -50%)
+      scale(calc(0.85 + var(--z, 0) * 0.35)) rotate(calc(var(--tilt) * -1)); /* upright pixels */
+    opacity: calc(0.65 + var(--z, 0) * 0.35);
+  }
+
+  .helix__logo {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: clamp(6rem, 22vw, 10rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none !important;
+    transform: translate(calc(var(--x, 0) * var(--amp) - 50%), -50%)
+      scale(calc(0.7 + var(--z, 0) * 0.3)) rotate(calc(var(--tilt) * -1));
+    filter: brightness(calc(0.75 + var(--z, 0) * 0.25));
+  }
+
+  .helix__logo:disabled {
+    cursor: default;
+  }
+
+  /* a clear pixel circle behind the front logo, so the strand and the
+     splat paint stay off it; fades in as the logo turns to face front */
+  .helix__logo::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    aspect-ratio: 1;
+    translate: 0 -25%; /* centre it on the square logo image */
+    background: var(--halo) center / 100% no-repeat;
+    image-rendering: pixelated;
+    opacity: calc((var(--z, 0) - 0.7) / 0.3);
+    pointer-events: none;
+  }
+
+  /* grows a little on hover: it can be clicked */
+  .helix__logo img {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* springy */
+    will-change: transform;
+  }
+
+  .helix__logo:not(:disabled):is(:hover, :focus-visible) img {
+    transform: scale(1.04);
+  }
+
+  .helix__logo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  /* each show's text sits in an empty corner, alternating top-left and
+     bottom-right, and drifts a little along the axis as it fades */
+  .helix__text {
+    position: absolute;
+    z-index: 1;
+    width: min(28rem, 38vw);
+    padding: 1rem 1.25rem;
+    font-family: var(--ph-font-sans);
+    font-size: 1.125rem;
+    background: color-mix(in srgb, var(--ph-cream) 88%, transparent);
+    backdrop-filter: blur(6px);
+    mask-size: calc(100% / 8 + 0.5px) calc(100% / 8 + 0.5px);
+    mask-repeat: no-repeat;
+    /* direction of travel, for the dissolve sweep */
+    --sin: sin(var(--tilt));
+    --cos: cos(var(--tilt));
+    transform: translate(
+      calc(var(--y, 0) * 8rem * -1 * sin(var(--tilt))),
+      calc(var(--y, 0) * 8rem * cos(var(--tilt)))
+    );
+    will-change: transform;
+  }
+
+  .helix__text[data-side='left'] {
+    top: 6.5rem; /* clear the site header */
+    left: 4vw;
+  }
+
+  .helix__text[data-side='right'] {
+    right: 4vw;
+    bottom: 6vh;
+  }
+
+  .helix__text :is(h1, h2) {
+    margin-block: 0.5rem 0.75rem;
+    font-family: var(--ph-font-pixel);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .helix__text h1 {
+    font-size: 3rem;
+  }
+
+  /* the page intro: no box, big title, small text under it */
+  .helix__text--intro {
+    padding-inline: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .helix__text--intro h1 {
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.95;
+  }
+
+  .helix__text--intro p {
+    max-width: 19rem;
+    font-size: 1rem;
+  }
+
+  .helix__text h2 {
+    font-size: 2.25rem;
+  }
+
+  /* phones: no room beside the strand, so text sits under it */
+  @media (max-width: 47.99rem) {
+    .helix__strand {
+      transform: translateY(-22vh) rotate(var(--tilt));
+    }
+
+    .helix__text[data-side] {
+      inset: auto 1rem 1rem;
+      width: auto;
+      font-size: 0.9375rem;
+      transform: translateY(calc(var(--y, 0) * 8rem));
+      --sin: 0; /* moves straight up here */
+      --cos: 1;
+    }
+
+    .helix__text :is(h1, h2) {
+      font-size: 1.75rem;
+    }
+
+    .helix__text--intro h1 {
+      font-size: 3.25rem;
+    }
+  }
+
+  .helix__name {
+    font-family: var(--ph-font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.125rem 0.375rem;
+    background: #fff;
+    white-space: nowrap;
+    opacity: var(--z, 0);
+  }
+</style>
