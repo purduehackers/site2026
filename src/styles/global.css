@@ -9,6 +9,14 @@
   --font-pixel-hackers: var(--font-pixel-hackers), fantasy;
 }
 
+/* hide scrollbars everywhere; scrolling still works */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
 :root {
   --color-primary: #7d3bff;
   --color-secondary: #ffee00;
