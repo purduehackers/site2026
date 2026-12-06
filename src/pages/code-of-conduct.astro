@@ -1,0 +1,88 @@
+---
+import { Content, frontmatter } from '../content/code-of-conduct.md';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const { title, description } = frontmatter;
+---
+
+<BaseLayout title={`${title} | Purdue Hackers`}>
+  <meta slot="head" name="description" content={description} />
+
+  <main
+    class="conduct-page mx-auto max-w-4xl px-6 pt-12 pb-20 sm:px-10 sm:pt-20 sm:pb-28"
+  >
+    <h1
+      class="mt-4 font-pixel-hackers text-[clamp(2.5rem,8vw,5rem)] leading-[0.95]"
+    >
+      {title}
+    </h1>
+    <article class="conduct-copy mt-6 max-w-[65ch]">
+      <Content />
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(body:has(.conduct-page) #site-header) {
+    position: relative;
+  }
+
+  .conduct-page {
+    font-family: var(--font-whyte), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .conduct-copy > :global(p:first-child) {
+    font-size: 1.125rem;
+    line-height: 1.625;
+  }
+
+  @media (min-width: 40rem) {
+    .conduct-copy > :global(p:first-child) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .conduct-copy :global(h2) {
+    margin-top: 2.5rem;
+    font-family: var(--font-polysans), system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .conduct-copy :global(p + p),
+  .conduct-copy :global(h2 + p),
+  .conduct-copy :global(ul),
+  .conduct-copy :global(ol),
+  .conduct-copy :global(li + li) {
+    margin-top: 0.75rem;
+  }
+
+  .conduct-copy :global(ul),
+  .conduct-copy :global(ol) {
+    padding-inline-start: 1.25rem;
+  }
+
+  .conduct-copy :global(ul) {
+    list-style: disc;
+  }
+
+  .conduct-copy :global(ol) {
+    list-style: decimal;
+  }
+
+  .conduct-copy :global(a) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .conduct-copy :global(a:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
