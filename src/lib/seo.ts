@@ -6,6 +6,9 @@ export const DEFAULT_TITLE =
 export const DEFAULT_DESCRIPTION =
   'Student-run hacker community at Purdue University since 2013. 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).';
 
+export const GOOGLE_MAPS_URL =
+  'https://www.google.com/maps/place/Purdue+Hackers/@40.4283562,-86.9115632,17z/data=!3m1!4b1!4m6!3m5!1s0x8812e30025166b39:0xc3e15b896f5b9505!8m2!3d40.4283562!4d-86.9115632!16s%2Fg%2F11z_ftcpqh';
+
 export const ORGANIZATION_SAME_AS = [
   'https://discord.gg/phack',
   'https://github.com/purduehackers',
@@ -13,6 +16,7 @@ export const ORGANIZATION_SAME_AS = [
   'https://www.linkedin.com/company/purdue-hackers/',
   'https://x.com/purduehackers/',
   'https://www.youtube.com/@PurdueHackers/',
+  GOOGLE_MAPS_URL,
 ] as const;
 
 export function siteOrigin(site: URL | undefined): URL {
@@ -53,6 +57,7 @@ export function organizationJsonLd(site: URL | undefined = undefined) {
       '@type': 'Place',
       name: 'HIVE (BHEE 270/280)',
       url: 'https://engineering.purdue.edu/HIVE',
+      hasMap: GOOGLE_MAPS_URL,
     },
   };
 }
