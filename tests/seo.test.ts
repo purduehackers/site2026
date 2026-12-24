@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
+  GOOGLE_MAPS_URL,
   ORGANIZATION_SAME_AS,
   absoluteUrl,
   canonicalUrl,
@@ -44,6 +45,9 @@ test('organization JSON-LD uses verified sameAs URLs and brand facts', () => {
   assert.match(jsonLd.description, /BHEE 270\/280/);
   assert.deepEqual(jsonLd.sameAs, [...ORGANIZATION_SAME_AS]);
   assert.equal(jsonLd.sameAs.includes('https://discord.gg/phack'), true);
+  assert.equal(jsonLd.sameAs.includes(GOOGLE_MAPS_URL), true);
+  assert.equal(jsonLd.location['@type'], 'Place');
+  assert.equal(jsonLd.location.hasMap, GOOGLE_MAPS_URL);
   assert.equal(
     DEFAULT_TITLE,
     'Purdue Hackers | Student Hacker Community at Purdue'
