@@ -1,26 +1,23 @@
 # Purdue Hackers
 
-> Purdue Hackers is a student-run hacker community at Purdue University, founded in 2013. We back highly talented and curious individuals working on ambitious ideas across software, hardware, and design. Our Discord community has 3,000+ members, and 120+ builders gather every Friday night at Hack Night in the HIVE (BHEE 270/280).
+> Student-run hacker community at Purdue University since 2013. 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).
 
-Purdue Hackers is a 501(c)(3) nonprofit. Contact: phackers@purdue.edu
-
-## Main
-
-- [Purdue Hackers](https://www.purduehackers.com/): Official homepage for Purdue Hackers.
+501(c)(3) nonprofit. Contact: phackers@purdue.edu
 
 ## Sites
 
-- [Blog](https://blog.purduehackers.com/): Where Purdue Hackers shares projects, notes, and community writing.
-- [Events](https://events.purduehackers.com/): Purdue Hackers events, including Hack Night.
-- [Microgrants](https://grants.purduehackers.com/): Grants from Purdue Hackers to fund ambitious projects or artworks.
-- [Ships](https://ships.purduehackers.com/): Projects shipped by the Purdue Hackers community.
-- [Spill](https://spill.purduehackers.com/): An exhibition of student-made creative-technical projects.
-- [Webring](https://ring.purduehackers.com/): The Purdue Hackers webring.
-- [HIVE Makerspace](https://makerspace.purduehackers.com/): A shared workshop from Purdue HIVE and Purdue Hackers for 3D printing, electronics, and hands-on projects.
-- [Merch](https://merch.purduehackers.com/): Purdue Hackers merchandise.
-- [Passports](https://passports.purduehackers.com/): Design the biographical page of a Purdue Hackers passport.
+- [Homepage](https://www.purduehackers.com/): Main site.
+- [Blog](https://blog.purduehackers.com/): Essays, project write-ups, and club updates.
+- [Events](https://events.purduehackers.com/): Upcoming events and weekly Hack Night schedule.
+- [Microgrants](https://grants.purduehackers.com/): Small grants for student software, hardware, and art projects.
+- [Ships](https://ships.purduehackers.com/): Projects shipped by members.
+- [Spill](https://spill.purduehackers.com/): Student project showcase (part of The Show).
+- [Webring](https://ring.purduehackers.com/): Member sites.
+- [HIVE Makerspace](https://makerspace.purduehackers.com/): Workshop in BHEE 270/280 with 3D printers, electronics gear, and tools.
+- [Merch](https://merch.purduehackers.com/): Club merch.
+- [Passports](https://passports.purduehackers.com/): Purdue Hackers passport pages.
 
 ## Community
 
-- [Discord](https://discord.gg/5paFjKzdPE): Join the Purdue Hackers Discord community.
-- [GitHub](https://github.com/purduehackers): Purdue Hackers open-source projects.
+- [Discord](https://discord.gg/phack): 3,000+ members.
+- [GitHub](https://github.com/purduehackers): Open-source code.

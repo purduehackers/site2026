@@ -38,10 +38,15 @@ test('organization JSON-LD uses verified sameAs URLs and brand facts', () => {
   assert.equal(jsonLd['@type'], 'Organization');
   assert.equal(jsonLd.name, 'Purdue Hackers');
   assert.equal(jsonLd.foundingDate, '2013');
+  assert.equal(jsonLd.description, DEFAULT_DESCRIPTION);
   assert.match(jsonLd.description, /3,000\+/);
   assert.match(jsonLd.description, /120\+/);
   assert.match(jsonLd.description, /BHEE 270\/280/);
   assert.deepEqual(jsonLd.sameAs, [...ORGANIZATION_SAME_AS]);
-  assert.equal(DEFAULT_TITLE.includes('Purdue Hackers'), true);
+  assert.equal(jsonLd.sameAs.includes('https://discord.gg/phack'), true);
+  assert.equal(
+    DEFAULT_TITLE,
+    'Purdue Hackers | Student Hacker Community at Purdue'
+  );
   assert.equal(DEFAULT_DESCRIPTION.length > 50, true);
 });
