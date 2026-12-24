@@ -11,10 +11,10 @@ import ShowReel from '../components/ShowReel.astro';
 import footerImage from '../assets/footer.webp';
 import { getLatestShip } from '../lib/ships';
 import { getLatestPost } from '../lib/blog';
-import SocialPreviewMetadata from '../components/SocialPreviewMetadata.astro';
 import Sprite from '../components/Sprite.astro';
 import DitherFilters from '../components/DitherFilters.astro';
 import { DITHER_BAND_ROWS, GLIDER_CELL_SIZE } from '../constants/gliderGrid';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '../lib/seo';
 
 // The sim's last rows are the dithered transition; the hero has to reserve
 // that much room under its content so the ramp never runs into the CTA.
@@ -30,13 +30,7 @@ const backPixels = getPixelIndices(40);
 const shouldEnablePixelCursor = true;
 ---
 
-<BaseLayout>
-  <slot name="head">
-    <SocialPreviewMetadata
-      title="Purdue Hackers"
-      description="Purdue Hackers backs highly talented and curious individuals working on ambitious ideas across software, hardware, and design."
-    />
-  </slot>
+<BaseLayout title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION}>
   {
     shouldEnablePixelCursor && (
       <div

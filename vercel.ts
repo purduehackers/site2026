@@ -12,6 +12,13 @@ import { type VercelConfig, routes } from '@vercel/config/v1';
 //     astro.config.ts (one day minimum, or the source's longer cache lifetime);
 //     their headers can't be overridden here.
 export const config: VercelConfig = {
+  redirects: [
+    {
+      source: '/sitemap.xml',
+      destination: '/sitemap-index.xml',
+      permanent: true,
+    },
+  ],
   headers: [
     // Astro's build output — JS, CSS, the self-hosted web fonts, and the images
     // Astro fingerprints at build time — is emitted under /_astro/ with
