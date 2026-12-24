@@ -1,0 +1,24 @@
+# Purdue Hackers
+# https://www.purduehackers.com
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.purduehackers.com/sitemap-index.xml
+Sitemap: https://www.purduehackers.com/sitemap.xml

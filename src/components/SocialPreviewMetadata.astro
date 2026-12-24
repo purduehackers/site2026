@@ -1,5 +1,6 @@
 ---
 import thumbnailImage from '../assets/thumbnail.png';
+import { absoluteUrl, canonicalUrl } from '../lib/seo';
 
 export interface Props {
   title: string;
@@ -14,18 +15,23 @@ const imageMimeType =
     : (() => {
         throw new Error('Not yet supported image format for thumbnail image');
       })();
+
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+const imageUrl = absoluteUrl(thumbnailImage.src, Astro.site);
 ---
 
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url.href} />
-<meta property="og:image:url" content={thumbnailImage.src} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:url" content={imageUrl} />
 <meta property="og:image:width" content={thumbnailImage.width.toString()} />
 <meta property="og:image:height" content={thumbnailImage.height.toString()} />
 <meta property="og:image:type" content={imageMimeType} />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="@purduehackers">
-<meta name="twitter:creator" content="@purduehackers">
-{/* The title/description/image will fall back to the OpenGraph tags. */}
+<meta name="twitter:site" content="@purduehackers" />
+<meta name="twitter:creator" content="@purduehackers" />
+<meta name="twitter:image" content={imageUrl} />
+{/* The title/description will fall back to the OpenGraph tags. */}

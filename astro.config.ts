@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import {
   IMAGE_WIDTHS,
@@ -19,7 +20,11 @@ const analyticsAstro = fileURLToPath(
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://www.purduehackers.com',
   output: 'server',
+  redirects: {
+    '/sitemap.xml': '/sitemap-index.xml',
+  },
   image: { remotePatterns: astroRemotePatterns },
   adapter: vercel({
     // Optimize images through Vercel's Image Optimization CDN in production
@@ -49,7 +54,15 @@ export default defineConfig({
       // header. Omitted for now, so regeneration is purely time-based.
     },
   }),
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({
+      // SSR cannot auto-discover on-demand routes; keep the homepage explicit
+      // and leave API partials out of the sitemap.
+      customPages: ['https://www.purduehackers.com/'],
+      filter: (page) => !page.includes('/api/'),
+    }),
+  ],
   vite: {
     resolve: {
       alias: {

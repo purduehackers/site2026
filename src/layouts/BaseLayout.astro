@@ -2,12 +2,23 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import Analytics from '@vercel/analytics/astro';
+import SocialPreviewMetadata from '../components/SocialPreviewMetadata.astro';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  canonicalUrl,
+  organizationJsonLd,
+} from '../lib/seo';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = 'Purdue Hackers' } = Astro.props;
+const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION } =
+  Astro.props;
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+const jsonLd = organizationJsonLd(Astro.site);
 ---
 
 <html lang="en">
@@ -20,8 +31,14 @@ const { title = 'Purdue Hackers' } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/glider.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SocialPreviewMetadata title={title} description={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <slot name="head"></slot>
+    <slot name="head" />
 
     <Font cssVariable="--font-whyte" preload />
     <Font cssVariable="--font-inconsolata" preload />
@@ -30,8 +47,6 @@ const { title = 'Purdue Hackers' } = Astro.props;
     <Font cssVariable="--font-polysans" preload />
 
     <Analytics />
-
-    <title>{title}</title>
     <style is:global>
       .header-over-dark .nav-link {
         color: var(--color-bg) !important;
