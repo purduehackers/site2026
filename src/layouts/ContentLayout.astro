@@ -9,7 +9,7 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} bodyClass="content-layout">
   <slot name="head" slot="head" />
   <main class="content-page">
     <slot />

@@ -704,6 +704,12 @@ body.menu-open .mobile-menu-btn {
 }
 
 /* Inner content pages: cream field, hairline rules, same type as the homepage. */
+body.content-layout #site-header {
+  background-color: var(--color-bg);
+}
+body.content-layout.menu-open #site-header {
+  background-color: transparent;
+}
 .content-page {
   max-width: 46rem;
   margin: 0 auto;
@@ -752,8 +758,14 @@ body.menu-open .mobile-menu-btn {
 .content-link:hover {
   color: var(--color-primary);
 }
+.content-table-figure {
+  margin: 1.25rem 0 0;
+}
+.content-table-caption {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
 .content-table-wrap {
-  margin-top: 1.25rem;
   overflow-x: auto;
 }
 .content-table {
@@ -762,12 +774,6 @@ body.menu-open .mobile-menu-btn {
   font-family: var(--font-inconsolata);
   font-size: 0.95rem;
   line-height: 1.45;
-}
-.content-table caption {
-  caption-side: top;
-  text-align: left;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
 }
 .content-table th,
 .content-table td {
@@ -810,6 +816,9 @@ body.menu-open .mobile-menu-btn {
 @media (max-width: 640px) {
   .content-page {
     padding-top: 7.5rem;
+  }
+  .content-table {
+    min-width: 34rem;
   }
   .content-table tbody th {
     white-space: normal;
