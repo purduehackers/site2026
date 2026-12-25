@@ -33,5 +33,6 @@ const imageUrl = absoluteUrl(thumbnailImage.src, Astro.site);
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@purduehackers" />
 <meta name="twitter:creator" content="@purduehackers" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
-{/* The title/description will fall back to the OpenGraph tags. */}

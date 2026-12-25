@@ -57,10 +57,20 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      // SSR cannot auto-discover on-demand routes; keep the homepage explicit
-      // and leave API partials out of the sitemap.
+      // SSR cannot auto-discover on-demand routes; keep the homepage explicit.
+      // Prerendered pages such as /about and /hack-night are picked up from
+      // the static build. Leave API partials out of the sitemap.
       customPages: ['https://www.purduehackers.com/'],
       filter: (page) => !page.includes('/api/'),
+      serialize(item) {
+        if (
+          item.url !== 'https://www.purduehackers.com/' &&
+          item.url.endsWith('/')
+        ) {
+          item.url = item.url.slice(0, -1);
+        }
+        return item;
+      },
     }),
   ],
   vite: {

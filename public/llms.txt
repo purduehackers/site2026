@@ -7,6 +7,8 @@
 ## Sites
 
 - [Homepage](https://www.purduehackers.com/): Main site.
+- [About](https://www.purduehackers.com/about): What Purdue Hackers is, what it runs, and FAQ.
+- [Hack Night](https://www.purduehackers.com/hack-night): Weekly Friday builder night in the HIVE (BHEE 270/280).
 - [Blog](https://blog.purduehackers.com/): Essays, project write-ups, and club updates.
 - [Events](https://events.purduehackers.com/): Upcoming events and weekly Hack Night schedule.
 - [Microgrants](https://grants.purduehackers.com/): Small grants for student software, hardware, and art projects.

@@ -22,6 +22,14 @@ test('canonical URLs drop query strings such as x_astro_path', () => {
     canonicalUrl('/', new URL('https://www.purduehackers.com')),
     'https://www.purduehackers.com/'
   );
+  assert.equal(
+    canonicalUrl('/about/', new URL('https://www.purduehackers.com')),
+    'https://www.purduehackers.com/about'
+  );
+  assert.equal(
+    canonicalUrl('/hack-night/', new URL('https://www.purduehackers.com')),
+    'https://www.purduehackers.com/hack-night'
+  );
 });
 
 test('relative asset paths become absolute https URLs', () => {

@@ -1,0 +1,73 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+const TOKEN = /(https?:\/\/[^\s]+)|([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
+
+type Part =
+  | { type: 'text'; value: string }
+  | { type: 'url'; value: string }
+  | { type: 'email'; value: string };
+
+function splitLinkedText(value: string): Part[] {
+  const parts: Part[] = [];
+  let lastIndex = 0;
+  for (const match of value.matchAll(TOKEN)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      parts.push({ type: 'text', value: value.slice(lastIndex, index) });
+    }
+    if (match[1]) {
+      const trimmed = match[1].replace(/[.,;:!?)]+$/g, '');
+      parts.push({ type: 'url', value: trimmed });
+      if (trimmed.length < match[1].length) {
+        parts.push({
+          type: 'text',
+          value: match[1].slice(trimmed.length),
+        });
+      }
+    } else if (match[2]) {
+      parts.push({ type: 'email', value: match[2] });
+    }
+    lastIndex = index + match[0].length;
+  }
+  if (lastIndex < value.length) {
+    parts.push({ type: 'text', value: value.slice(lastIndex) });
+  }
+  return parts;
+}
+
+const parts = splitLinkedText(text);
+---
+
+{
+  parts.map((part) =>
+    part.type === 'url' ? (
+      <a
+        href={part.value}
+        class="content-link"
+        target={
+          part.value.startsWith('https://www.purduehackers.com')
+            ? undefined
+            : '_blank'
+        }
+        rel={
+          part.value.startsWith('https://www.purduehackers.com')
+            ? undefined
+            : 'noopener noreferrer'
+        }
+      >
+        {part.value}
+      </a>
+    ) : part.type === 'email' ? (
+      <a href={`mailto:${part.value}`} class="content-link">
+        {part.value}
+      </a>
+    ) : (
+      part.value
+    )
+  )
+}

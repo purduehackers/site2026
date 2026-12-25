@@ -703,6 +703,119 @@ body.menu-open .mobile-menu-btn {
   opacity: 0.9;
 }
 
+/* Inner content pages: cream field, hairline rules, same type as the homepage. */
+.content-page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 8.5rem 1.5rem 4rem;
+}
+.content-page__kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.content-page__title {
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: 0.9;
+  margin: 0.75rem 0 1.5rem;
+}
+.content-page__lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.content-page__section {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #000;
+}
+.content-page__heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.content-page__list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.15rem;
+  line-height: 1.6;
+}
+.content-page p + p {
+  margin-top: 1rem;
+}
+.content-link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.content-link:hover {
+  color: var(--color-primary);
+}
+.content-table-wrap {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+}
+.content-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-inconsolata);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.content-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.content-table th,
+.content-table td {
+  border: 1px solid #000;
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.content-table thead th {
+  background: #000;
+  color: var(--color-bg);
+  font-weight: 700;
+}
+.content-table tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.content-faq {
+  display: grid;
+  gap: 1.5rem;
+}
+.content-faq__question {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.content-faq__answer {
+  margin-top: 0.4rem;
+  line-height: 1.6;
+}
+.content-page__footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .content-page {
+    padding-top: 7.5rem;
+  }
+  .content-table tbody th {
+    white-space: normal;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .photo-collage__piece {
     will-change: auto;
