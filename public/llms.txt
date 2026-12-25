@@ -1,6 +1,6 @@
 # Purdue Hackers
 
-> Student-run hacker community at Purdue University since 2013. 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).
+> Student-run hacker community at Purdue University since 2013. Open to everyone at Purdue. 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).
 
 501(c)(3) nonprofit. Contact: phackers@purdue.edu
 
@@ -11,9 +11,11 @@
 - [Events](https://events.purduehackers.com/): Upcoming events and weekly Hack Night schedule.
 - [Microgrants](https://grants.purduehackers.com/): Small grants for student software, hardware, and art projects.
 - [Ships](https://ships.purduehackers.com/): Projects shipped by members.
-- [Spill](https://spill.purduehackers.com/): Student project showcase (part of The Show).
+- [BENTO 🍱](https://bento.purduehackers.com/): Spring 2026 edition of The Show.
+- [spill ≋](https://spill.purduehackers.com/): Fall 2025 edition of The Show.
+- [BURST ✷](https://burst.purduehackers.com/): Fall 2024 edition of The Show.
 - [Webring](https://ring.purduehackers.com/): Member sites.
-- [HIVE Makerspace](https://makerspace.purduehackers.com/): Workshop in BHEE 270/280 with 3D printers, electronics gear, and tools.
+- [The Makerspace](https://makerspace.purduehackers.com): Student-run hardware shop in BHEE 280N inside the HIVE (inside Purdue's Electrical Engineering Building, 465 Northwestern Ave, West Lafayette, IN 47907). 3D printers, electronics gear, and tools.
 - [Merch](https://merch.purduehackers.com/): Club merch.
 - [Passports](https://passports.purduehackers.com/): Purdue Hackers passport pages.
 
