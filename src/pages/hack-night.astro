@@ -1,0 +1,113 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import {
+  ABOUT_PATH,
+  DISCORD_INVITE,
+  EVENTS_URL,
+  HACK_NIGHT_DESCRIPTION,
+  HACK_NIGHT_TITLE,
+  HIVE_URL,
+  MAKERSPACE_URL,
+  hackNightEventSeriesJsonLd,
+  hackNightPageJsonLd,
+  jsonLdScript,
+} from '../lib/pages';
+
+export const prerender = true;
+
+const pageLd = hackNightPageJsonLd(Astro.site);
+const eventLd = hackNightEventSeriesJsonLd(Astro.site);
+---
+
+<ContentLayout title={HACK_NIGHT_TITLE} description={HACK_NIGHT_DESCRIPTION}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={jsonLdScript(pageLd)} />
+    <script type="application/ld+json" set:html={jsonLdScript(eventLd)} />
+  </Fragment>
+
+  <p class="content-page__kicker font-inconsolata">Hack Night</p>
+  <h1 class="content-page__title font-pixel-hackers">Hack Night</h1>
+  <p class="content-page__lede font-polysans">
+    Hack Night is Purdue Hackers' weekly Friday night gathering in the HIVE
+    (BHEE 270/280, Electrical Engineering Building, 465 Northwestern Ave, West
+    Lafayette, IN), where 120+ Purdue students spend the night building
+    software, hardware, art, and weird projects together.
+  </p>
+
+  <section class="content-page__section" aria-labelledby="when-where">
+    <h2 id="when-where" class="content-page__heading font-inconsolata">
+      When & Where
+    </h2>
+    <p class="font-polysans">
+      Hack Night meets on Friday nights during the semester, starting at 8pm. It
+      is held in the{' '}
+      <a
+        href={HIVE_URL}
+        class="content-link"
+        target="_blank"
+        rel="noopener noreferrer">HIVE</a
+      >
+      {' '}at BHEE 270/280, Electrical Engineering Building, 465 Northwestern
+      Ave, West Lafayette, IN. In October 2026, Hack Night moved from the
+      Bechtel Center to the HIVE. Check{' '}
+      <a
+        href={EVENTS_URL}
+        class="content-link"
+        target="_blank"
+        rel="noopener noreferrer">https://events.purduehackers.com/</a
+      >
+      {' '}for the exact weekly schedule.
+    </p>
+  </section>
+
+  <section class="content-page__section" aria-labelledby="what-happens">
+    <h2 id="what-happens" class="content-page__heading font-inconsolata">
+      What Happens at Hack Night
+    </h2>
+    <p class="font-polysans">
+      Show up, pick something to make, and work alongside 120+ builders. You can
+      use tools in the{' '}
+      <a
+        href={MAKERSPACE_URL}
+        class="content-link"
+        target="_blank"
+        rel="noopener noreferrer">HIVE Makerspace</a
+      >. People demo what they made.
+    </p>
+  </section>
+
+  <section class="content-page__section" aria-labelledby="who-can-come">
+    <h2 id="who-can-come" class="content-page__heading font-inconsolata">
+      Who Can Come
+    </h2>
+    <p class="font-polysans">
+      Any Purdue student can come, from any major and any skill level. Hack
+      Night is free. No RSVP is required. Check{' '}
+      <a
+        href={EVENTS_URL}
+        class="content-link"
+        target="_blank"
+        rel="noopener noreferrer">https://events.purduehackers.com/</a
+      >
+      {' '}for the exact weekly schedule.
+    </p>
+  </section>
+
+  <section class="content-page__section" aria-labelledby="how-to-join">
+    <h2 id="how-to-join" class="content-page__heading font-inconsolata">
+      How to Join
+    </h2>
+    <p class="font-polysans">
+      Join Discord at{' '}
+      <a
+        href={DISCORD_INVITE}
+        class="content-link"
+        target="_blank"
+        rel="noopener noreferrer">{DISCORD_INVITE}</a
+      >
+      {' '}and show up to Hack Night. There is no application or dues. More
+      about the club is on the{' '}
+      <a href={ABOUT_PATH} class="content-link">About page</a>.
+    </p>
+  </section>
+</ContentLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} bodyClass="content-layout">
+  <slot name="head" slot="head" />
+  <main class="content-page">
+    <slot />
+  </main>
+  <footer class="content-page__footer font-inconsolata">
+    <p>
+      <a href="/" class="content-link">Purdue Hackers</a>
+      <span aria-hidden="true"> · </span>
+      <a href="/about" class="content-link">About</a>
+      <span aria-hidden="true"> · </span>
+      <a href="/hack-night" class="content-link">Hack Night</a>
+      <span aria-hidden="true"> · </span>
+      <a
+        href="https://discord.gg/phack"
+        class="content-link"
+        target="_blank"
+        rel="noopener noreferrer">Discord</a
+      >
+      <span aria-hidden="true"> · </span>
+      <a href="mailto:phackers@purdue.edu" class="content-link"
+        >phackers@purdue.edu</a
+      >
+    </p>
+  </footer>
+</BaseLayout>

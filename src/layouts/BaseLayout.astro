@@ -13,10 +13,14 @@ import {
 interface Props {
   title?: string;
   description?: string;
+  bodyClass?: string;
 }
 
-const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION } =
-  Astro.props;
+const {
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  bodyClass,
+} = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 const jsonLd = organizationJsonLd(Astro.site);
 ---
@@ -82,7 +86,7 @@ const jsonLd = organizationJsonLd(Astro.site);
       }
     </style>
   </head>
-  <body>
+  <body class={bodyClass}>
     <header
       id="site-header"
       class="fixed top-0 left-0 right-0 z-30 px-6 py-5 md:px-8 md:py-6 font-inconsolata"

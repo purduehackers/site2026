@@ -1,0 +1,186 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import LinkedText from '../components/LinkedText.astro';
+import {
+  ABOUT_DESCRIPTION,
+  ABOUT_FAQ,
+  ABOUT_TITLE,
+  BENTO_URL,
+  BLOG_URL,
+  BURST_URL,
+  EVENTS_URL,
+  GRANTS_URL,
+  HACK_NIGHT_PATH,
+  MAKERSPACE_URL,
+  SPILL_URL,
+  aboutFaqJsonLd,
+  aboutPageJsonLd,
+  jsonLdScript,
+} from '../lib/pages';
+
+export const prerender = true;
+
+const aboutLd = aboutPageJsonLd(Astro.site);
+const faqLd = aboutFaqJsonLd();
+---
+
+<ContentLayout title={ABOUT_TITLE} description={ABOUT_DESCRIPTION}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={jsonLdScript(aboutLd)} />
+    <script type="application/ld+json" set:html={jsonLdScript(faqLd)} />
+  </Fragment>
+
+  <p class="content-page__kicker font-inconsolata">About</p>
+  <h1 class="content-page__title font-pixel-hackers">Purdue Hackers</h1>
+  <p class="content-page__lede font-polysans">
+    Purdue Hackers is a student-run hacker community and 501(c)(3) nonprofit at
+    Purdue University. It was founded in 2013. There are 3,000+ members on
+    Discord at{' '}
+    <a
+      href="https://discord.gg/phack"
+      class="content-link"
+      target="_blank"
+      rel="noopener noreferrer">https://discord.gg/phack</a
+    >, and 120+ builders come every Friday night to Hack Night in the HIVE at
+    BHEE 270/280.
+  </p>
+
+  <section class="content-page__section" aria-labelledby="what-we-run">
+    <h2 id="what-we-run" class="content-page__heading font-inconsolata">
+      What Purdue Hackers runs
+    </h2>
+    <ul class="content-page__list font-polysans">
+      <li>
+        <strong>Hack Night.</strong> Weekly Friday night building in the HIVE. Read
+        the{' '}
+        <a href={HACK_NIGHT_PATH} class="content-link">Hack Night page</a>
+        {' '}or check the{' '}
+        <a
+          href={EVENTS_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">weekly schedule</a
+        >.
+      </li>
+      <li>
+        <strong>HIVE Makerspace.</strong> Workshop space in BHEE 270/280.{' '}
+        <a
+          href={MAKERSPACE_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">makerspace.purduehackers.com</a
+        >
+      </li>
+      <li>
+        <strong>Microgrants (µgrants).</strong> Small grants for student software,
+        hardware, and art projects.{' '}
+        <a
+          href={GRANTS_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">grants.purduehackers.com</a
+        >
+      </li>
+      <li>
+        <strong>The Show.</strong> End-of-semester exhibit of projects from Hack Night
+        and beyond. Recent Shows:{' '}
+        <a
+          href={BENTO_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">BENTO</a
+        >,{' '}
+        <a
+          href={SPILL_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">spill</a
+        >, and{' '}
+        <a
+          href={BURST_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">BURST</a
+        >.
+      </li>
+      <li>
+        <strong>Blog.</strong> Essays, project write-ups, and club updates.{' '}
+        <a
+          href={BLOG_URL}
+          class="content-link"
+          target="_blank"
+          rel="noopener noreferrer">blog.purduehackers.com</a
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section class="content-page__section" aria-labelledby="comparison">
+    <h2 id="comparison" class="content-page__heading font-inconsolata">
+      Purdue Hackers vs. traditional hackathons
+    </h2>
+    <p class="font-polysans">
+      Purdue Hackers and weekend hackathons such as BoilerMake are different
+      kinds of events. Students can take part in both.
+    </p>
+    <figure class="content-table-figure">
+      <figcaption class="content-table-caption font-inconsolata">
+        Purdue Hackers vs. Traditional Hackathons (like BoilerMake)
+      </figcaption>
+      <div class="content-table-wrap">
+        <table class="content-table">
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Purdue Hackers</th>
+              <th scope="col">Traditional hackathons (like BoilerMake)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cadence</th>
+              <td>Weekly Friday nights</td>
+              <td>Annual 36-hour weekend</td>
+            </tr>
+            <tr>
+              <th scope="row">Format</th>
+              <td>Open-ended building and demos</td>
+              <td>Judged competition</td>
+            </tr>
+            <tr>
+              <th scope="row">Cost / application</th>
+              <td>Free, open to all Purdue students, no application</td>
+              <td>Application-based</td>
+            </tr>
+            <tr>
+              <th scope="row">Focus</th>
+              <td>
+                Long-term community; hardware, software, and art projects;
+                makerspace and microgrants
+              </td>
+              <td>Single-weekend sprint</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </section>
+
+  <section class="content-page__section" aria-labelledby="faq">
+    <h2 id="faq" class="content-page__heading font-inconsolata">FAQ</h2>
+    <dl class="content-faq">
+      {
+        ABOUT_FAQ.map((item) => (
+          <div class="content-faq__item">
+            <dt class="content-faq__question font-inconsolata">
+              {item.question}
+            </dt>
+            <dd class="content-faq__answer font-polysans">
+              <LinkedText text={item.answer} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</ContentLayout>

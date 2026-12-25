@@ -23,7 +23,7 @@ export function siteOrigin(site: URL | undefined): URL {
   return site ?? new URL(SITE_URL);
 }
 
-/** Canonical URL with query strings and hashes stripped. */
+/** Canonical URL with query strings, hashes, and trailing slashes stripped. */
 export function canonicalUrl(
   pathname: string,
   site: URL | undefined = undefined
@@ -31,6 +31,9 @@ export function canonicalUrl(
   const url = new URL(pathname, siteOrigin(site));
   url.search = '';
   url.hash = '';
+  if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+    url.pathname = url.pathname.slice(0, -1);
+  }
   return url.href;
 }
 
