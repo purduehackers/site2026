@@ -120,6 +120,11 @@ robotics, software or energy. Look for the product on the team’s own website
 before you reach out. A directory entry alone won’t tell you if a team is
 looking for another founder.
 
+Want to join a team? Check
+[HIVE’s student opportunities](https://engineering.purdue.edu/HIVE/opportunities).
+When you see a post you like, email the team directly. Pick one thing they need
+help with and show them something you’ve made that does a little bit of it.
+
 For earlier experiments, browse [Ships](https://ships.purduehackers.com/).
 People share projects there while they’re still figuring out what to do with
 them. If you’re curious about something, ask how it works before asking whether
