@@ -72,6 +72,10 @@ for Hack Night. Check the [calendar](https://events.purduehackers.com/) before
 you go. A workshop can be an easier first visit if you’d like someone to walk
 you through setup.
 
+If you’d like to work closer to the hardware, our
+[guide to Purdue ECE clubs](/guides/purdue-ece-clubs/) covers firmware, circuit
+boards and robotics teams.
+
 If you’re comparing clubs for the first time, keep the
 [Purdue CS student organization directory](https://www.cs.purdue.edu/student-experience/clubs-organizations.html)
 handy. Pick two different formats, give each one a visit if open, then ask

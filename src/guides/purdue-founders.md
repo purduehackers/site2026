@@ -1,6 +1,6 @@
 ---
 topic: 'Meet people'
-title: 'Where to meet Purdue founders'
+title: 'Where to meet Purdue founders and find a cofounder'
 heading: 'Where to meet Purdue founders'
 description:
   'Find a cofounder at Purdue, get feedback on a prototype or compare Hack Night
@@ -62,6 +62,18 @@ they’re working on. You can help test a prototype, draw a screen or talk throu
 who might need it. Leave room for people who are here to work on their own
 projects.
 
+## Has a team actually come together this way?
+
+At [Hack Night 2.6](https://blog.purduehackers.com/posts/sign), a group sketched
+hardware ideas on a whiteboard. The next day one person started a custom circuit
+board while another modeled a miniature sign. About ten people contributed to
+the meter-tall LED sign over the next year and a half.
+
+That project stayed a community build. If you’re testing a startup idea, try the
+same division of work. One person can build the smallest working version while
+the other finds someone with the problem to try it. Watch the test together
+before deciding what to build next.
+
 ## Purdue Hackers vs. Purdue HIVE
 
 **Purdue Hackers** is a student community. We run Hack Night, usually on Fridays
@@ -85,13 +97,20 @@ student-run shop inside HIVE.
 [Staffed shop hours](https://makerspace.purduehackers.com/hours) are separate
 from Hack Night.
 
-## Where else do Purdue founders meet?
+## Where else do Purdue student founders meet?
 
 [The Anvil](https://www.anvilstartups.com/founders) welcomes students who are
 still looking for an idea. It also offers pitch practice and connections to
 mentors. [buildpurdue](https://www.buildpurdue.org/about) runs Nightshift, an
 open weekly work session, and a separate selective cohort. You can try an open
 session before deciding whether to apply.
+
+If you were looking for
+[The Founders Club](https://www.purduefounders.com/about), that’s a separate
+community for early-stage founders. If you’re ready to work on a business,
+[Purdue Innovates](https://purdueinnovates.org/build-my-startup/) lists its
+startup programs. Look at what a program expects you to have tested before
+picking one.
 
 ## Where can I see what Purdue startups are building?
 
