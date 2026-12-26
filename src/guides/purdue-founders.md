@@ -105,9 +105,9 @@ mentors. [buildpurdue](https://www.buildpurdue.org/about) runs Nightshift, an
 open weekly work session, and a separate selective cohort. You can try an open
 session before deciding whether to apply.
 
-If you were looking for
-[The Founders Club](https://www.purduefounders.com/about), that’s a separate
-community for early-stage founders. If you’re ready to work on a business,
+[The Founders Club’s About page](https://www.purduefounders.com/about) describes
+a separate community for early-stage founders. Look for a dated event before
+making plans. If you’re ready to work on a business,
 [Purdue Innovates](https://purdueinnovates.org/build-my-startup/) lists its
 startup programs. Look at what a program expects you to have tested before
 picking one.
