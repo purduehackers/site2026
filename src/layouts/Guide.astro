@@ -1,0 +1,131 @@
+---
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { guideBreadcrumbs, guideHref } from '../lib/guides';
+import { canonicalUrl } from '../lib/seo';
+import { hackNightPhotos } from '../data/hackNightPhotos';
+import '../styles/guides.css';
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+}
+
+const { entry } = Astro.props;
+const {
+  title,
+  heading,
+  description,
+  lead,
+  photo: photoId,
+  choices,
+  action,
+  related,
+} = entry.data;
+const { Content } = await render(entry);
+const photo = hackNightPhotos.find(({ id }) => id === photoId);
+if (!photo) throw new Error(`Missing photo ${photoId} on ${entry.id}`);
+const next = await Promise.all(
+  related.map(async (id) => {
+    const other = await getEntry('guides', id);
+    if (!other || id === entry.id)
+      throw new Error(`Invalid related guide ${id} on ${entry.id}`);
+    return { href: guideHref(id), label: other.data.heading };
+  })
+);
+const root = canonicalUrl('/', Astro.site);
+const path = guideHref(entry.id);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: heading,
+  description,
+  url: canonicalUrl(path, Astro.site),
+  image: new URL(photo.src.src, root).href,
+  isPartOf: { '@id': root + '#website' },
+  publisher: { '@id': root + '#organization' },
+  breadcrumb: guideBreadcrumbs(root, heading, path),
+};
+---
+
+<BaseLayout
+  title={title.includes('Purdue Hackers') ? title : title + ' | Purdue Hackers'}
+  description={description}
+  image={photo.src}
+  imageAlt={photo.alt}
+>
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+  />
+  <main class="ph-guide font-polysans">
+    <article>
+      <nav aria-label="Breadcrumb" class="guide-eyebrow">
+        <a href="/">Purdue Hackers</a> / <a href="/guides/">Guides</a>
+      </nav>
+      <div class="guide-intro">
+        <div>
+          <h1>{heading}</h1>
+          <p>{lead}</p>
+          <a class="guide-action" href={action.href}
+            >{action.label}<span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <figure>
+          <img
+            src={photo.src.src}
+            alt={photo.alt}
+            width={photo.src.width}
+            height={photo.src.height}
+            fetchpriority="high"
+          />
+          <figcaption class="guide-eyebrow">
+            <a
+              href={`https://events.purduehackers.com/events/hack-night/${photo.event}#photo-${photo.id}`}
+              >Hack Night {photo.event}</a
+            >
+            <span aria-hidden="true"> / </span> West Lafayette
+          </figcaption>
+        </figure>
+      </div>
+      <div class="guide-copy">
+        <table>
+          <caption class="sr-only">Options at a glance</caption>
+          <thead>
+            <tr class="guide-eyebrow"
+              ><th scope="col">I want to…</th><th scope="col">Start here</th
+              ></tr
+            >
+          </thead>
+          <tbody>
+            {
+              choices.map(({ goal, href, label }) => (
+                <tr>
+                  <th scope="row">{goal}</th>
+                  <td>
+                    <a href={href}>{label}</a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <div class="guide-article"><Content /></div>
+        <nav aria-label="More guides" class="guide-next">
+          <h2>Keep exploring</h2>
+          <ul>
+            {
+              next.map(({ href, label }) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))
+            }
+            <li><a href="/guides/">All guides</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

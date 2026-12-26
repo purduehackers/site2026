@@ -5,19 +5,16 @@ import { absoluteUrl, canonicalUrl } from '../lib/seo';
 export interface Props {
   title: string;
   description: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
-const { title, description } = Astro.props;
-
+const { title, description, image = thumbnailImage, imageAlt } = Astro.props;
 const imageMimeType =
-  thumbnailImage.format === 'png'
-    ? 'image/png'
-    : (() => {
-        throw new Error('Not yet supported image format for thumbnail image');
-      })();
+  'image/' + (image.format === 'jpg' ? 'jpeg' : image.format);
 
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
-const imageUrl = absoluteUrl(thumbnailImage.src, Astro.site);
+const imageUrl = absoluteUrl(image.src, Astro.site);
 ---
 
 <meta property="og:site_name" content="Purdue Hackers" />
@@ -27,12 +24,14 @@ const imageUrl = absoluteUrl(thumbnailImage.src, Astro.site);
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:url" content={imageUrl} />
-<meta property="og:image:width" content={thumbnailImage.width.toString()} />
-<meta property="og:image:height" content={thumbnailImage.height.toString()} />
+<meta property="og:image:width" content={image.width.toString()} />
+<meta property="og:image:height" content={image.height.toString()} />
 <meta property="og:image:type" content={imageMimeType} />
+{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@purduehackers" />
 <meta name="twitter:creator" content="@purduehackers" />
 <meta name="twitter:image" content={imageUrl} />
+{imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
 {/* The title/description will fall back to the OpenGraph tags. */}

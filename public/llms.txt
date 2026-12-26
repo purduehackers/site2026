@@ -8,6 +8,10 @@ Backed by The Afterhours Foundation, Inc., a 501(c)(3) nonprofit. Contact: phack
 
 - [Homepage](https://www.purduehackers.com/): Main site.
 - [Blog](https://blog.purduehackers.com/): Essays, project write-ups, and club updates.
+- [Student project guides](https://www.purduehackers.com/guides/): Compare programs and find collaborators.
+- [Meet Purdue founders](https://www.purduehackers.com/purdue-founders/): Hack Night, Purdue HIVE, The Anvil and buildpurdue.
+- [Compare Purdue makerspaces](https://makerspace.purduehackers.com/purdue-makerspaces): Choose by project, tools and access.
+- [SIGHORSE](https://sig.horse/2025/): Student project journal and article index.
 - [Student projects](https://www.purduehackers.com/projects/): How students build, share, and fund projects.
 - [Hack Night](https://events.purduehackers.com/hack-night): Dates, venue, and first-visit guide.
 - [Events](https://events.purduehackers.com/): Upcoming events and weekly Hack Night schedule.

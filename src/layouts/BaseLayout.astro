@@ -14,9 +14,11 @@ import {
 interface Props {
   title?: string;
   description?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
-const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION } =
+const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION, image, imageAlt } =
   Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
@@ -36,7 +38,7 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <SocialPreviewMetadata title={title} description={description} />
+    <SocialPreviewMetadata title={title} description={description} image={image} imageAlt={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
 
     <slot name="head" />
@@ -119,6 +121,11 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
         <!-- desktopn nav -->
         <nav class="hidden md:flex gap-8 header-links">
           <a
+            href="/guides/"
+            class="nav-link text-base text-black tracking-wide font-semibold"
+            >GUIDES</a
+          >
+          <a
             href="https://discord.gg/5paFjKzdPE"
             target="_blank"
             class="nav-link text-base text-black tracking-wide font-semibold"
@@ -170,6 +177,7 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
       <nav
         class="mobile-menu__nav flex flex-col justify-center min-h-full px-8 py-24 gap-6"
       >
+        <a href="/guides/" class="mobile-menu__link">GUIDES</a>
         <a
           href="https://discord.gg/5paFjKzdPE"
           target="_blank"

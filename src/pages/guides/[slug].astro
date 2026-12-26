@@ -1,0 +1,22 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Guide from '../../layouts/Guide.astro';
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const guides = await getCollection(
+    'guides',
+    ({ id }) => id !== 'purdue-founders'
+  );
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+}
+---
+
+<Guide entry={Astro.props.entry} />
