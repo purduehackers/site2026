@@ -178,26 +178,34 @@ const shouldEnablePixelCursor = true;
             points="22 17 22 19 21 19 21 20 20 20 20 21 18 21 18 22 16 22 16 23 10 23 10 22 8 22 8 21 6 21 6 20 5 20 5 19 4 19 4 17 3 17 3 15 2 15 2 9 3 9 3 7 4 7 4 5 5 5 5 4 6 4 6 3 8 3 8 2 10 2 10 1 15 1 15 2 13 2 13 3 11 3 11 4 10 4 10 6 9 6 9 8 8 8 8 12 9 12 9 14 10 14 10 16 11 16 11 17 13 17 13 18 15 18 15 19 19 19 19 18 21 18 21 17 22 17"
           ></polygon>
         </svg>
-        <p
+        <h2
           class="max-w-[32rem] font-pixel-hackers text-4xl md:text-6xl leading-relaxed pb-6 pt-6"
         >
           Hack Night
-        </p>
+        </h2>
         <p class="max-w-[32rem] font-polysans text-l leading-relaxed">
-          Hack Night happens <span class="highlight"
-            >every Friday, 8pm</span
+          Hack Night usually happens <span class="highlight"
+            >on Fridays at 8pm ET</span
           > at <a
             href="https://engineering.purdue.edu/HIVE"
             target="_blank"
             class="highlight hover:text-[var(--color-secondary)] underline transition-colors duration-300 motion-reduce:transition-none whitespace-nowrap"
             >the HIVE (BHEE 270/280)</a
-          >. It's a dedicated space to work on personal projects, join (or
+          >. It's a dedicated space to work on <a
+            href="/projects/"
+            class="underline hover:text-[var(--color-secondary)]"
+            >personal projects</a
+          >, join (or
           run) workshops, and share your progress at Checkpoints or on <a
             href="https://discord.gg/5paFjKzdPE"
             target="_blank"
             class="highlight hover:text-[var(--color-secondary)] underline transition-colors duration-300 motion-reduce:transition-none"
             >Discord</a
-          >. Ends when the last person leaves (often until 6am or later).
+          >. <a
+            href="https://events.purduehackers.com/hack-night"
+            class="highlight hover:text-[var(--color-secondary)] underline"
+            >See the next date and what to bring</a
+          >.
         </p>
         <HackNightPhotos />
         <p class="max-w-[32rem] pt-6 font-polysans text-l leading-relaxed">
@@ -206,13 +214,24 @@ const shouldEnablePixelCursor = true;
           &mdash; <br />
           <span class="highlight">you're invited.</span>
         </p>
+        <p class="max-w-[32rem] pt-6 font-polysans text-l leading-relaxed">
+          Need tools or parts? Check <a
+            href="https://makerspace.purduehackers.com/"
+            class="highlight underline hover:text-[var(--color-secondary)]"
+            >The Makerspace</a
+          > for 3D printing and soldering, or apply for a <a
+            href="https://grants.purduehackers.com/"
+            class="highlight underline hover:text-[var(--color-secondary)]"
+            >µgrant</a
+          > of up to $1,000 for your project.
+        </p>
       </div>
 
       <Community />
 
       <!-- 4 -->
       <ShowReel />
-      <div class="mb-72 relative w-full max-w-2xl">
+      <div id="friends" class="mb-72 relative w-full max-w-2xl scroll-mt-24">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -223,11 +242,11 @@ const shouldEnablePixelCursor = true;
             points="23 6 23 11 22 11 22 12 21 12 21 13 20 13 20 14 19 14 19 15 18 15 18 16 17 16 17 17 16 17 16 18 15 18 15 19 14 19 14 20 13 20 13 21 11 21 11 20 10 20 10 19 9 19 9 18 8 18 8 17 7 17 7 16 6 16 6 15 5 15 5 14 4 14 4 13 3 13 3 12 2 12 2 11 1 11 1 6 2 6 2 5 3 5 3 4 4 4 4 3 10 3 10 4 11 4 11 5 13 5 13 4 14 4 14 3 20 3 20 4 21 4 21 5 22 5 22 6 23 6"
           ></polygon></svg
         >
-        <p
+        <h2
           class="max-w-[32rem] mx-auto text-center font-pixel-hackers text-4xl md:text-6xl leading-relaxed pb-6 pt-6"
         >
           Friends
-        </p>
+        </h2>
         <p
           class="max-w-[32rem] font-polysans text-l mx-auto text-center leading-relaxed pb-8"
         >
@@ -256,7 +275,11 @@ const shouldEnablePixelCursor = true;
         <p
           class="max-w-[32rem] font-polysans text-l mx-auto text-center leading-relaxed pt-16 md:pt-24 pb-6"
         >
-          Want to help us keep making?
+          Want to help us keep making? <a
+            href="mailto:phackers@purdue.edu"
+            class="highlight underline hover:text-[var(--color-secondary)]"
+            >Talk to us about sponsoring Purdue Hackers</a
+          > or make a donation.
         </p>
         <a
           href="https://hcb.hackclub.com/donations/start/purdue-hackers"
@@ -358,7 +381,7 @@ const shouldEnablePixelCursor = true;
               >
               <br />
               <a
-                href="https://makerspace.purduehackers.com"
+                href="https://makerspace.purduehackers.com/"
                 target="_blank"
                 class="footer-overlay-link underline hover:text-[var(--color-secondary)] transition-colors font-semibold"
                 >The Makerspace</a

@@ -16,7 +16,7 @@ export const shows = [
 //   },
   {
     id: 'bento',
-    name: 'BENTO',
+    name: 'BENTO 🍱',
     season: 'Spring 2026',
     href: 'https://bento.purduehackers.com/',
     color: '#b9a3ff',

@@ -46,6 +46,7 @@ export function organizationJsonLd(site: URL | undefined = undefined) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${origin}/#organization`,
     name: 'Purdue Hackers',
     url: `${origin}/`,
     logo: `${origin}/glider.svg`,
@@ -58,6 +59,26 @@ export function organizationJsonLd(site: URL | undefined = undefined) {
       name: 'HIVE (BHEE 270/280)',
       url: 'https://engineering.purdue.edu/HIVE',
       hasMap: GOOGLE_MAPS_URL,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '465 Northwestern Ave',
+        addressLocality: 'West Lafayette',
+        addressRegion: 'IN',
+        postalCode: '47907',
+        addressCountry: 'US',
+      },
     },
+  };
+}
+
+export function websiteJsonLd(site?: URL) {
+  const url = canonicalUrl('/', site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${url}#website`,
+    url,
+    name: 'Purdue Hackers',
+    publisher: { '@id': `${url}#organization` },
   };
 }

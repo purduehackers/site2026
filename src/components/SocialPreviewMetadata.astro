@@ -20,6 +20,7 @@ const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 const imageUrl = absoluteUrl(thumbnailImage.src, Astro.site);
 ---
 
+<meta property="og:site_name" content="Purdue Hackers" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
