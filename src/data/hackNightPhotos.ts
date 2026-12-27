@@ -120,7 +120,7 @@ export const hackNightPhotos = [
     src: audience,
     event: '7.3',
     id: 3609,
-    alt: 'A crowd of hackers gathered in the HIVE for a late-night presentation.',
+    alt: 'A crowd of hackers watching a late-night presentation at Hack Night 7.3.',
   },
   {
     src: pizza,

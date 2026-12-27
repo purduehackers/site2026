@@ -1,46 +1,15 @@
 ---
 import NightLayout from '../layouts/NightLayout.astro';
-import { Image } from 'astro:assets';
 import bench from '../assets/hack-night/3655.webp';
-import whiteboard from '../assets/sign/whiteboard.jpg';
-import prototype from '../assets/sign/prototype.jpg';
-import traces from '../assets/sign/pcbinitial.png';
-import finished from '../assets/sign/jack.png';
-import sign from '../assets/sign/closeup.jpg';
+import FounderMinute from '../components/FounderMinute.astro';
+import ama from '../assets/founders/investor-ama.webp';
 import { getNextHackNight } from '../lib/nextHackNight';
 const next = await getNextHackNight();
-const frames = [
-  {
-    photo: whiteboard,
-    alt: 'The whiteboard of hardware ideas at Hack Night 2.6.',
-    caption: 'A whiteboard full of ideas at Hack Night 2.6.',
-  },
-  {
-    photo: prototype,
-    alt: 'Five tiny green blocks arranged in the shape of the Purdue Hackers glider.',
-    caption: 'The first, very small, version of the Sign.',
-  },
-  {
-    photo: traces,
-    alt: 'The first circuit board design with the glider in one corner.',
-    caption: 'The board with the very, very thin traces.',
-  },
-  {
-    photo: finished,
-    alt: 'Jack holding the finished Sign in front of the whiteboard.',
-    caption: 'Jack with the Sign, back at the whiteboard.',
-  },
-  {
-    photo: sign,
-    alt: 'Five glowing blocks of the Sign in blue, purple, orange and green.',
-    caption: 'It tells time, by the way.',
-  },
-];
 ---
 
 <NightLayout
   title="Where to meet Purdue founders and find a cofounder | Purdue Hackers"
-  description="Looking for a cofounder at Purdue? Meet students building hardware, software and more at Hack Night, Fridays at 8 PM in the HIVE. Bring a project or join one."
+  description="Looking for a cofounder at Purdue? Build together at Hack Night, demo your product at Checkpoints and practice your one-minute YC founder video."
   image={bench}
   imageAlt="Students working on electronics at Hack Night 7.5"
 >
@@ -74,12 +43,12 @@ const frames = [
       </div>
       <div class="invite">
         <p>
-          Looking for a cofounder at Purdue? Bring your half-finished project to
-          Hack Night and work on it with someone you just met.
+          Looking for a cofounder at Purdue? Come to Hack Night. Bring the first
+          version of your product, or just the problem you want to solve.
         </p>
         <p>
-          Purdue Hackers runs Hack Night on Fridays during the semester. Any
-          Purdue student can come.
+          Purdue Hackers hosts Hack Night on Fridays at 8 PM during the
+          semester. Any Purdue student can come.
         </p>
         {
           next ? (
@@ -109,168 +78,114 @@ const frames = [
       </a>
     </section>
 
-    <section class="story" aria-labelledby="story-title">
-      <div class="story-copy">
-        <h2 id="story-title" class="font-pixel-hackers">
-          We spent a year and a half making a sign.
+    <section aria-labelledby="people" class="people">
+      <div class="find">
+        <h2 class="font-pixel-hackers" id="people">
+          Find someone to build with.
         </h2>
         <p>
-          At Hack Night 2.6, a few of us filled a whiteboard with ideas for
-          hardware projects. One of them was a giant, glowing version of our
-          logo.
+          Tell us what you’re working on in #introductions. Include one thing
+          you’d love to try with somebody else on Friday.
         </p>
-        <p>
-          Months later, Hazel started coming to Hack Night. She and Jack sat
-          down to solder the first circuit board together. The holes were in the
-          wrong places. Then Hazel noticed something a little more concerning.
-        </p>
-        <p>
-          We were about to put 60 watts through traces designed for 5 to 10.
-        </p>
-        <p>
-          They redesigned the board. Eventually, they built a second Sign for
-          Purdue’s computer science department.
-        </p>
-        <a class="read" href="https://blog.purduehackers.com/posts/sign"
-          >Read Jack’s build log <span aria-hidden="true">↗</span></a
-        >
+        <a class="join" href="https://discord.gg/5paFjKzdPE">
+          Join our Discord <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <figure aria-label="From whiteboard to working clock" class="album">
-        <div class="frames" aria-live="polite" aria-atomic="true">
-          {
-            frames.map((frame, i) => (
-              <figure id={'frame-' + (i + 1)} class="print">
-                <Image
-                  src={frame.photo}
-                  alt={frame.alt}
-                  width={Math.min(850, frame.photo.width)}
-                  format="webp"
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                />
-                <figcaption class="font-inconsolata">
-                  {frame.caption}
-                </figcaption>
-              </figure>
-            ))
-          }
+      <dl class="people-list">
+        <div>
+          <dt>
+            <a href="https://events.purduehackers.com/"
+              >Meet at Hack Night <span aria-hidden="true">↗</span></a>
+          </dt>
+          <dd>
+            Pick a table, pull out your laptops and take a crack at the same
+            problem for an hour. You’ll learn a lot about how you work together.
+          </dd>
         </div>
-        <nav class="roll font-inconsolata" aria-label="Photos of the Sign">
-          {
-            frames.map((frame, i) => (
-              <a
-                href={'#frame-' + (i + 1)}
-                aria-label={'Photo ' + (i + 1) + '. ' + frame.caption}
-              >
-                <Image
-                  src={frame.photo}
-                  alt=""
-                  width={110}
-                  height={80}
-                  format="webp"
-                  loading="lazy"
-                />
-                <span>0{i + 1}</span>
-              </a>
-            ))
-          }
-        </nav>
-      </figure>
+        <div>
+          <dt>
+            <a href="https://blog.purduehackers.com/posts/how-we-cracked-demos"
+              >Demo at Checkpoints <span aria-hidden="true">↗</span></a>
+          </dt>
+          <dd>
+            At midnight, show us what you built. Give us something specific to
+            try and stick around to watch people use it.
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <a href="https://ships.purduehackers.com/"
+              >Share your launch <span aria-hidden="true">↗</span></a>
+          </dt>
+          <dd>
+            Post a link in #ship with a short demo. Tell us who you built it for
+            and where you want feedback.
+          </dd>
+        </div>
+      </dl>
     </section>
 
-    <section class="friday" aria-labelledby="friday-title">
-      <h2 id="friday-title" class="font-pixel-hackers">
-        What would you bring this Friday?
+    <section class="history" aria-labelledby="past-events">
+      <h2 id="past-events" class="font-pixel-hackers">
+        Starting a company at Purdue
       </h2>
-      <p>
-        Show someone the part you’ve been stuck on for the last three nights.
-        Ask if they want to spend half an hour on it with you. If you’re still
-        sitting there at midnight, figure out when you’re both free to do it
-        again.
-      </p>
-      <p>
-        If you’re starting a company, say so. Plenty of us would also be
-        perfectly happy spending a year and a half making a sign.
-      </p>
-      <p>
-        In November 2026, we brought a tripod and mics to our <a
-          href="https://events.purduehackers.com/events/workshop/apply-to-yc-workshop"
-          >Apply to YC workshop</a
-        > so teams could record their application videos. Working on a demo? Hand
-        someone your laptop at Hack Night and see how far they get before you have
-        to explain anything.
-      </p>
-      <p>
-        Want to join a team that’s already building something? <a
-          href="https://engineering.purdue.edu/HIVE/opportunities"
-          >Purdue HIVE lists student opportunities</a
-        >. If you need a place to solder your first prototype, <a
-          href="https://makerspace.purduehackers.com/">we have a makerspace</a
-        > down the hall.
-      </p>
+      <article class="workshop">
+        <FounderMinute />
+        <div class="copy">
+          <h3 class="font-pixel-hackers">Applying to YC?</h3>
+          <p>
+            At our <a
+              href="https://events.purduehackers.com/events/workshop/apply-to-yc-workshop"
+              >November 2026 workshop</a
+            >, Ray walked through the Y Combinator application. We brought a
+            tripod and mics and helped founders record their videos.
+          </p>
+          <p>
+            Try it now. You have one minute. Who are you, what are you building,
+            and why?
+            <a href="https://www.ycombinator.com/video"
+              >Watch founder videos from YC</a
+            >.
+          </p>
+        </div>
+      </article>
+      <article class="ama">
+        <a
+          class="photo"
+          href="https://events.purduehackers.com/events/special/jackie-magno-ama"
+          aria-label="See the September 2026 Jackie Magno AMA"
+        >
+          <img
+            src={ama.src}
+            width={ama.width}
+            height={ama.height}
+            loading="lazy"
+            alt="Students sitting in a circle at the Purdue Hackers Q&A with Jackie Magno"
+          />
+        </a>
+        <div class="copy">
+          <time class="font-inconsolata" datetime="2026-09-29"
+            >September 29, 2026</time
+          >
+          <h3 class="font-pixel-hackers">Ask an angel investor</h3>
+          <p>
+            What makes an idea worth investing in? We invited angel investor
+            <a
+              href="https://events.purduehackers.com/events/special/jackie-magno-ama"
+              >Jackie Magno</a
+            >
+            to answer students’ questions about backing early-stage companies.
+          </p>
+        </div>
+      </article>
     </section>
+
     <footer class="font-inconsolata">
       <a href="/">← Purdue Hackers</a>
       <a href="https://events.purduehackers.com/">Upcoming events ↗</a>
     </footer>
   </main>
 </NightLayout>
-<script>
-  const album = document.querySelector<HTMLElement>('.album')!;
-  const frames = [...album.querySelectorAll<HTMLElement>('.print')];
-  const controls = [...album.querySelectorAll<HTMLAnchorElement>('.roll a')];
-  let current = 0;
-
-  function select(index: number) {
-    current = (index + frames.length) % frames.length;
-    frames.forEach((frame, i) => {
-      frame.dataset.offset = String(
-        (i - current + frames.length) % frames.length
-      );
-      frame.setAttribute('aria-hidden', String(i !== current));
-      controls[i].setAttribute('aria-current', String(i === current));
-    });
-  }
-  function readHash() {
-    const index = frames.findIndex((frame) => '#' + frame.id === location.hash);
-    select(index < 0 ? 0 : index);
-  }
-  readHash();
-  album.classList.add('ready');
-  window.addEventListener('hashchange', readHash);
-  controls.forEach((a, i) => {
-    a.addEventListener('click', (event) => {
-      if (event.shiftKey || event.metaKey || event.ctrlKey || event.altKey)
-        return;
-      event.preventDefault();
-      select(i);
-    });
-    a.addEventListener('keydown', (event) => {
-      if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
-      event.preventDefault();
-      select(i + (event.key === 'ArrowRight' ? 1 : -1));
-      controls[current].focus();
-    });
-  });
-  const stack = album.querySelector<HTMLElement>('.frames')!;
-  stack.addEventListener('click', () => select(current + 1));
-  let start = 0;
-  stack.addEventListener(
-    'touchstart',
-    (e) => {
-      start = e.touches[0].clientX;
-    },
-    { passive: true }
-  );
-  stack.addEventListener(
-    'touchend',
-    (e) => {
-      const dx = e.changedTouches[0].clientX - start;
-      if (Math.abs(dx) > 48) select(current - Math.sign(dx));
-    },
-    { passive: true }
-  );
-</script>
-
 <style>
   .founders {
     --padding: clamp(1.5rem, 5vw, 5.5rem);
@@ -279,18 +194,15 @@ const frames = [
     text-wrap: pretty;
     overflow: clip;
   }
-  .founders a:not(.roll a, .credit) {
+  .founders :is(p a, .join, .calendar, footer a) {
     text-decoration: underline;
     text-underline-offset: 0.19em;
     text-decoration-thickness: 1px;
   }
-  .calendar,
-  .read,
-  .friday a,
-  .founders a:hover {
+  .founders :is(.calendar, p a, .join, dt a, footer a:hover, .credit:hover) {
     color: var(--color-secondary);
   }
-  .founders :is(.calendar, .read, .friday a):hover {
+  .founders :is(.calendar, p a, .join, dt a):hover {
     color: var(--color-bg);
   }
   .opening {
@@ -372,8 +284,7 @@ const frames = [
   p + p {
     margin-top: 0.95em;
   }
-  .calendar,
-  .read {
+  .calendar {
     display: inline-block;
     padding: 1em 0.1em 0.2em 0;
   }
@@ -407,150 +318,161 @@ const frames = [
       33% 66%
     );
   }
-  .story {
-    max-width: 98rem;
-    margin: 0 auto;
-    padding: 16svh var(--padding) 10svh;
-    display: grid;
-    align-items: center;
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(4rem, 10vw, 12rem);
+  .people,
+  .history {
+    width: min(88%, 78rem);
+    margin-inline: auto;
+  }
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.02;
   }
   h2 {
-    font-size: clamp(3rem, 5vw, 5.1rem);
-    line-height: 0.95;
-    text-wrap: balance;
-    margin-bottom: 0.6em;
+    font-size: clamp(3rem, 5.45vw, 5.5rem);
   }
-  .story-copy {
-    max-width: 34rem;
+  .people {
+    display: grid;
+    grid-template-columns: 1fr 1.14fr;
+    gap: 9%;
+    align-items: start;
+    padding-block: clamp(5rem, 15svh, 11rem);
   }
-  .album {
-    min-width: 0;
-    justify-self: center;
-    width: min(100%, 31rem);
+  .find p {
+    margin-top: 1.5em;
+    max-width: 26em;
   }
-  .frames {
+  .find .join {
+    display: inline-block;
+    margin-top: 1.25em;
+  }
+  .people-list > div {
+    border-top: 1px solid #555;
+    padding: 1.05em 0 1.3em;
+  }
+  .people-list > div:first-child {
+    border-color: var(--color-bg);
+  }
+  .people-list dt a {
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .print {
-    display: flex;
-    flex-direction: column;
     justify-content: space-between;
+    gap: 0.75em;
+    align-items: baseline;
+    font-size: 1.19em;
+    text-decoration: none;
+  }
+  .people-list dt span {
+    font: 600 1.1em/1 var(--font-inconsolata);
+  }
+  .people-list dd {
+    font-size: 0.93em;
+    margin-top: 0.5em;
+    color: #e3e1dd;
+    max-width: 29em;
+  }
+  .history {
+    padding-block: 2.5rem clamp(6rem, 15svh, 10rem);
+  }
+  .history > h2 {
+    max-width: 13em;
+    margin: 0 auto 1.5em;
+    text-align: center;
+  }
+  .history article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    background: #131313;
-    padding: clamp(0.55rem, 1.6vw, 1rem);
-    border: 1px solid #424242;
-    scroll-margin-top: 4rem;
-    box-shadow: 0 1rem 2rem #0005;
+    gap: 8%;
   }
-  .print img {
-    display: block;
+  .history .ama {
+    margin-top: clamp(7rem, 16svh, 12rem);
+  }
+  .history time {
+    color: #f693e7;
+    text-transform: uppercase;
+    font-size: 0.87em;
+    font-weight: 550;
+    letter-spacing: 0.02em;
+  }
+  .history h3 {
+    font-size: clamp(2.15rem, 3.9vw, 4.25rem);
+    margin: 0.35em 0 0.55em;
+  }
+  .history .copy {
+    max-width: 25em;
+  }
+  .history img {
     width: 100%;
-    aspect-ratio: 1;
-    object-fit: contain;
-    background: #060606;
+    height: auto;
   }
-  figcaption {
-    font-size: clamp(0.95rem, 1.3vw, 1.15rem);
-    line-height: 1.15;
-    text-align: center;
-    padding: 1rem 0.4rem 0.25rem;
+  .history .photo {
+    grid-area: 1 / 2;
+    rotate: 2deg;
   }
-  .ready .frames {
-    display: grid;
-    overflow: visible;
-    cursor: pointer;
-    touch-action: pan-y;
-    isolation: isolate;
+  .history .ama .copy {
+    justify-self: center;
   }
-  .ready .print {
-    grid-area: 1 / 1;
-    visibility: hidden;
+  @media (max-width: 920px) {
+    .people {
+      gap: 6%;
+    }
+    .history article {
+      gap: 5%;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .history .ama {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+    .people,
+    .history {
+      width: calc(100% - 2 * var(--padding));
+    }
   }
-  .ready .print[data-offset='0'] {
-    z-index: 3;
-    visibility: visible;
-    rotate: -3deg;
+  @media (max-width: 740px) {
+    .people,
+    .history {
+      max-width: 30rem;
+    }
+    .people,
+    .history article,
+    .history .ama {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.8rem;
+    }
+    .people {
+      padding-block: 5.25rem 3.25rem;
+    }
+    .find p {
+      margin-top: 1.25em;
+    }
+    .history .copy {
+      justify-self: start;
+    }
+    .history .photo {
+      grid-area: auto;
+      width: 98%;
+      justify-self: center;
+    }
+    .history .ama {
+      margin-top: 5.2rem;
+    }
+    .history > h2 {
+      margin-bottom: 1.35em;
+    }
+    h2 {
+      font-size: clamp(2.3rem, 10.5vw, 3.3rem);
+    }
+    .people-list dt a {
+      font-size: 1.15em;
+    }
   }
-  .ready .print[data-offset='1'] {
-    z-index: 2;
-    visibility: visible;
-    rotate: 4.4deg;
-  }
-  .ready .print[data-offset='2'] {
-    z-index: 1;
-    visibility: visible;
-    rotate: 1deg;
-    translate: -3% 2%;
-  }
-  .ready .print[data-offset='0']::before {
-    position: absolute;
-    top: -1rem;
-    left: 33%;
-    width: 34%;
-    height: 2.2rem;
-    content: '';
-    background:
-      repeating-linear-gradient(90deg, #0001 0 1px, transparent 1px 4px),
-      #f6e9afe3;
-    rotate: 5deg;
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      98% 17%,
-      100% 32%,
-      98% 48%,
-      100% 61%,
-      98% 84%,
-      100% 100%,
-      0 100%,
-      2% 82%,
-      0 66%,
-      2% 47%,
-      0 31%,
-      2% 16%
-    );
-  }
-  .roll {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0.5rem;
-    margin-top: 3.75rem;
-  }
-  .roll a {
-    color: #a8a8a8;
-    text-align: center;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .roll img {
-    width: 100%;
-    aspect-ratio: 11/8;
-    object-fit: cover;
-    filter: grayscale(1);
-    opacity: 0.67;
-    margin-bottom: 0.5rem;
-  }
-  .roll a:is(:hover, :focus-visible, [aria-current='true']) img {
-    opacity: 1;
-    filter: none;
-    outline: 2px solid var(--color-secondary);
-  }
-  .roll a[aria-current='true'] {
-    color: var(--color-secondary);
-  }
-  .friday {
-    width: min(40rem, 100% - 2 * var(--padding));
-    margin: 0 auto;
-    padding: 10svh 0 15svh;
-  }
-  .friday h2 {
-    font-size: clamp(3rem, 5vw, 4.6rem);
+  @media (prefers-reduced-motion: no-preference) {
+    .history .photo {
+      transition: rotate 0.18s steps(3);
+    }
+    .history .photo:is(:hover, :focus-visible) {
+      rotate: 0deg;
+    }
   }
   footer {
     display: flex;
@@ -564,19 +486,6 @@ const frames = [
   @media (max-width: 920px) {
     .opening {
       min-height: 55rem;
-    }
-    .story {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      padding-top: 8rem;
-      padding-bottom: 4rem;
-    }
-    .story-copy,
-    .friday {
-      max-width: 35rem;
-    }
-    .album {
-      width: min(93%, 28rem);
     }
     .invite {
       max-width: 26rem;
@@ -646,30 +555,11 @@ const frames = [
       width: 0.65rem;
       height: 0.65rem;
     }
-    .story {
-      padding-top: 5rem;
-    }
-    h2,
-    .friday h2 {
-      font-size: clamp(2.45rem, 10.6vw, 3.75rem);
-    }
-    .friday {
-      padding: 1.6rem 0 6rem;
-    }
     footer {
       font-size: 0.86rem;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .ready .print {
-      transition:
-        rotate 0.22s steps(4),
-        translate 0.22s steps(4);
-    }
-    .ready .frames:hover .print[data-offset='0'] {
-      rotate: -5deg;
-      translate: 0 -1%;
-    }
     .pair .second {
       transform-origin: center;
       transition: transform 0.18s steps(3);

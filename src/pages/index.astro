@@ -1,4 +1,5 @@
 ---
+import { GOOGLE_MAPS_URL } from '../lib/seo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Glider from '../components/GliderShader.astro';
 import { getPixelIndices } from '../utils/dither';
@@ -186,11 +187,11 @@ const shouldEnablePixelCursor = true;
         <p class="max-w-[32rem] font-polysans text-l leading-relaxed">
           Hack Night happens <span class="highlight"
             >every Friday, 8pm</span
-          > at <a
-            href="https://engineering.purdue.edu/HIVE"
+          > in <a
+            href={GOOGLE_MAPS_URL}
             target="_blank"
             class="highlight hover:text-[var(--color-secondary)] underline transition-colors duration-300 motion-reduce:transition-none whitespace-nowrap"
-            >the HIVE (BHEE 270/280)</a
+            >BHEE 270/280</a
           >. It's a dedicated space to work on personal projects, join (or
           run) workshops, and share your progress at Checkpoints or on <a
             href="https://discord.gg/5paFjKzdPE"

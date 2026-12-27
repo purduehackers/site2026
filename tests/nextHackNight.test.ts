@@ -69,3 +69,19 @@ test('outages and malformed responses leave the regular calendar link available'
     null
   );
 });
+
+test('shows building and room numbers from the next event', () => {
+  assert.equal(nextHackNight([night], now)?.room, 'BHEE 270/280');
+  for (const [input, room] of [
+    ['The HIVE (BHEE 270 and 280)', 'BHEE 270 and 280'],
+    ['Brown Family Hall, BHEE 280N', 'BHEE 280N'],
+    ['The HIVE', ''],
+    ['LWSN B151', 'LWSN B151'],
+    ['   ', ''],
+  ]) {
+    assert.equal(
+      nextHackNight([{ ...night, location_name: input }], now)?.room,
+      room
+    );
+  }
+});

@@ -19,6 +19,19 @@ type Listing = {
   location_name?: unknown;
 };
 
+// The calendar includes a venue label with the building and room numbers.
+// Use the rooms on the page and retain other locations for offsite meetings.
+function roomLabel(value: unknown) {
+  if (typeof value !== 'string') return '';
+  const label = value.trim();
+  const room = label.match(
+    /\bBHEE\s+[0-9]{3}[A-Z]?(?:\s*(?:\/|&|and|,)\s*(?:BHEE\s+)?[0-9]{3}[A-Z]?)*/i
+  );
+  if (room) return room[0];
+  if (/^(?:the\s+)?(?:purdue\s+)?hive\b/i.test(label)) return '';
+  return label;
+}
+
 export function nextHackNight(list: unknown, now: number) {
   if (!Array.isArray(list)) return null;
   const options = list.flatMap((entry: Listing) => {
@@ -40,10 +53,7 @@ export function nextHackNight(list: unknown, now: number) {
           dateLabel.format(start) +
           ' at ' +
           timeLabel.format(start).replace(':00', '').replace(/\s/g, ' '),
-        room:
-          typeof entry.location_name === 'string'
-            ? entry.location_name.trim()
-            : '',
+        room: roomLabel(entry.location_name),
         href: EVENTS + '/events/hack-night/' + entry.slug,
       },
     ];
