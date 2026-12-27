@@ -83,7 +83,9 @@ test('the founders invitation leads to the next public night and uses Hack Night
     'utf8'
   );
   assert.match(page, /getNextHackNight\(\)/);
-  assert.match(page, /https:\/\/events\.purduehackers\.com\//);
+  assert.ok(
+    page.includes('https://events.purduehackers.com/events/hack-night')
+  );
   assert.doesNotMatch(page, /<(?:canvas|script|input|form)\b/);
   const photos = Array.from(
     page.matchAll(/\.\.\/assets\/hack-night\/[0-9]+\.webp/g)

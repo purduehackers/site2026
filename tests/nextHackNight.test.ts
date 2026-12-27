@@ -85,3 +85,25 @@ test('shows building and room numbers from the next event', () => {
     );
   }
 });
+
+test('reads the next published night from a compact public calendar request', async () => {
+  let requested: URL | undefined;
+  const start = new Date(Date.now() + 86400000).toISOString();
+  const upcoming = await getNextHackNight((async (url: string) => {
+    requested = new URL(url);
+    return Response.json({ docs: [{ ...night, start }] });
+  }) as typeof fetch);
+  assert.ok(requested);
+  assert.equal(requested.origin, 'https://events.purduehackers.com');
+  assert.equal(
+    requested.searchParams.get('where[eventType][equals]'),
+    'hack-night'
+  );
+  assert.equal(requested.searchParams.get('sort'), 'start');
+  assert.match(
+    requested.searchParams.get('where[start][greater_than]')!,
+    /^\d{4}-\d{2}-\d{2}$/
+  );
+  assert.equal(upcoming?.room, 'BHEE 270/280');
+  assert.equal(upcoming?.start, Date.parse(start));
+});

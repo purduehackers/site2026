@@ -66,8 +66,10 @@ export function nextHackNight(list: unknown, now: number) {
 export async function getNextHackNight(fetcher = fetch) {
   const query = new URLSearchParams({
     'where[eventType][equals]': 'hack-night',
-    sort: '-start',
-    limit: '40',
+    // One cache key per UTC day. Filter out meetings that already began today below.
+    'where[start][greater_than]': new Date().toISOString().slice(0, 10),
+    sort: 'start',
+    limit: '5',
     depth: '0',
   });
   for (const field of [
@@ -84,8 +86,13 @@ export async function getNextHackNight(fetcher = fetch) {
     });
     if (result.ok)
       return nextHackNight((await result.json())?.docs, Date.now());
-  } catch {
-    // The calendar link works even if the event feed times out.
+    console.warn('Hack Night calendar returned HTTP', result.status);
+  } catch (error) {
+    // Leave the calendar's next-event link available during an outage.
+    console.warn(
+      'Hack Night calendar unavailable',
+      error instanceof Error ? error.name : 'network'
+    );
   }
   return null;
 }

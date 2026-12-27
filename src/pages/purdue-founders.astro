@@ -47,17 +47,22 @@ const next = await getNextHackNight();
         </p>
         <a
           class="next"
-          href={next?.href ?? 'https://events.purduehackers.com/'}
+          href={next?.href ??
+            'https://events.purduehackers.com/events/hack-night'}
         >
           Come to Hack Night <span aria-hidden="true">↗</span>
         </a>
         {
-          next && (
+          next ? (
             <p class="when font-inconsolata">
               <time datetime={new Date(next.start).toISOString()}>
                 {next.time}
               </time>
               {next.room && <span>{next.room}</span>}
+            </p>
+          ) : (
+            <p class="when font-inconsolata">
+              Fridays during the semester <span>BHEE 270/280</span>
             </p>
           )
         }
