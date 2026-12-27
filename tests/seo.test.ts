@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -74,4 +75,23 @@ test('inner pages consolidate slash and query variants without changing asset pa
     canonicalUrl('/glider.svg'),
     'https://www.purduehackers.com/glider.svg'
   );
+});
+
+test('the founders invitation leads to the next public night and uses Hack Night photos', async () => {
+  const page = await readFile(
+    new URL('../src/pages/purdue-founders.astro', import.meta.url),
+    'utf8'
+  );
+  assert.match(page, /getNextHackNight\(\)/);
+  assert.match(page, /https:\/\/events\.purduehackers\.com\//);
+  assert.doesNotMatch(page, /<(?:canvas|script|input|form)\b/);
+  const photos = Array.from(
+    page.matchAll(/\.\.\/assets\/hack-night\/[0-9]+\.webp/g)
+  );
+  assert.ok(photos.length > 0);
+  for (const [photo] of photos) {
+    const path = new URL('../src/pages/' + photo, import.meta.url);
+    const image = await readFile(path);
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+  }
 });

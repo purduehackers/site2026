@@ -1,571 +1,210 @@
 ---
 import NightLayout from '../layouts/NightLayout.astro';
-import bench from '../assets/hack-night/3655.webp';
-import FounderMinute from '../components/FounderMinute.astro';
-import ama from '../assets/founders/investor-ama.webp';
+import talking from '../assets/hack-night/3599.webp';
+import sketching from '../assets/hack-night/3600.webp';
 import { getNextHackNight } from '../lib/nextHackNight';
+
 const next = await getNextHackNight();
 ---
 
 <NightLayout
-  title="Where to meet Purdue founders and find a cofounder | Purdue Hackers"
-  description="Looking for a cofounder at Purdue? Build together at Hack Night, demo your product at Checkpoints and practice your one-minute YC founder video."
-  image={bench}
-  imageAlt="Students working on electronics at Hack Night 7.5"
+  title="Purdue Founders | Find a cofounder at Purdue Hackers"
+  description="Meet your cofounder at Purdue Hackers. Come to Hack Night on Friday at 8pm, build something together and demo it at midnight."
+  image={talking}
+  imageAlt="Three friends laughing and talking at Hack Night."
 >
   <main id="main" class="founders font-polysans">
-    <section class="opening" aria-labelledby="page-title">
-      <img
-        src={bench.src}
-        width={bench.width}
-        height={bench.height}
-        fetchpriority="high"
-        alt="Two students working on electronics at a table full of laptops and wires at Hack Night 7.5."
-      />
-      <div class="opening-type">
-        <h1 id="page-title" class="font-pixel-hackers">
-          Purdue<span class="pair" aria-hidden="true">
-            <svg
-              viewBox="0 0 88 66"
-              fill="currentColor"
-              shape-rendering="crispEdges"
-            >
-              <path
-                d="M4 2h6v6h6v6h6v6h6v6h6v6h6v6H27v7h5v10H21V45h-5v-6l-6 6H4z"
-              ></path>
-              <path
-                class="second"
-                d="M81 14h-6v6h-6v6h-6v6h-6v6h-6v6h-6v6h13v7h-5v9h11V57h5v-6l6 6h6z"
-              ></path>
-            </svg>
-          </span><br />Founders
-        </h1>
+    <article>
+      <h1 class="font-pixel-hackers">Purdue<br />Founders</h1>
+      <div class="photos">
+        <img
+          class="conversation"
+          src={talking.src}
+          width={talking.width}
+          height={talking.height}
+          fetchpriority="high"
+          alt="Three friends laughing and talking in front of the mural at Hack Night."
+        />
+        <img
+          class="sketch"
+          src={sketching.src}
+          width={sketching.width}
+          height={sketching.height}
+          alt="Two friends lean over the couch to look at a sketchbook while a third works on a laptop."
+        />
       </div>
-      <div class="invite">
+      <div class="invitation">
         <p>
-          Looking for a cofounder at Purdue? Come to Hack Night. Bring the first
-          version of your product, or just the problem you want to solve.
+          Purdue Hackers is the best place on campus to meet your cofounder.
         </p>
         <p>
-          Purdue Hackers hosts Hack Night on Fridays at 8 PM during the
-          semester. Any Purdue student can come.
+          Before you spend ten years building a company with someone, spend a
+          Friday night making something with them.
         </p>
+        <p>
+          Pull up a chair at 8pm and ask somebody what they’re working on. At
+          midnight, show us what you made together.
+        </p>
+        <a
+          class="next"
+          href={next?.href ?? 'https://events.purduehackers.com/'}
+        >
+          Come to Hack Night <span aria-hidden="true">↗</span>
+        </a>
         {
-          next ? (
-            <div class="next-event">
-              <a class="calendar" href={next.href}>
-                <time datetime={new Date(next.start).toISOString()}>
-                  {next.time} ET
-                </time>{' '}
-                <span aria-hidden="true">↗</span>
-              </a>
-              {next.room && (
-                <span class="venue font-inconsolata">{next.room}</span>
-              )}
-            </div>
-          ) : (
-            <a class="calendar" href="https://events.purduehackers.com/">
-              Find the next Hack Night <span aria-hidden="true">↗</span>
-            </a>
+          next && (
+            <p class="when font-inconsolata">
+              <time datetime={new Date(next.start).toISOString()}>
+                {next.time}
+              </time>
+              {next.room && <span>{next.room}</span>}
+            </p>
           )
         }
       </div>
-      <a
-        class="credit font-inconsolata"
-        href="https://events.purduehackers.com/events/hack-night/7.5"
-      >
-        <span aria-hidden="true"></span> Hack Night 7.5
-      </a>
-    </section>
-
-    <section aria-labelledby="people" class="people">
-      <div class="find">
-        <h2 class="font-pixel-hackers" id="people">
-          Find someone to build with.
-        </h2>
-        <p>
-          Tell us what you’re working on in #introductions. Include one thing
-          you’d love to try with somebody else on Friday.
-        </p>
-        <a class="join" href="https://discord.gg/5paFjKzdPE">
-          Join our Discord <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <dl class="people-list">
-        <div>
-          <dt>
-            <a href="https://events.purduehackers.com/"
-              >Meet at Hack Night <span aria-hidden="true">↗</span></a>
-          </dt>
-          <dd>
-            Pick a table, pull out your laptops and take a crack at the same
-            problem for an hour. You’ll learn a lot about how you work together.
-          </dd>
-        </div>
-        <div>
-          <dt>
-            <a href="https://blog.purduehackers.com/posts/how-we-cracked-demos"
-              >Demo at Checkpoints <span aria-hidden="true">↗</span></a>
-          </dt>
-          <dd>
-            At midnight, show us what you built. Give us something specific to
-            try and stick around to watch people use it.
-          </dd>
-        </div>
-        <div>
-          <dt>
-            <a href="https://ships.purduehackers.com/"
-              >Share your launch <span aria-hidden="true">↗</span></a>
-          </dt>
-          <dd>
-            Post a link in #ship with a short demo. Tell us who you built it for
-            and where you want feedback.
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="history" aria-labelledby="past-events">
-      <h2 id="past-events" class="font-pixel-hackers">
-        Starting a company at Purdue
-      </h2>
-      <article class="workshop">
-        <FounderMinute />
-        <div class="copy">
-          <h3 class="font-pixel-hackers">Applying to YC?</h3>
-          <p>
-            At our <a
-              href="https://events.purduehackers.com/events/workshop/apply-to-yc-workshop"
-              >November 2026 workshop</a
-            >, Ray walked through the Y Combinator application. We brought a
-            tripod and mics and helped founders record their videos.
-          </p>
-          <p>
-            Try it now. You have one minute. Who are you, what are you building,
-            and why?
-            <a href="https://www.ycombinator.com/video"
-              >Watch founder videos from YC</a
-            >.
-          </p>
-        </div>
-      </article>
-      <article class="ama">
-        <a
-          class="photo"
-          href="https://events.purduehackers.com/events/special/jackie-magno-ama"
-          aria-label="See the September 2026 Jackie Magno AMA"
-        >
-          <img
-            src={ama.src}
-            width={ama.width}
-            height={ama.height}
-            loading="lazy"
-            alt="Students sitting in a circle at the Purdue Hackers Q&A with Jackie Magno"
-          />
-        </a>
-        <div class="copy">
-          <time class="font-inconsolata" datetime="2026-09-29"
-            >September 29, 2026</time
-          >
-          <h3 class="font-pixel-hackers">Ask an angel investor</h3>
-          <p>
-            What makes an idea worth investing in? We invited angel investor
-            <a
-              href="https://events.purduehackers.com/events/special/jackie-magno-ama"
-              >Jackie Magno</a
-            >
-            to answer students’ questions about backing early-stage companies.
-          </p>
-        </div>
-      </article>
-    </section>
-
-    <footer class="font-inconsolata">
-      <a href="/">← Purdue Hackers</a>
-      <a href="https://events.purduehackers.com/">Upcoming events ↗</a>
-    </footer>
+    </article>
   </main>
 </NightLayout>
+
 <style>
   .founders {
-    --padding: clamp(1.5rem, 5vw, 5.5rem);
-    font-size: clamp(1.1rem, 1.55vw, 1.35rem);
-    line-height: 1.38;
-    text-wrap: pretty;
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding: max(6rem, 7vw) 0 clamp(3.5rem, 6.5vw, 8rem);
     overflow: clip;
   }
-  .founders :is(p a, .join, .calendar, footer a) {
-    text-decoration: underline;
-    text-underline-offset: 0.19em;
-    text-decoration-thickness: 1px;
-  }
-  .founders :is(.calendar, p a, .join, dt a, footer a:hover, .credit:hover) {
-    color: var(--color-secondary);
-  }
-  .founders :is(.calendar, p a, .join, dt a):hover {
-    color: var(--color-bg);
-  }
-  .opening {
-    position: relative;
-    isolation: isolate;
+  article {
+    width: min(88vw, 98rem);
+    margin-inline: auto;
     display: grid;
-    grid-template-rows: auto 1fr;
-    align-items: end;
-    min-height: 100svh;
-    padding: clamp(7.5rem, 15svh, 10rem) var(--padding) clamp(3rem, 7svh, 5rem);
-    gap: 6rem;
-  }
-  .opening img,
-  .opening::before {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-    object-fit: cover;
-    object-position: 47% 40%;
-  }
-  .opening::before {
-    content: '';
-    z-index: -1;
-    background:
-      linear-gradient(
-        to bottom,
-        rgb(0 0 0/0.68),
-        transparent 27%,
-        transparent 52%,
-        #000 100%
-      ),
-      linear-gradient(
-        95deg,
-        rgb(0 0 0/0.89),
-        rgb(0 0 0/0.71) 31%,
-        rgb(0 0 0/0.08) 63%,
-        transparent
-      );
-  }
-  .opening-type {
-    align-self: start;
-  }
-  .venue {
-    display: block;
-    font-size: 0.85em;
-    margin-top: 0.32rem;
-  }
-  .next-event .calendar {
-    font-weight: 500;
-  }
-  @media (min-width: 921px) {
-    .opening img {
-      left: 17%;
-      width: 83%;
-      object-position: 30% 36%;
-      mask-image: linear-gradient(to right, transparent, black 31%);
-    }
+    grid-template-columns: 43% 57%;
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: clamp(2rem, 3.7vw, 4rem);
   }
   h1 {
-    font-size: clamp(6rem, min(9.4vw, 15.6svh), 12rem);
-    line-height: 0.86;
-    text-wrap: nowrap;
+    z-index: 1;
+    font-size: min(9.3vw, 10.2rem);
+    line-height: 0.91;
+    font-weight: 400;
+    margin-left: -0.025em;
+    width: max-content;
   }
-  .pair {
-    display: inline-block;
-    width: 0.79em;
-    margin-left: 0.2em;
-    vertical-align: 0.13em;
+  .invitation {
+    grid-column: 1;
+    width: 91%;
+    font-size: clamp(1.13rem, 1.57vw, 1.65rem);
+    line-height: 1.33;
+    text-wrap: pretty;
+  }
+  .invitation p + p {
+    margin-top: 0.9em;
+  }
+  .next {
     color: var(--color-secondary);
-  }
-  .second {
-    color: #f693e7;
-  }
-  .invite {
-    max-width: min(23em, 46vw);
-  }
-  p + p {
-    margin-top: 0.95em;
-  }
-  .calendar {
     display: inline-block;
-    padding: 1em 0.1em 0.2em 0;
-  }
-  .credit {
-    position: absolute;
-    bottom: clamp(3rem, 7svh, 5rem);
-    right: var(--padding);
-    display: flex;
-    align-items: center;
-    gap: 0.6em;
-    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+    margin-top: 1.7em;
     font-weight: 600;
-    font-size: 1rem;
   }
-  .credit span {
-    width: 0.85rem;
-    height: 0.85rem;
-    background: var(--color-secondary);
-    clip-path: polygon(
-      33% 0,
-      66% 0,
-      66% 33%,
-      100% 33%,
-      100% 100%,
-      66% 100%,
-      66% 66%,
-      33% 66%,
-      33% 100%,
-      0 100%,
-      0 66%,
-      33% 66%
-    );
+  .next:hover {
+    color: var(--color-bg);
   }
-  .people,
-  .history {
-    width: min(88%, 78rem);
-    margin-inline: auto;
-  }
-  h2,
-  h3 {
-    text-wrap: balance;
-    line-height: 1.02;
-  }
-  h2 {
-    font-size: clamp(3rem, 5.45vw, 5.5rem);
-  }
-  .people {
-    display: grid;
-    grid-template-columns: 1fr 1.14fr;
-    gap: 9%;
-    align-items: start;
-    padding-block: clamp(5rem, 15svh, 11rem);
-  }
-  .find p {
-    margin-top: 1.5em;
-    max-width: 26em;
-  }
-  .find .join {
-    display: inline-block;
-    margin-top: 1.25em;
-  }
-  .people-list > div {
-    border-top: 1px solid #555;
-    padding: 1.05em 0 1.3em;
-  }
-  .people-list > div:first-child {
-    border-color: var(--color-bg);
-  }
-  .people-list dt a {
+  .when {
     display: flex;
-    justify-content: space-between;
-    gap: 0.75em;
-    align-items: baseline;
-    font-size: 1.19em;
-    text-decoration: none;
-  }
-  .people-list dt span {
-    font: 600 1.1em/1 var(--font-inconsolata);
-  }
-  .people-list dd {
-    font-size: 0.93em;
-    margin-top: 0.5em;
-    color: #e3e1dd;
-    max-width: 29em;
-  }
-  .history {
-    padding-block: 2.5rem clamp(6rem, 15svh, 10rem);
-  }
-  .history > h2 {
-    max-width: 13em;
-    margin: 0 auto 1.5em;
-    text-align: center;
-  }
-  .history article {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 8%;
-  }
-  .history .ama {
-    margin-top: clamp(7rem, 16svh, 12rem);
-  }
-  .history time {
-    color: #f693e7;
-    text-transform: uppercase;
+    gap: 0.35em 0.75em;
+    flex-wrap: wrap;
     font-size: 0.87em;
-    font-weight: 550;
-    letter-spacing: 0.02em;
+    margin-top: 0.63em;
   }
-  .history h3 {
-    font-size: clamp(2.15rem, 3.9vw, 4.25rem);
-    margin: 0.35em 0 0.55em;
+  .when span::before {
+    content: '·';
+    margin-right: 0.75em;
   }
-  .history .copy {
-    max-width: 25em;
-  }
-  .history img {
+  .photos {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    position: relative;
+    align-self: center;
+    aspect-ratio: 1.04;
     width: 100%;
+  }
+  .photos img {
+    position: absolute;
+    object-fit: cover;
     height: auto;
   }
-  .history .photo {
-    grid-area: 1 / 2;
-    rotate: 2deg;
+  .conversation {
+    width: 89%;
+    top: 1%;
+    right: -6%;
+    aspect-ratio: 1.37;
+    object-position: left center;
+    transform: rotate(3.8deg);
   }
-  .history .ama .copy {
-    justify-self: center;
+  .sketch {
+    width: 69%;
+    bottom: 1%;
+    left: 5%;
+    transform: rotate(-5.4deg);
   }
-  @media (max-width: 920px) {
-    .people {
-      gap: 6%;
+  @media (max-width: 900px) {
+    article {
+      width: 90vw;
+      grid-template-columns: 46% 54%;
     }
-    .history article {
-      gap: 5%;
-      grid-template-columns: 0.9fr 1.1fr;
+    .invitation {
+      width: 95%;
     }
-    .history .ama {
-      grid-template-columns: 1.1fr 0.9fr;
+    .photos {
+      aspect-ratio: 0.83;
     }
-    .people,
-    .history {
-      width: calc(100% - 2 * var(--padding));
-    }
-  }
-  @media (max-width: 740px) {
-    .people,
-    .history {
-      max-width: 30rem;
-    }
-    .people,
-    .history article,
-    .history .ama {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.8rem;
-    }
-    .people {
-      padding-block: 5.25rem 3.25rem;
-    }
-    .find p {
-      margin-top: 1.25em;
-    }
-    .history .copy {
-      justify-self: start;
-    }
-    .history .photo {
-      grid-area: auto;
+    .conversation {
+      aspect-ratio: 1.08;
       width: 98%;
-      justify-self: center;
     }
-    .history .ama {
-      margin-top: 5.2rem;
-    }
-    .history > h2 {
-      margin-bottom: 1.35em;
-    }
-    h2 {
-      font-size: clamp(2.3rem, 10.5vw, 3.3rem);
-    }
-    .people-list dt a {
-      font-size: 1.15em;
+    .sketch {
+      width: 86%;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .history .photo {
-      transition: rotate 0.18s steps(3);
+  @media (max-width: 700px) {
+    .founders {
+      padding: 5.4rem 0 2.5rem;
     }
-    .history .photo:is(:hover, :focus-visible) {
-      rotate: 0deg;
-    }
-  }
-  footer {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 var(--padding);
-    padding: 2rem 0 2.7rem;
-    border-top: 1px solid #343434;
-    font-size: 1rem;
-    gap: 1rem;
-  }
-  @media (max-width: 920px) {
-    .opening {
-      min-height: 55rem;
-    }
-    .invite {
-      max-width: 26rem;
-    }
-  }
-  @media (min-width: 681px) and (max-width: 920px) {
-    .opening {
-      padding-block: 6.5rem 3rem;
-      min-height: max(100svh, 52rem);
-      gap: 18rem;
-    }
-    .opening img,
-    .opening::before {
-      top: 11rem;
-      height: 36rem;
-      object-position: 55% 60%;
-    }
-    .opening::before {
-      background: linear-gradient(
-        to bottom,
-        #000,
-        transparent 30%,
-        transparent 48%,
-        #000 89%
-      );
+    article {
+      width: 88vw;
+      display: block;
     }
     h1 {
-      font-size: 11vw;
+      font-size: 17.4vw;
+      line-height: 0.9;
+      position: relative;
     }
-  }
-  @media (max-width: 680px) {
-    .opening {
-      min-height: 100svh;
-      padding-block: 6.5rem 2rem;
-      gap: clamp(14rem, 30svh, 20rem);
+    .photos {
+      width: 100%;
+      margin: 1.1rem 0 1.4rem;
+      aspect-ratio: 1.32;
     }
-    .opening img,
-    .opening::before {
-      top: calc(4.7rem + 18vw);
-      height: calc(35svh + 23vw);
-      object-position: 61% 48%;
+    .conversation {
+      top: 0;
+      width: 79%;
+      aspect-ratio: 1.49;
+      right: -4%;
     }
-    .opening::before {
-      background: linear-gradient(
-        to bottom,
-        #000 0,
-        #0009 14%,
-        transparent 39%,
-        transparent 63%,
-        #000 100%
-      );
+    .sketch {
+      width: 57%;
+      left: 0;
     }
-    h1 {
-      font-size: min(16.5vw, 6.4rem);
+    .invitation {
+      width: 100%;
+      max-width: 30rem;
+      font-size: 1.09rem;
     }
-    .invite {
-      max-width: none;
-    }
-    .credit {
-      top: calc(4.7rem + 34vw + 28svh);
-      right: var(--padding);
-      bottom: auto;
-      font-size: 0.8rem;
-      text-shadow: 0 1px 3px #000;
-    }
-    .credit span {
-      width: 0.65rem;
-      height: 0.65rem;
-    }
-    footer {
-      font-size: 0.86rem;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .pair .second {
-      transform-origin: center;
-      transition: transform 0.18s steps(3);
-    }
-    .opening-type:hover .second {
-      transform: translate(-8px, -7px);
+    .next {
+      margin-top: 1.2em;
     }
   }
 </style>

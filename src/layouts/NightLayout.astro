@@ -26,6 +26,7 @@ const jsonLd = [
     url: canonical,
     name: title,
     description,
+    image: new URL(image.src, canonical).href,
     isPartOf: { '@id': website['@id'] },
     publisher: website.publisher,
   },
