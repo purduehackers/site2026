@@ -1,0 +1,163 @@
+---
+const links = [
+  ['Home', '/'],
+  ['Hack Night', '/#hack-night'],
+  ['Makerspace', 'https://makerspace.purduehackers.com/'],
+  ['Purdue founders', '/purdue-founders/'],
+  ['Events', 'https://events.purduehackers.com/'],
+  ['Blog', 'https://blog.purduehackers.com/'],
+  ['µgrants', 'https://grants.purduehackers.com/'],
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<header class="night-nav font-inconsolata">
+  <a class="skip" href="#main">Skip to content</a>
+  <a href="/" class="logo" aria-label="Purdue Hackers home">
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 1815 1816"
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <path
+        d="M723.58 1458.25H357.555V1092.02H723.58V1458.25ZM1089.6 725.795H1455.63V1458.25H1089.6V1092.02H723.58V359.568H1089.6V725.795Z"
+      ></path>
+    </svg>
+  </a>
+  <a class="discord" href="https://discord.gg/5paFjKzdPE">Discord</a>
+  <details>
+    <summary aria-label="Site menu">
+      <span></span><span></span><span></span>
+    </summary>
+    <nav aria-label="Main">
+      {
+        links.map(([label, href]) => (
+          <a
+            href={href}
+            aria-current={here === href.replace(/\/$/, '') ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </details>
+</header>
+
+<script>
+  const menu =
+    document.querySelector<HTMLDetailsElement>('.night-nav details')!;
+  if (menu) {
+    const toggle = menu.querySelector('summary')!;
+    const main = document.querySelector('main')!;
+    menu.addEventListener('toggle', () => {
+      main.inert = menu.open;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!menu.open || e.key !== 'Escape') return;
+      menu.open = false;
+      toggle.focus();
+    });
+    menu.querySelector('nav')!.addEventListener('click', () => {
+      menu.open = false;
+    });
+    window.addEventListener('pageshow', () => {
+      menu.open = false;
+    });
+  }
+</script>
+<style>
+  .night-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+    padding: 1.5rem 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-bg);
+  }
+  .logo,
+  .discord,
+  summary,
+  .skip {
+    position: relative;
+    z-index: 1;
+  }
+  .discord {
+    margin-left: auto;
+    padding: 0.5rem;
+  }
+  .night-nav a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--color-secondary);
+  }
+  .skip {
+    position: absolute;
+    top: -10rem;
+    left: 1rem;
+  }
+  .skip:focus-visible {
+    top: 1rem;
+    background: #000;
+    padding: 0.5rem;
+    z-index: 3;
+  }
+  summary {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--color-secondary);
+  }
+  summary span {
+    display: block;
+    width: 28px;
+    height: 4px;
+    background: currentColor;
+  }
+  details[open] span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+  details[open] span:nth-child(2) {
+    visibility: hidden;
+  }
+  details[open] span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+  nav {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 6rem 5vw 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #000;
+    font: 400 clamp(1.6rem, min(6vw, 7svh), 4rem)/1 var(--font-pixel-hackers);
+  }
+  :global(body:has(.night-nav details[open])) {
+    overflow: hidden;
+  }
+  @media (max-width: 767px) {
+    .night-nav {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+</style>

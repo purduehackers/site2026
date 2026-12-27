@@ -59,7 +59,10 @@ export default defineConfig({
     sitemap({
       // SSR cannot auto-discover on-demand routes; keep the homepage explicit
       // and leave API partials out of the sitemap.
-      customPages: ['https://www.purduehackers.com/'],
+      customPages: [
+        'https://www.purduehackers.com/',
+        'https://www.purduehackers.com/purdue-founders/',
+      ],
       filter: (page) => !page.includes('/api/'),
     }),
   ],
