@@ -77,7 +77,7 @@ test('inner pages consolidate slash and query variants without changing asset pa
   );
 });
 
-test('the founders invitation leads to the next public night and uses Hack Night photos', async () => {
+test('the founders invitation shows the next public meetup and a first visit to Hack Night', async () => {
   const page = await readFile(
     new URL('../src/pages/purdue-founders.astro', import.meta.url),
     'utf8'
@@ -90,10 +90,48 @@ test('the founders invitation leads to the next public night and uses Hack Night
   const photos = Array.from(
     page.matchAll(/\.\.\/assets\/hack-night\/[0-9]+\.webp/g)
   );
-  assert.ok(photos.length > 0);
+  assert.equal(new Set(photos.map(([filename]) => filename)).size, 2);
+  assert.equal((page.match(/fetchpriority="high"/g) ?? []).length, 1);
+  assert.match(page, /loading="lazy"/);
+  assert.ok(
+    page.includes('href="#hack-night"') && page.includes('id="hack-night"')
+  );
+  assert.match(page, /href=\{next\?\.href/);
+  assert.match(page, /<time datetime=/);
+  assert.match(page, /next\.room/);
+  assert.doesNotMatch(page, /blog\.purduehackers\.com/);
   for (const [photo] of photos) {
     const path = new URL('../src/pages/' + photo, import.meta.url);
     const image = await readFile(path);
     assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+  }
+});
+
+test('students can find a collaborator and join Checkpoints without waiting for client-side content', async () => {
+  const page = await readFile(
+    new URL('../src/pages/purdue-founders.astro', import.meta.url),
+    'utf8'
+  );
+  const invitation = page
+    .split('<main')[1]
+    .split('</main>')[0]
+    .replace(/\s+/g, ' ');
+  for (const link of [
+    'https://discord.gg/',
+    'https://ships.purduehackers.com/',
+    'https://checkpoints.purduehackers.com/',
+  ]) {
+    assert.ok(invitation.includes('href="' + link));
+  }
+  assert.equal((invitation.match(/class="next"/g) ?? []).length, 1);
+  for (const text of [
+    'Purdue founders',
+    'cofounder',
+    'Friday',
+    'Brown Family Hall',
+    '#introductions',
+    'Checkpoints',
+  ]) {
+    assert.ok(invitation.includes(text), text);
   }
 });
