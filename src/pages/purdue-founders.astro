@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import NightLayout from '../layouts/NightLayout.astro';
 import { Image } from 'astro:assets';
 import bench from '../assets/hack-night/3655.webp';
 import whiteboard from '../assets/sign/whiteboard.jpg';
@@ -38,8 +38,7 @@ const frames = [
 ];
 ---
 
-<BaseLayout
-  inner
+<NightLayout
   title="Where to meet Purdue founders and find a cofounder | Purdue Hackers"
   description="Looking for a cofounder at Purdue? Meet students building hardware, software and more at Hack Night, Fridays at 8 PM in the HIVE. Bring a project or join one."
   image={bench}
@@ -205,7 +204,7 @@ const frames = [
           href="https://engineering.purdue.edu/HIVE/opportunities"
           >Purdue HIVE lists student opportunities</a
         >. If you need a place to solder your first prototype, <a
-          href="/makerspace/">we have a makerspace</a
+          href="https://makerspace.purduehackers.com/">we have a makerspace</a
         > down the hall.
       </p>
     </section>
@@ -214,7 +213,7 @@ const frames = [
       <a href="https://events.purduehackers.com/">Upcoming events ↗</a>
     </footer>
   </main>
-</BaseLayout>
+</NightLayout>
 <script>
   const album = document.querySelector<HTMLElement>('.album')!;
   const frames = [...album.querySelectorAll<HTMLElement>('.print')];
@@ -496,11 +495,26 @@ const frames = [
     width: 34%;
     height: 2.2rem;
     content: '';
-    background: url('/makerspace/tape.png') center / 100% 100%;
-    opacity: 0.9;
+    background:
+      repeating-linear-gradient(90deg, #0001 0 1px, transparent 1px 4px),
+      #f6e9afe3;
     rotate: 5deg;
-    filter: sepia(0.8);
-    image-rendering: pixelated;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      98% 17%,
+      100% 32%,
+      98% 48%,
+      100% 61%,
+      98% 84%,
+      100% 100%,
+      0 100%,
+      2% 82%,
+      0 66%,
+      2% 47%,
+      0 31%,
+      2% 16%
+    );
   }
   .roll {
     display: grid;

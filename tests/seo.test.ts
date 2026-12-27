@@ -66,12 +66,10 @@ test('the site and organization share a publisher identity on the canonical host
 });
 
 test('inner pages consolidate slash and query variants without changing asset paths', () => {
-  for (const page of ['makerspace', 'purdue-founders']) {
-    assert.equal(
-      canonicalUrl('/' + page + '?ref=calendar'),
-      canonicalUrl('/' + page + '/')
-    );
-  }
+  assert.equal(
+    canonicalUrl('/purdue-founders?ref=calendar'),
+    canonicalUrl('/purdue-founders/')
+  );
   assert.equal(
     canonicalUrl('/glider.svg'),
     'https://www.purduehackers.com/glider.svg'

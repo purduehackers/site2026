@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import NightHeader from '../components/NightHeader.astro';
+import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
+import SocialPreviewMetadata from '../components/SocialPreviewMetadata.astro';
+import { canonicalUrl, organizationJsonLd, websiteJsonLd } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+const { title, description, image, imageAlt } = Astro.props;
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+const website = websiteJsonLd(Astro.site);
+const jsonLd = [
+  organizationJsonLd(Astro.site),
+  website,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': canonical + '#webpage',
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': website['@id'] },
+    publisher: website.publisher,
+  },
+];
+---
+
+<html lang="en" class="night">
+  <head>
+    <script
+      defer
+      src="https://umami.purduehackers.com/script.js"
+      data-website-id="6b1a85c2-a54b-44ef-82c5-3c8ae34d8ec5"></script>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/glider.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SocialPreviewMetadata
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}
+    />
+
+    <Font cssVariable="--font-inconsolata" preload />
+    <Font cssVariable="--font-pixel-hackers" preload />
+    <Font cssVariable="--font-polysans" preload />
+
+    <Analytics />
+    <style is:global>
+      html.night,
+      html.night body {
+        color-scheme: dark;
+        background: #000;
+        color: var(--color-bg);
+      }
+      .night :focus-visible {
+        outline: 2px solid var(--color-secondary);
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <NightHeader />
+    <slot />
+  </body>
+</html>
