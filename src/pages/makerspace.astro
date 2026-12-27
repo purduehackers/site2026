@@ -266,16 +266,15 @@ const stations = [
     room.classList.remove('interactive');
   };
   canvas.addEventListener('webglcontextlost', fallback);
-  if (canvas.getContext('webgl2')) {
-    import('../scripts/makerspaceScene')
-      .then(({ initMakerspaceScene }) => {
-        scene = initMakerspaceScene(canvas, (id) => show(id), anchor);
-        if (!scene) return;
-        room.classList.add('interactive');
-        scene.select(selected);
-      })
-      .catch(fallback);
+  async function startRoom() {
+    if (!canvas.getContext('webgl2')) return;
+    const roomModel = await import('../scripts/makerspaceScene');
+    scene = roomModel.initMakerspaceScene(canvas, show, anchor);
+    if (!scene) return;
+    room.classList.add('interactive');
+    scene.select(selected);
   }
+  startRoom().catch(fallback);
 </script>
 
 <style>
