@@ -175,7 +175,7 @@ const stations = [
 </BaseLayout>
 
 <script>
-  import type { ItemId } from '../scripts/makerspaceScene';
+  import { initMakerspaceScene, type ItemId } from '../scripts/makerspaceScene';
   const room = document.querySelector<HTMLElement>('[data-ms]')!;
   const canvas = room.querySelector<HTMLCanvasElement>('canvas')!;
   const hint = room.querySelector<HTMLElement>('[data-hint]')!;
@@ -266,15 +266,15 @@ const stations = [
     room.classList.remove('interactive');
   };
   canvas.addEventListener('webglcontextlost', fallback);
-  async function startRoom() {
-    if (!canvas.getContext('webgl2')) return;
-    const roomModel = await import('../scripts/makerspaceScene');
-    scene = roomModel.initMakerspaceScene(canvas, show, anchor);
-    if (!scene) return;
-    room.classList.add('interactive');
-    scene.select(selected);
+  try {
+    scene = initMakerspaceScene(canvas, show, anchor);
+    if (scene) {
+      room.classList.add('interactive');
+      scene.select(selected);
+    }
+  } catch {
+    fallback();
   }
-  startRoom().catch(fallback);
 </script>
 
 <style>
