@@ -29,6 +29,9 @@ export function canonicalUrl(
   site: URL | undefined = undefined
 ): string {
   const url = new URL(pathname, siteOrigin(site));
+  // Public pages share one trailing-slash convention across links, cards and sitemaps.
+  if (!url.pathname.endsWith('/') && !/\.[^/]+$/.test(url.pathname))
+    url.pathname += '/';
   url.search = '';
   url.hash = '';
   return url.href;

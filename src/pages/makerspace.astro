@@ -1,0 +1,627 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import roomPhoto from '../assets/sites/hive-hero.webp';
+import type { ItemId } from '../scripts/makerspaceScene';
+
+export const prerender = true;
+const shop = 'https://makerspace.purduehackers.com/';
+const discord = 'https://discord.gg/5paFjKzdPE';
+const stations = [
+  {
+    id: 'printers',
+    name: '3D printers',
+    glyph: 'M3 2h18v20H3zm2 2v14h14V4zm2 2h10v2h-3v3h-4V8H7zm2 8h6v2H9z',
+    lines: [
+      'Bring an STL. You can send it to us from your dorm and we’ll print it for you on the Bambu Lab or the Prusa.',
+      'We have PLA and a limited supply of PETG.',
+    ],
+    href: 'https://print.purduehackers.com/submit',
+    action: 'Send us a print',
+  },
+  {
+    id: 'electronics',
+    name: 'Electronics',
+    glyph:
+      'M5 3h14v3h2v12h-2v3h-3v-3h-2v3h-3v-3H9v3H6v-3H3V6h2zm2 3v9h10V6zm2 2h3v3H9zm5 4h2v2h-2z',
+    lines: [
+      'Get a circuit working on a breadboard, then solder it together. We have microcontrollers, wire, resistors, irons, crimpers and a hot-air gun.',
+      'The Pinecil has tips for heat-set inserts, too.',
+    ],
+    href: shop + '#equipment',
+    action: 'See the parts and tools',
+  },
+  {
+    id: 'workbench',
+    name: 'Workbench',
+    glyph:
+      'M14 2h4v2h-2v4h4V6h2v6h-2v2h-6v2h-2v2h-2v2H8v2H2v-6h2v-2h2v-2h2v-2h2V6h2V4h2zm-9 15v2h2v-2z',
+    lines: [
+      'Forgot a hole in your CAD model? We have a drill and bits, a Dremel, files, pliers, sandpaper and a set of precision screwdrivers.',
+      'Ask an organizer before using a tool for the first time.',
+    ],
+    href: shop + '#rules',
+    action: 'Read the shop rules',
+  },
+  {
+    id: 'lockers',
+    name: 'Lockers',
+    glyph:
+      'M2 2h20v20H2zm2 2v16h7V4zm9 0v16h7V4zM6 6h3v2H6zm9 0h3v2h-3zM6 10h3v2H6zm9 0h3v2h-3z',
+    lines: [
+      'Halfway through a build? You can leave your project here instead of lugging it across campus.',
+      'Ask in #makerspace on Discord about a locker.',
+    ],
+    href: discord,
+    action: 'Join our Discord',
+  },
+  {
+    id: 'table',
+    name: 'Shared table',
+    glyph: 'M1 6h22v5h-2v9h-3v-9H6v9H3v-9H1zm3 2v1h16V8z',
+    lines: [
+      'Unroll the schematic. Empty the bag of parts. Show the person next to you what you’re working on.',
+      'If the thing holding you up is the cost of parts, we have µgrants.',
+    ],
+    href: 'https://grants.purduehackers.com/',
+    action: 'Look at past µgrants',
+  },
+  {
+    id: 'door',
+    name: 'Getting in',
+    glyph: 'M4 2h16v18h2v2H2v-2h2zm3 3v15h10V5zm6 6h2v3h-2z',
+    lines: [
+      'The HIVE doors are locked. Check this week’s hours, then message us in #makerspace on Discord before you head over.',
+      'An organizer will let you in and show you around BHEE 280N.',
+    ],
+    href: shop + '#visit',
+    action: 'Get directions',
+  },
+] satisfies {
+  id: ItemId;
+  name: string;
+  glyph: string;
+  lines: string[];
+  href: string;
+  action: string;
+}[];
+---
+
+<BaseLayout
+  inner
+  title="The Makerspace at Purdue Hackers | BHEE 280N"
+  description="Explore the Purdue Hackers makerspace in the HIVE. Any Purdue student can use the 3D printers, electronics bench and hand tools during staffed hours in BHEE 280N."
+  image={roomPhoto}
+  imageAlt="The Purdue Hackers makerspace inside the HIVE"
+>
+  <main id="main" class="ms" data-ms>
+    <h1 class="ms-title font-pixel-hackers" aria-label="Makerspace">
+      Maker<br />space
+    </h1>
+    <div class="ms-stage">
+      <img
+        src={roomPhoto.src}
+        width={roomPhoto.width}
+        height={roomPhoto.height}
+        alt="The shared table and workbenches inside the HIVE"
+        fetchpriority="high"
+      />
+      <canvas data-ms-canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="ms-info font-polysans">
+      <p>
+        We have a makerspace inside the HIVE, in <a href={shop + '#visit'}
+          >BHEE 280N</a
+        >. Any Purdue student can use it while an organizer’s here. Message us
+        in <a href={discord}>#makerspace</a> so we can let you in.
+      </p>
+      <a href={shop + 'hours'} class="action"
+        >Check this week’s hours <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <nav class="ms-items font-inconsolata" aria-label="Explore the makerspace">
+      <p data-hint aria-hidden="true">Pick a spot</p>
+      <div class="tools">
+        {
+          stations.map((s) => (
+            <a
+              href={'#' + s.id}
+              data-item={s.id}
+              aria-controls={s.id}
+              aria-label={s.name}
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path fill="currentColor" fill-rule="evenodd" d={s.glyph} />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+    {
+      stations.map((s) => (
+        <section
+          id={s.id}
+          tabindex="-1"
+          aria-labelledby={s.id + '-label'}
+          class="ms-note font-polysans"
+          data-panel={s.id}
+        >
+          <h2 id={s.id + '-label'} class="font-pixel-hackers">
+            {s.name}
+          </h2>
+          <a
+            href="#main"
+            class="ms-note__close"
+            data-close
+            aria-label="Close note"
+          >
+            ×
+          </a>
+          {s.lines.map((text) => (
+            <p>{text}</p>
+          ))}
+          <a class="next" href={s.href}>
+            {s.action} <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      ))
+    }
+  </main>
+</BaseLayout>
+
+<script>
+  import type { ItemId } from '../scripts/makerspaceScene';
+  const room = document.querySelector<HTMLElement>('[data-ms]')!;
+  const canvas = room.querySelector<HTMLCanvasElement>('canvas')!;
+  const hint = room.querySelector<HTMLElement>('[data-hint]')!;
+  const items = [...room.querySelectorAll<HTMLAnchorElement>('[data-item]')];
+  const notes = [...room.querySelectorAll<HTMLElement>('[data-panel]')];
+  let scene: { select(id: ItemId | null): void } | null = null;
+  let note: HTMLElement | null = null;
+  let back: HTMLElement | null = null;
+  let selected: ItemId | null = null;
+
+  const hintFor = (item?: HTMLElement) => {
+    const current = item ?? items.find((b) => b.dataset.item === selected);
+    hint.innerText = current?.getAttribute('aria-label') ?? 'Pick a spot';
+  };
+
+  function show(id: ItemId | null, trigger?: HTMLElement) {
+    selected = id;
+    const next = notes.find((n) => n.id === id) ?? null;
+    if (note) note.classList.remove('selected');
+    note = next;
+    for (const link of items)
+      link.setAttribute('aria-expanded', String(link.dataset.item === id));
+    hintFor();
+    if (note) {
+      back = trigger ?? items.find((b) => b.dataset.item === id) ?? null;
+      note.style.removeProperty('translate');
+      note.classList.add('selected');
+      if (trigger) note.focus({ preventScroll: true });
+    } else {
+      if (back && trigger) back.focus({ preventScroll: true });
+      back = null;
+    }
+    scene?.select(id);
+  }
+
+  // Use Monish’s projected anchor on wide screens. Keep the controls and
+  // close link in reach when a narrow phone has no space beside the object.
+  function anchor(x: number, y: number) {
+    if (
+      !note ||
+      !matchMedia('(min-width: 1024px) and (min-height: 650px)').matches
+    )
+      return;
+    const { clientWidth: w, clientHeight: h } = canvas;
+    const { offsetWidth: nw, offsetHeight: nh } = note;
+    const left =
+      y - nh > 125 ? x - nw / 2 : x + nw + 60 < w ? x + 36 : x - nw - 36;
+    const top = y - nh > 125 ? y - nh - 24 : y;
+    note.style.translate =
+      Math.max(20, Math.min(w - nw - 20, left)) +
+      'px ' +
+      Math.max(112, Math.min(h - nh - 116, top)) +
+      'px';
+  }
+
+  room.classList.add('enhanced');
+  items.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const id = link.dataset.item as ItemId;
+      show(id === selected ? null : id, link);
+    });
+    for (const event of ['focus', 'pointerenter'])
+      link.addEventListener(event, () => hintFor(link));
+    for (const event of ['blur', 'pointerleave'])
+      link.addEventListener(event, () => hintFor());
+  });
+  room.querySelectorAll<HTMLElement>('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      show(null, btn);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (note && e.key === 'Escape') show(null, note);
+  });
+  const fromLocation = () =>
+    show(
+      (notes.find((n) => '#' + n.id === location.hash)?.id as ItemId) ?? null
+    );
+  window.addEventListener('hashchange', fromLocation);
+  fromLocation();
+
+  const fallback = () => {
+    scene = null;
+    note?.style.removeProperty('translate');
+    room.classList.remove('interactive');
+  };
+  canvas.addEventListener('webglcontextlost', fallback);
+  if (canvas.getContext('webgl2')) {
+    import('../scripts/makerspaceScene')
+      .then(({ initMakerspaceScene }) => {
+        scene = initMakerspaceScene(canvas, (id) => show(id), anchor);
+        if (!scene) return;
+        room.classList.add('interactive');
+        scene.select(selected);
+      })
+      .catch(fallback);
+  }
+</script>
+
+<style>
+  .ms {
+    --gutter: clamp(1.5rem, 5vw, 4rem);
+    position: relative;
+    display: grid;
+    grid-template-areas: 'title' 'stage' 'info' 'tools';
+    grid-template-rows: auto minmax(15rem, 1fr) auto auto;
+    min-height: 100svh;
+    padding: 6.5rem var(--gutter) 1.75rem;
+    isolation: isolate;
+  }
+  .ms-title {
+    grid-area: title;
+    z-index: 1;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    font-size: clamp(4.5rem, 21vw, 7.2rem);
+    line-height: 0.82;
+    text-transform: uppercase;
+  }
+  .ms-stage {
+    grid-area: stage;
+    position: relative;
+    margin: 0 calc(-1 * var(--gutter));
+  }
+  .ms-stage canvas,
+  .ms-stage img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ms-stage img {
+    object-fit: cover;
+    object-position: center 55%;
+    filter: grayscale(1) contrast(1.15);
+    mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent);
+  }
+  .ms-stage canvas {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .interactive canvas {
+    opacity: 1;
+    pointer-events: auto;
+    touch-action: pan-y !important;
+  }
+  .interactive img {
+    visibility: hidden;
+  }
+  .ms-info {
+    grid-area: info;
+    align-self: end;
+    max-width: 26rem;
+    font-size: clamp(1.0625rem, 1.45vw, 1.28rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+    z-index: 1;
+  }
+  .ms-info a {
+    white-space: nowrap;
+  }
+  .ms-info a,
+  .next {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ms-info a:hover,
+  .ms-info a:focus-visible,
+  .ms-info .action {
+    color: var(--color-secondary);
+  }
+  .action,
+  .next {
+    display: inline-block;
+    padding: 0.75rem 0 0.25rem;
+  }
+  .ms-info .action:hover {
+    color: var(--color-bg);
+  }
+  .ms-items {
+    grid-area: tools;
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    margin-top: 1.1rem;
+    z-index: 1;
+    align-self: end;
+  }
+  .ms-items p {
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .tools {
+    display: flex;
+    justify-content: space-between;
+    width: min(100%, 20rem);
+  }
+  .tools a {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+  .tools a:is(:hover, :focus-visible, [aria-expanded='true']) {
+    color: var(--color-secondary);
+  }
+  .ms-note {
+    display: none;
+  }
+  .ms:not(.enhanced) .ms-note:target,
+  .ms-note.selected {
+    display: block;
+  }
+  .ms-note:focus-visible {
+    outline: none;
+  }
+  .ms-note :is(a:focus-visible, a:hover) {
+    color: #4820ba;
+    outline-color: #4820ba;
+  }
+  @media (min-width: 680px) and (max-width: 1023px) {
+    .ms {
+      grid-template-areas: 'title title' 'stage stage' 'info tools';
+      grid-template-columns: 1fr auto;
+      column-gap: 2rem;
+    }
+    .ms-stage {
+      margin-block: -4rem -1rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .ms {
+      grid-template-areas: 'title title' 'info tools';
+      grid-template-columns: minmax(21rem, 32%) 1fr;
+      grid-template-rows: auto 1fr;
+      padding-block: clamp(6.5rem, 15svh, 8rem) clamp(2rem, 6svh, 4rem);
+      row-gap: 4rem;
+    }
+    .ms-title {
+      font-size: clamp(5.5rem, min(9.2vw, 16svh), 11.5rem);
+    }
+    .ms-stage {
+      position: absolute;
+      grid-area: auto;
+      inset: 0;
+      margin: 0;
+    }
+    .ms-stage canvas {
+      touch-action: none !important;
+    }
+    .ms-stage img {
+      left: 12%;
+      width: 88%;
+    }
+    .ms-info {
+      position: relative;
+      max-width: 22rem;
+    }
+    .ms-info::before,
+    .ms-items::before {
+      content: '';
+      position: absolute;
+      inset: -70% -55%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse closest-side, #000 28%, transparent);
+    }
+    .ms-items {
+      position: relative;
+      justify-self: end;
+      width: 18rem;
+    }
+    .ms-items::before {
+      inset: -95% -30%;
+    }
+    .ms {
+      overflow: clip;
+    }
+  }
+  /* Post-it: in the page so it scrolls with the room; placed by script */
+  .ms-note {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: min(19rem, calc(100vw - 2rem));
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--color-secondary);
+    color: #000;
+    box-shadow: var(--note-flat);
+    rotate: -2deg;
+    transform-origin: 50% 0; /* hinged at the tape */
+    --note-flat: 0 10px 22px -10px rgb(0 0 0 / 0.7);
+  }
+  /* a strip of masking tape on top: a real photo, pixelated. Photo crop from
+     "Malerkrepp.jpg" by Neitram, CC BY-SA 3.0, Wikimedia Commons */
+  .ms-note::before {
+    content: '';
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    translate: -50% 0;
+    rotate: 3deg;
+    background: url('/makerspace/tape.png') center / 100% 100%;
+    image-rendering: pixelated;
+    filter: sepia(1) saturate(0.7) brightness(1.08); /* photo reads green */
+    opacity: 0.92;
+    /* torn ends, stepped to the pixel grid */
+    clip-path: polygon(
+      4% 0,
+      96% 0,
+      96% 20%,
+      100% 20%,
+      100% 50%,
+      96% 50%,
+      96% 75%,
+      99% 75%,
+      99% 100%,
+      3% 100%,
+      3% 80%,
+      0 80%,
+      0 45%,
+      4% 45%,
+      4% 25%,
+      1% 25%,
+      1% 0
+    );
+  }
+  /* rolls down from the tape, bottom edge toward you, and settles flat: one
+     eased fall, held on 9 frames (step-end) for a choppy pixel feel.
+     Generated: angle/shadow follow ease-out-cubic over k/8. */
+  @keyframes ms-note-unroll {
+    0% {
+      transform: perspective(700px) rotateX(80deg) scale(1.04);
+      clip-path: inset(-2rem -2rem 90% -2rem);
+      box-shadow: 0 30px 34px -6px rgb(0 0 0 / 0.35);
+    }
+    12.5% {
+      transform: perspective(700px) rotateX(53.6deg) scale(1.027);
+      clip-path: inset(-2rem -2rem 53.7% -2rem);
+      box-shadow: 0 23.4px 30px -7.3px rgb(0 0 0 / 0.47);
+    }
+    25% {
+      transform: perspective(700px) rotateX(33.8deg) scale(1.017);
+      clip-path: inset(-2rem -2rem 26.4% -2rem);
+      box-shadow: 0 18.4px 27.1px -8.3px rgb(0 0 0 / 0.55);
+    }
+    37.5% {
+      transform: perspective(700px) rotateX(19.5deg) scale(1.01);
+      clip-path: inset(-2rem -2rem 6.9% -2rem);
+      box-shadow: 0 14.9px 24.9px -9px rgb(0 0 0 / 0.61);
+    }
+    50% {
+      transform: perspective(700px) rotateX(10deg) scale(1.005);
+      clip-path: inset(-2rem -2rem -6.2% -2rem);
+      box-shadow: 0 12.5px 23.5px -9.5px rgb(0 0 0 / 0.66);
+    }
+    62.5% {
+      transform: perspective(700px) rotateX(4.2deg) scale(1.002);
+      clip-path: inset(-2rem -2rem -14.2% -2rem);
+      box-shadow: 0 11.1px 22.6px -9.8px rgb(0 0 0 / 0.68);
+    }
+    75% {
+      transform: perspective(700px) rotateX(1.2deg) scale(1.001);
+      clip-path: inset(-2rem -2rem -18.3% -2rem);
+      box-shadow: 0 10.3px 22.2px -9.9px rgb(0 0 0 / 0.69);
+    }
+    87.5% {
+      transform: perspective(700px) rotateX(0.2deg) scale(1);
+      clip-path: inset(-2rem -2rem -19.8% -2rem);
+      box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.7);
+    }
+    100% {
+      transform: perspective(700px) rotateX(0deg) scale(1);
+      clip-path: inset(-2rem -2rem -20% -2rem);
+      box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.7);
+    }
+  }
+  .ms-note__close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.55rem;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ms-note h2 {
+    padding-right: 1.5rem;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .ms-note p {
+    margin-top: 0.5rem;
+    font-size: 15px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .ms-note :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .ms-note {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    padding-bottom: 1.2rem;
+    width: min(20rem, calc(100vw - 3rem));
+  }
+  .ms-note p,
+  .ms-note .next {
+    font-size: 1rem;
+    line-height: 1.38;
+  }
+  .ms-note__close {
+    width: 2.6rem;
+    height: 2.6rem;
+    text-decoration: none !important;
+    display: grid;
+    place-items: center;
+  }
+  .ms-note.selected {
+    animation: ms-note-unroll 0.36s step-end;
+  }
+  @media (min-width: 1024px) and (min-height: 650px) {
+    .interactive .ms-note {
+      translate: calc(50vw - 50%) calc(50svh - 50%);
+      top: 0;
+      left: 0;
+    }
+  }
+  @media (max-width: 1023px), (max-height: 649px) {
+    .ms-note {
+      translate: -50% -50% !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ms-note.selected {
+      animation: none;
+    }
+  }
+</style>

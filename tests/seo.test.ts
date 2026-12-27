@@ -64,3 +64,16 @@ test('the site and organization share a publisher identity on the canonical host
   assert.equal(website.url, 'https://www.purduehackers.com/');
   assert.equal(org.location.address.postalCode, '47907');
 });
+
+test('inner pages consolidate slash and query variants without changing asset paths', () => {
+  for (const page of ['makerspace', 'purdue-founders']) {
+    assert.equal(
+      canonicalUrl('/' + page + '?ref=calendar'),
+      canonicalUrl('/' + page + '/')
+    );
+  }
+  assert.equal(
+    canonicalUrl('/glider.svg'),
+    'https://www.purduehackers.com/glider.svg'
+  );
+});

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import HomeHeader from '../components/HomeHeader.astro';
+import NightHeader from '../components/NightHeader.astro';
 import { Font } from 'astro:assets';
 import Analytics from '@vercel/analytics/astro';
 import SocialPreviewMetadata from '../components/SocialPreviewMetadata.astro';
@@ -16,15 +18,39 @@ interface Props {
   description?: string;
   image?: ImageMetadata;
   imageAlt?: string;
+  inner?: boolean;
 }
 
-const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION, image, imageAlt } =
-  Astro.props;
+const {
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  image,
+  imageAlt,
+  inner = false,
+} = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
-const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
+const website = websiteJsonLd(Astro.site);
+const jsonLd = [
+  organizationJsonLd(Astro.site),
+  website,
+  ...(inner
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': canonical + '#webpage',
+          url: canonical,
+          name: title,
+          description,
+          isPartOf: { '@id': website['@id'] },
+          publisher: website.publisher,
+        },
+      ]
+    : []),
+];
 ---
 
-<html lang="en">
+<html lang="en" class:list={{ night: inner }}>
   <head>
     <script
       defer
@@ -35,11 +61,20 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {inner && <meta name="theme-color" content="#000000" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <SocialPreviewMetadata title={title} description={description} image={image} imageAlt={imageAlt} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
+    <SocialPreviewMetadata
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}
+    />
 
     <slot name="head" />
 
@@ -51,6 +86,16 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
 
     <Analytics />
     <style is:global>
+      html.night,
+      html.night body {
+        color-scheme: dark;
+        background: #000;
+        color: var(--color-bg);
+      }
+      .night :focus-visible {
+        outline: 2px solid var(--color-secondary);
+        outline-offset: 4px;
+      }
       .header-over-dark .nav-link {
         color: var(--color-bg) !important;
       }
@@ -86,116 +131,7 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
     </style>
   </head>
   <body>
-    <header
-      id="site-header"
-      class="fixed top-0 left-0 right-0 z-30 px-6 py-5 md:px-8 md:py-6 font-inconsolata"
-    >
-      <div
-        id="header-dither-root"
-        class="header-dither-backdrop"
-        aria-hidden="true"
-      >
-      </div>
-      <div class="flex items-center justify-between">
-        <!-- glider logo -->
-        <a
-          href="/"
-          class="header-glider text-black inline-flex items-center transition-opacity hover:opacity-70"
-          aria-label="Purdue Hackers home"
-        >
-          <svg
-            class="h-8 w-8"
-            viewBox="0 0 1815 1816"
-            fill="currentColor"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M723.58 1458.25H357.555V1092.02H723.58V1458.25ZM1089.6 725.795H1455.63V1458.25H1089.6V1092.02H723.58V359.568H1089.6V725.795Z"
-            ></path>
-          </svg>
-        </a>
-
-        <!-- desktopn nav -->
-        <nav class="hidden md:flex gap-8 header-links">
-          <a
-            href="https://discord.gg/5paFjKzdPE"
-            target="_blank"
-            class="nav-link text-base text-black tracking-wide font-semibold"
-            >DISCORD</a
-          >
-          <a
-            href="https://events.purduehackers.com/"
-            target="_blank"
-            class="nav-link text-base text-black tracking-wide font-semibold"
-            >EVENTS</a
-          >
-          <a
-            href="https://blog.purduehackers.com/"
-            target="_blank"
-            class="nav-link text-base text-black tracking-wide font-semibold"
-            >BLOG</a
-          >
-          <a
-            href="https://grants.purduehackers.com/"
-            target="_blank"
-            class="nav-link text-base text-black tracking-wide font-semibold"
-            >MICROGRANTS</a
-          >
-        </nav>
-
-        <!-- mobile hanburger -->
-        <button
-          type="button"
-          id="menu-toggle"
-          class="mobile-menu-btn md:hidden ml-auto flex flex-col justify-center items-center w-10 h-10 gap-1.5 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black"
-          aria-expanded="false"
-          aria-label="Open menu"
-          aria-controls="mobile-menu"
-        >
-          <span class="mobile-menu-btn__line" aria-hidden="true"></span>
-          <span class="mobile-menu-btn__line" aria-hidden="true"></span>
-          <span class="mobile-menu-btn__line" aria-hidden="true"></span>
-        </button>
-      </div>
-    </header>
-    <!-- mobile menu overlay -->
-    <div
-      id="mobile-menu"
-      class="mobile-menu fixed inset-0 z-20 bg-black font-inconsolata"
-      aria-hidden="true"
-      role="dialog"
-      aria-label="Main menu"
-    >
-      <nav
-        class="mobile-menu__nav flex flex-col justify-center min-h-full px-8 py-24 gap-6"
-      >
-        <a
-          href="https://discord.gg/5paFjKzdPE"
-          target="_blank"
-          class="mobile-menu__link">DISCORD</a
-        >
-        <a
-          href="https://events.purduehackers.com/"
-          target="_blank"
-          class="mobile-menu__link">EVENTS</a
-        >
-        <a
-          href="https://blog.purduehackers.com/"
-          target="_blank"
-          class="mobile-menu__link">BLOG</a
-        >
-        <a
-          href="https://grants.purduehackers.com/"
-          target="_blank"
-          class="mobile-menu__link">MICROGRANTS</a
-        >
-      </nav>
-    </div>
+    {inner ? <NightHeader /> : <HomeHeader />}
     <slot />
-    <script src="../scripts/header.ts"></script>
-    <!-- <script src="../scripts/hoverSound.ts"></script> -->
   </body>
 </html>
