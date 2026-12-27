@@ -88,7 +88,7 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
   <body>
     <header
       id="site-header"
-      class:list={[Astro.url.pathname !== '/' && 'bg-[var(--color-bg)]', "fixed top-0 left-0 right-0 z-30 px-6 py-5 md:px-8 md:py-6 font-inconsolata"]}
+      class="fixed top-0 left-0 right-0 z-30 px-6 py-5 md:px-8 md:py-6 font-inconsolata"
     >
       <div
         id="header-dither-root"
@@ -120,11 +120,6 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
 
         <!-- desktopn nav -->
         <nav class="hidden md:flex gap-8 header-links">
-          <a
-            href="/guides/"
-            class="nav-link text-base text-black tracking-wide font-semibold"
-            >GUIDES</a
-          >
           <a
             href="https://discord.gg/5paFjKzdPE"
             target="_blank"
@@ -177,7 +172,6 @@ const jsonLd = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
       <nav
         class="mobile-menu__nav flex flex-col justify-center min-h-full px-8 py-24 gap-6"
       >
-        <a href="/guides/" class="mobile-menu__link">GUIDES</a>
         <a
           href="https://discord.gg/5paFjKzdPE"
           target="_blank"
