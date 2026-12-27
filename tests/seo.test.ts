@@ -8,6 +8,7 @@ import {
   absoluteUrl,
   canonicalUrl,
   organizationJsonLd,
+  websiteJsonLd,
 } from '../src/lib/seo.ts';
 
 test('canonical URLs drop query strings such as x_astro_path', () => {
@@ -53,4 +54,13 @@ test('organization JSON-LD uses verified sameAs URLs and brand facts', () => {
     'Purdue Hackers | Student Hacker Community at Purdue'
   );
   assert.equal(DEFAULT_DESCRIPTION.length > 50, true);
+});
+
+test('the site and organization share a publisher identity on the canonical host', () => {
+  const org = organizationJsonLd();
+  const website = websiteJsonLd();
+  assert.equal(website.publisher['@id'], org['@id']);
+  assert.equal(org['@id'], 'https://www.purduehackers.com/#organization');
+  assert.equal(website.url, 'https://www.purduehackers.com/');
+  assert.equal(org.location.address.postalCode, '47907');
 });

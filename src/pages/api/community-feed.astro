@@ -5,6 +5,7 @@ import { getCommunityFeed } from '../../lib/communityFeed';
 export const partial = true;
 export const prerender = false;
 
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
 let messages;
 try {
   messages = await getCommunityFeed();
