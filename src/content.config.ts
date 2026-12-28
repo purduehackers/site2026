@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 const text = z.string().trim().min(1);
 const link = z.object({
   label: text,
-  href: text.regex(/^(?:https:\/\/|\/[a-z]|#[a-z])/),
+  href: text.regex(/^(?:https:\/\/|\/[a-z0-9]|#[a-z])/),
 });
 
 // The folder and filename are the URL. Only reviewed Markdown files create pages.

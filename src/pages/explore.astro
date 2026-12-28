@@ -166,7 +166,7 @@ const groups = Array.from(labels, ([term, label]) => ({
             </div>
             <ul role="list">
               {items.map(({ id, data }) => (
-                <li>
+                <li data-title={data.title.split(' | ')[0]}>
                   <a href={'/' + id + '/'}>{data.question}</a>
                 </li>
               ))}
@@ -199,6 +199,14 @@ const groups = Array.from(labels, ([term, label]) => ({
         .toLowerCase()
         .replace(/(?:micro|[µμu])grant/g, 'grant')
         .replace(/[’']/g, '')
+        .replace(/\bmakers?[\s-]?spaces?\b/g, 'makerspace')
+        .replace(/\bco[\s-]?founders?\b/g, 'cofounder')
+        .replace(
+          /\b(guide|project|founder|grant|team|workshop|startup|badge|passport|sensor|event)s\b/g,
+          '$1'
+        )
+        .replace(/\bprint(ers?|s|ing|ed)\b/g, 'print')
+        .replace(/\b3[- ]d\b/g, '3d')
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();
 
@@ -209,8 +217,14 @@ const groups = Array.from(labels, ([term, label]) => ({
       const rows = Array.from(section.querySelectorAll('li'), (row) => ({
         row,
         text: normalize(
-          label + ' ' + row.textContent + ' ' + row.querySelector('a')!.pathname
-        ),
+          label +
+            ' ' +
+            row.dataset.title +
+            ' ' +
+            row.textContent +
+            ' ' +
+            row.querySelector('a')!.pathname
+        ).split(' '),
       }));
       return { section, rows };
     });
@@ -221,7 +235,9 @@ const groups = Array.from(labels, ([term, label]) => ({
       for (const { section, rows } of groups) {
         let match = false;
         for (const { row, text } of rows) {
-          row.hidden = !words.every((word) => text.includes(word));
+          row.hidden = !words.every((word) =>
+            text.some((token) => token.startsWith(word))
+          );
           if (!row.hidden) match = true;
         }
         section.hidden = !match;
