@@ -1,0 +1,6 @@
+Part,Qty,Each (USD),Cost (USD)
+Circuit boards,5,3.00,=B2*C2
+Microcontrollers,2,8.00,=B3*C3
+Connectors,10,0.40,=B4*C4
+Shipping,1,8.00,=B5*C5
+Total,,,=SUM(D2:D5)
