@@ -12,6 +12,8 @@ import { type VercelConfig, routes } from '@vercel/config/v1';
 //     astro.config.ts (one day minimum, or the source's longer cache lifetime);
 //     their headers can't be overridden here.
 export const config: VercelConfig = {
+  // Guide drafts are reviewed locally, one page per branch.
+  git: { deploymentEnabled: { 'codex/atlas-*': false } },
   redirects: [
     {
       source: '/sitemap.xml',

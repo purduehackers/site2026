@@ -1,0 +1,3 @@
+# Preserve the original line endings and bytes of downloadable CAD files.
+public/examples/*.dxf binary
+public/examples/*.stl binary

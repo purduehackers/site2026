@@ -1,5 +1,25 @@
 # site 2026
 
+## Topic pages
+
+Astro builds `/<term>/<slug>/` from `src/data/topics/<term>/<slug>.md`. Give
+each guide one practical question, an original square WebP in
+`src/assets/topics/art/<term>/<slug>.webp`, and an answer in Markdown. The
+schema lives in `src/content.config.ts`. Put a worked example in the inset and
+use two related paths for `next`. The directory, the sitemap and related
+navigation follow the checked-in collection. A related link only appears once
+the destination exists. Inline links to a guide still in review need a working
+alternative in `src/lib/topicPaths.ts`.
+
+After editing a heading, image or jump link, regenerate the 1200 × 630 share
+images. They use the site's fonts and local artwork.
+
+```sh
+bun run topics:cards
+bun test
+npm run build
+```
+
 ## Community feed
 
 The Community section shows the latest three human posts from `#ship`, with

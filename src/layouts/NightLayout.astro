@@ -11,9 +11,10 @@ interface Props {
   description: string;
   image: ImageMetadata;
   imageAlt: string;
+  related?: string[];
 }
 
-const { title, description, image, imageAlt } = Astro.props;
+const { title, description, image, imageAlt, related } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 const website = websiteJsonLd(Astro.site);
 const jsonLd = [
@@ -29,6 +30,7 @@ const jsonLd = [
     image: new URL(image.src, canonical).href,
     isPartOf: { '@id': website['@id'] },
     publisher: website.publisher,
+    relatedLink: related?.map((path) => canonicalUrl(path, Astro.site)),
   },
 ];
 ---
@@ -61,7 +63,13 @@ const jsonLd = [
 
     <Font cssVariable="--font-inconsolata" preload />
     <Font cssVariable="--font-pixel-hackers" preload />
-    <Font cssVariable="--font-polysans" preload />
+    <Font
+      cssVariable="--font-polysans"
+      preload={[
+        { weight: 400, style: 'normal' },
+        { weight: 600, style: 'normal' },
+      ]}
+    />
 
     <Analytics />
     <style is:global>

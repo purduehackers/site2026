@@ -8,6 +8,7 @@
 
 - [Homepage](https://www.purduehackers.com/): Main site.
 - [Purdue founders](https://www.purduehackers.com/purdue-founders/): Find a cofounder at Hack Night. See when and where to meet, introduce yourself and join the midnight demo queue.
+- [Purdue Hackers guides](https://www.purduehackers.com/explore/) for building projects at Purdue.
 - [Blog](https://blog.purduehackers.com/): Essays, project write-ups, and club updates.
 - [Events](https://events.purduehackers.com/): Upcoming events and weekly Hack Night schedule.
 - [Microgrants](https://grants.purduehackers.com/): Small grants for student software, hardware, and art projects.
