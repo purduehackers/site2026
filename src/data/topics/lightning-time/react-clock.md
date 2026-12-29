@@ -5,15 +5,15 @@ description: 'Use the Purdue Hackers React hook to put Lightning Time beside loc
 heading:
   - 'Lightning Time'
   - 'in React'
-lead: 'Put Lightning Time next to your local time in the corner of your site. Our React hook gives you both readings and updates them as the clock ticks.'
+lead: 'Use the React hook in @purduehackers/time to put Lightning Time beside local time in your footer. The hook updates both readings for you.'
 action:
-  label: 'See the package on GitHub'
-  href: 'https://github.com/purduehackers/time'
+  label: 'See the React component'
+  href: '#code'
 photo: '../../../assets/topics/art/lightning-time/react-clock.webp'
 alt: 'A laptop previews a React component with e~0~0 beside 9:00 PM in the page footer.'
-jump: 'What goes in the component?'
+jump: 'Add a clock to your footer'
 section: 'Two clocks'
-summary: 'Try this in the footer of your personal site. Give the digits a monospace font so the clock keeps the same width as the numbers turn into letters.'
+summary: 'Give the digits a monospace font so the clock keeps the same width as numbers turn into letters. The short version shows bolts, zaps and sparks.'
 inset:
   label: 'A quick visual check'
   text: 'At exactly 9pm on your laptop, the short display should read e~0~0 · 9:00 PM. At 10:30pm, look for f~0~0 · 10:30 PM.'
@@ -24,14 +24,23 @@ next:
     href: '/lightning-time/read-the-clock/'
 ---
 
-### Bring in the hook
+### Make a clock component
 
-In a React 18 project that renders in the browser, run `npm install @purduehackers/time`. At the top of your component file, add `import { useLightningTimeClock } from '@purduehackers/time/react'`. That last part of the path gets you the React hook.
+In a React 18 project that renders in the browser, run `npm install @purduehackers/time` to install [our package](https://github.com/purduehackers/time). Save this as `Clock.jsx` beside your footer component.
 
-### Return both readings
+```jsx
+import { useLightningTimeClock } from '@purduehackers/time/react'
 
-Inside your clock component, start with `const t = useLightningTimeClock()`. On the next line, write `return t.lightningString + ' · ' + t.formattedNormalTime`. Render the component where you want the readings to appear.
+export default function Clock() {
+  const t = useLightningTimeClock()
+  return t.strippedCharges + ' · ' + t.formattedNormalTime
+}
+```
 
-### Decide how fast it should move
+### Put it in your footer
 
-Open the [Purdue Hackers clock](https://time.purduehackers.com/) alongside your site. Compare the first three digits and the first digit after the bar. For a quieter footer, swap `t.lightningString` for `t.strippedCharges`. The last visible digit will change about once every 21 seconds.
+Add `import Clock from './Clock'` at the top of the footer file. Put `<Clock />` where you want the time to appear. Open [our clock](https://time.purduehackers.com/) alongside your site and compare the three digits before the bar.
+
+### Show the charges
+
+The last digit in your footer changes about once every 21 seconds. Swap `t.strippedCharges` for `t.lightningString` to add a charge after the bar. That digit changes about every 1.3 seconds. The live clock shows one more digit after it.
