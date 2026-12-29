@@ -5,15 +5,15 @@ description: 'Use Chrome DevTools to find the photo or long link pushing your po
 heading:
   - 'Make it fit'
   - 'on mobile'
-lead: 'If your whole page slides sideways on a phone, shrink it in Chrome until you see what sticks out. Try a CSS change on that element and watch the page snap back.'
+lead: 'One wide photo or unbroken link can push your whole page past the edge of a phone. Narrow the page in Chrome DevTools and look for the first thing that sticks out.'
 action:
-  label: 'Open the DevTools guide'
+  label: 'Open the Device Mode guide'
   href: 'https://developer.chrome.com/docs/devtools/device-mode'
 photo: '../../../assets/topics/art/web/mobile-layout.webp'
 alt: 'A 400-pixel flower photo extends beyond a phone’s 320-pixel content column.'
 jump: 'Find the extra width'
 section: 'Do the math'
-summary: 'Your photo has to fit inside the column that holds it. Add up the space you’ve left on either side before you decide how wide the picture can be.'
+summary: 'Measure the column the photo sits in. Even a photo the width of your phone can be too wide once you add padding.'
 inset:
   label: 'A narrow screen'
   text: 'A 360 px screen with 20 px of padding on each side leaves 320 px for your photo. A fixed 400 px photo is 80 px wider than that column.'
@@ -26,12 +26,12 @@ next:
 
 ### Catch the first bad width
 
-Right-click your page in Chrome and choose Inspect. Click the phone and tablet icon, pick Responsive and drag the edge inward. When the page starts scrolling sideways, use the element picker to highlight the picture or text crossing the edge.
+Right-click your page in Chrome and choose **Inspect**. Click the phone and tablet icon and set **Dimensions** to **Responsive**. Drag the edge inward until you can scroll sideways. Write down the width and use the element picker to select what’s sticking out.
 
 ### Try a change in Styles
 
-For a wide photo, set `max-width` to `100%` and `height` to `auto` in the [Styles pane](https://developer.chrome.com/docs/devtools/css/). If a long web address is pushing the column open, try setting [overflow-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) to `anywhere` on the paragraph.
+For a wide photo, add `max-width: 100%` and `height: auto` in the [Styles tab](https://developer.chrome.com/docs/devtools/css/). In our example, the photo should shrink to 320 px and keep its proportions. For a long URL, try [`overflow-wrap: anywhere`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) on the paragraph.
 
-### Save the fix and try it again
+### Save the fix
 
-Copy the change that worked into your stylesheet in VS Code. Reload and drag past the width where it broke. Bring your site to [Hack Night](/hack-night/first-visit/) at Purdue and compare the page on two different phones. Rotate each one and try scrolling down to the last project.
+Copy the change into your stylesheet before you reload. Try the width you wrote down, then go a little narrower. Publish the fix. At [Hack Night](/hack-night/first-visit/), ask someone at your table to try the page on their phone too. You should both be able to read the last project without scrolling sideways.
