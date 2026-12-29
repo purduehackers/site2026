@@ -5,7 +5,7 @@ description: 'Compare the hours you and your cofounder can give a startup at Pur
 heading:
   - 'Cofounder'
   - 'schedules'
-lead: 'Open your Purdue class schedules side by side. Pick a regular week, a week with two exams and a week away from campus. Find the hours you can actually spend together in each.'
+lead: 'Open your Purdue class schedules side by side. Mark the hours you can work together in a regular week, a week with two exams and a week away from campus.'
 action:
   label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -16,9 +16,9 @@ section: 'Six hours'
 summary: 'You both say you can give your startup six hours a week. If you want to assemble a prototype together, the useful number is how many of those hours you’ll be in the same room.'
 inset:
   label: 'Compare a regular week'
-  text: 'You have Tuesday 4–8pm and Friday 8–10pm. I have Friday 9–11pm and Saturday 1–5pm. We get one hour together on Friday.'
+  text: 'You have Tuesday 4–8pm and Friday 8–10pm. Your cofounder has Friday 9–11pm and Saturday 1–5pm. You share one hour on Friday.'
 next:
-  - label: 'Try a two-hour build together'
+  - label: 'Try a build from 8pm to midnight'
     href: '/founders/cofounder-trial/'
   - label: 'Plan for a summer away'
     href: '/projects/summer-project/'
@@ -26,11 +26,11 @@ next:
 
 ### Save the hour you share
 
-Bring the parts to [Hack Night](/hack-night/first-visit/) and put the prototype together between 9 and 10pm. You can sketch the case on Tuesday. I can check the fit against your drawing on Saturday. Put all three blocks on the calendar.
+Bring the parts to [Hack Night](/hack-night/first-visit/) and put the prototype together between 9 and 10pm. You can sketch the case on Tuesday. Your cofounder can check the fit against your drawing on Saturday. Put all three blocks on the calendar.
 
 ### Circle the first exam
 
-Look at the week before it, too. If Friday disappears, which part of the build can still happen? Agree on a day to flag a change so nobody spends Tuesday drawing a case for a board you’re about to replace.
+Look at the week before it, too. If you need Friday to study, ask your cofounder for the board measurements before Tuesday so you can still draw the case. Pick a new night to put the parts together.
 
 ### Decide where the prototype goes
 
