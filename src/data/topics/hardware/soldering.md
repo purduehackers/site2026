@@ -21,8 +21,8 @@ inset:
 next:
   - label: 'Which Purdue makerspace fits my project?'
     href: '/vs/bechtel/'
-  - label: 'Make an enclosure for your board'
-    href: '/hardware/3d-printed-enclosures/'
+  - label: 'Find parts for your board'
+    href: '/makerspace/parts/'
 ---
 
 ### Soldering and rework
