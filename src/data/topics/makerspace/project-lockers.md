@@ -5,15 +5,15 @@ description: 'Ask about project storage in BHEE 280N. Measure your packed projec
 heading:
   - 'Project'
   - 'lockers'
-lead: 'We have project lockers in the Purdue Hackers makerspace. Ask in #makerspace on Discord if one is available and tell us how much space you need.'
+lead: 'Ask in #makerspace on Discord for a project locker in BHEE 280N. Send the size of your packed project and how long you’d like to leave it with us.'
 action:
-  label: 'Ask about a locker'
+  label: 'Ask about a locker on Discord'
   href: 'https://discord.gg/5paFjKzdPE'
 photo: '../../../assets/topics/art/makerspace/project-lockers.webp'
 alt: 'A box of curved track sections slides into an open project locker.'
 jump: 'What goes in a locker request?'
 section: 'Box it up'
-summary: 'Pack everything you’d like to leave in the shop. Measure the outside of the box with the lid on, including any handles. Send us the length, width and height along with how long you’ll need it.'
+summary: 'Pack everything you’d like to leave in the shop. With the lid on, measure the length, width and height of the box. Include any handles that stick out.'
 inset:
   label: 'A locker request'
   text: 'I’m building a marble run. The tracks and loose pieces fit in a 14 × 9 × 6 inch box. Is there a locker I could use for the next three weeks?'
@@ -34,4 +34,4 @@ Take a photo of the last layout that worked. Put the pieces for each section in 
 
 ### Plan your pickup
 
-Check [staffed hours](https://makerspace.purduehackers.com/hours) for BHEE 280N before you promise to bring your project somewhere. If you’re showing it at [Checkpoints](/hack-night/checkpoints/), leave time to collect the box and put the whole thing back together.
+Pick a time during [staffed hours](https://makerspace.purduehackers.com/hours) and [ping us for entry](https://makerspace.purduehackers.com/#visit) before heading over. If you’re showing the marble run at [Checkpoints](/hack-night/checkpoints/) at midnight, leave time to put it back together.
