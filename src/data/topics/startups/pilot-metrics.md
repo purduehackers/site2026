@@ -1,19 +1,19 @@
 ---
-question: 'How do I choose a metric and set a baseline for a startup pilot at Purdue?'
+question: 'How do I set a baseline for my startup pilot?'
 title: 'What to measure in a Purdue startup pilot | Purdue Hackers'
 description: 'Measure how often a club gets the result it wants today. Use the same count during your Purdue pilot, including players who leave before their turn.'
 heading:
   - 'What to track'
   - 'in a pilot'
-lead: 'Ask the group what would make the trial worth doing. Count how often that happens at an ordinary meeting. That gives you a baseline for your pilot.'
+lead: 'Count how often the group gets the result it wants before anyone tries your app. For a badminton queue, we’d count how many players get on court within 15 minutes.'
 action:
-  label: 'Meet founders at Purdue'
-  href: '/purdue-founders/'
+  label: 'Work through the baseline'
+  href: '#example'
 photo: '../../../assets/topics/art/startups/pilot-metrics.webp'
 alt: 'A feather shuttlecock overlaps a stopwatch with the first quarter of its dial picked out in yellow.'
 jump: 'How to get a fair count'
 section: 'Court time'
-summary: 'Imagine you’re building a badminton queue for a group at Purdue. Players want to get on a court before their break between classes is half over. They’d be happy with a 15-minute wait.'
+summary: 'Agree with the players on how long they can wait between classes. If they pick 15 minutes, someone who joins at 2pm has until 2:15pm to start a game.'
 inset:
   label: 'A sample baseline'
   text: 'Of 12 players who joined the line, 8 started a game within 15 minutes, 3 waited longer and 1 went to class without playing. Your starting point is 8 out of 12.'
@@ -26,12 +26,12 @@ next:
 
 ### Start with the usual line
 
-Give each player a number. Write down when they join the line and have a [teammate](/projects/teammates/) record when they start their first game. Count everyone who joins in the first half hour, then stick around another 15 minutes to see who plays.
+For the first half hour, give each player a number the first time they join the line. Write down their arrival time. Have a [teammate](/projects/teammates/) record when they start their first game. Stay another 15 minutes so the last player gets the full wait.
 
 ### Set a target with the group
 
-Would the group keep the app if five out of six players got a court in time? That’s 10 of 12 players or 15 of 18. A player who leaves early still counts in the total.
+Keep the player who left for class in the count. Dropping them would turn 8 out of 12 into 8 out of 11. If the group wants five out of six players on court in time, you’d need 10 of 12 players or 15 of 18.
 
 ### Check what else changed
 
-Repeat the count at the same time next week. If the group gets an extra court, write that beside the result. Try the app again with the usual number of courts before you give it credit for the shorter wait.
+Run the app at the same time next week and repeat the count. If the group gets an extra court, write that beside the result. If the wait gets shorter, try the app again with the usual number of courts before you give it credit.
