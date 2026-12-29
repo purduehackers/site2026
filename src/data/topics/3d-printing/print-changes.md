@@ -5,7 +5,7 @@ description: 'Change copies, filament or notes in PrintHive and keep your place 
 heading:
   - 'Change'
   - 'a print'
-lead: 'You can edit or cancel a Purdue Hackers print while it’s queued and before it starts for the first time. Saving new settings keeps your place in line.'
+lead: 'In PrintHive, open Manage prints and select Active. You can edit settings or cancel a queued job until its first start, and saving settings keeps your place in line.'
 action:
   label: 'Manage your prints'
   href: 'https://print.purduehackers.com/manage-prints'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/3d-printing/print-changes.webp'
 alt: 'Two matching headphone hooks with padded clips for the edge of a desk.'
 jump: 'What can I still change?'
 section: 'One more?'
-summary: 'Say you’re making a headphone hook that clips onto your desk. Your roommate wants one too. Open your original submission to add the second hook.'
+summary: 'If your roommate wants a copy of the headphone hook you just submitted, you can add theirs to the same job.'
 inset:
   label: 'Before you save'
   text: 'Set Copies to 2 for a pair of hooks. The number in that box is the total you want us to print, including the first one.'
@@ -26,12 +26,12 @@ next:
 
 ### Open the right part
 
-Choose **Active** in [Manage prints](https://print.purduehackers.com/manage-prints). If you sent several files together, find the filename under your project title. Open **Edit settings** on the part you want to change.
+Choose **Active** in [Manage prints](https://print.purduehackers.com/manage-prints). If you sent several files together, find the filename under your project title. A print that’s already started stays locked even if it returns to **Queued**.
 
 ### Keep the model
 
-You can change filament, infill, walls, layer height, supports, copies and notes. Choose **Save changes**. Check for **Print settings saved** on the part, then look at the new copy count. Once a job starts, PrintHive locks editing and cancellation.
+Open **Edit settings** to change filament, infill, walls, layer height, supports, copies or notes. Choose **Save changes**. Look for **Print settings saved** and check the new copy count.
 
 ### Replace the model
 
-Did you redesign the clip for a thicker desk? Open **Cancel print** on the old part. Check its title, confirm the cancellation and look for **Print canceled**. [Submit the revised STL](https://print.purduehackers.com/submit) with a new title so you can tell the two versions apart.
+For a different STL, you’ll need a new spot in line. Open **Cancel print** on the old part, check its title and click **Cancel print** again. Once you see **Print canceled**, [submit the revised STL](https://print.purduehackers.com/submit) with a new title like “Headphone hook for 30 mm desk.”
