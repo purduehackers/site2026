@@ -16,7 +16,7 @@ const money = (amount: number) => '$' + amount.toFixed(2);
 
 {
   typeof item !== 'string' && (
-    <figure class="sample">
+    <figure class="sample" id="example">
       <figcaption>{item.label}</figcaption>
       <p>{item.text}</p>
     </figure>
@@ -48,7 +48,7 @@ const money = (amount: number) => '$' + amount.toFixed(2);
 }
 {
   item === 'budget' && (
-    <div class="budget">
+    <div class="budget" id="budget">
       <table>
         <caption class="sr-only">
           Example two-prototype project budget in US dollars
@@ -160,7 +160,7 @@ const money = (amount: number) => '$' + amount.toFixed(2);
 }
 {
   item === 'test' && (
-    <figure class="sample">
+    <figure class="sample" id="test">
       <blockquote>
         “Three of you need a room near the Engineering Fountain at 4pm today.
         Show me which one you’d pick.”
@@ -171,7 +171,7 @@ const money = (amount: number) => '$' + amount.toFixed(2);
 }
 {
   item === 'pitch' && (
-    <figure class="sample">
+    <figure class="sample" id="pitch">
       <blockquote>
         “I’m making a little game you play with one key. Anyone want to draw the
         first level with me at Hack Night this Friday? I’ll bring a playable
