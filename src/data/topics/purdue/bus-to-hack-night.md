@@ -1,11 +1,11 @@
 ---
-question: 'Can I take the Purdue campus bus from the CoRec to Hack Night in BHEE on Friday evening?'
+question: 'How do I get from the CoRec to Hack Night on Purdue Campus Transit?'
 title: 'From the CoRec to Hack Night by bus | Purdue Hackers'
 description: 'Use Purdue Campus Transit from the CoRec to Brown Family Hall. Check the daytime loop, reserve an evening ride to Physics and plan the trip back.'
 heading:
   - 'Shuttle from'
   - 'the CoRec'
-lead: 'Heading to Hack Night from the CoRec? The Purdue Mall Loop stops at Brown Family Hall, but it finishes before we start. For an evening ride, book a shuttle to Physics.'
+lead: 'For an 8pm Hack Night, book a ride in Flexigo from the CoRec to Physics and walk to Brown Family Hall. The Purdue Mall Loop stops at BHEE but finishes at 7pm.'
 action:
   label: 'Check Purdue Campus Transit'
   href: 'https://www.purdue.edu/operations/campus-mobility/home/campus-transit/west-lafayette/'
@@ -14,10 +14,10 @@ alt: 'A campus shuttle seen from the front and side with a yellow stripe below t
 place: '270/280'
 jump: 'Choose a ride for Friday night'
 section: 'After 7pm'
-summary: 'Use your Purdue email to set up the Flexigo app. Choose the Córdova Recreational Sports Center (CREC) for pickup and the Physics Building (PHYS) for drop-off. Reserve your ride in the app.'
+summary: 'On Fridays when classes are in session, Purdue students can ride free between the CoRec and Physics from 7pm to midnight. Use your Purdue email to set up Flexigo. Book ahead since same-day rides depend on availability.'
 inset:
-  label: 'Work backward from 8pm'
-  text: 'If your ride gets to Physics at 7:40pm, you have 20 minutes to walk to BHEE, get upstairs and find your friends before we start.'
+  label: 'Your stops in Flexigo'
+  text: 'Choose Córdova Recreational Sports Center (CREC) for pickup and Physics Building (PHYS) for drop-off. A 7:40pm arrival gives you 20 minutes to walk over and find your table.'
 next:
   - label: 'Find the Hack Night rooms'
     href: '/purdue/bhee-rooms/'
@@ -25,14 +25,14 @@ next:
     href: '/hack-night/after-midnight/'
 ---
 
-### Going straight from class?
+### Heading over before 7pm?
 
-During the fall and spring semesters, Purdue lists weekday service on the Mall Loop until 7pm. If you’re heading over early, check the [live bus map](https://purdue.flexigo.com/) for the loop and get off at Brown Family Hall (BHEE).
+The Purdue Mall Loop runs until 7pm on weekdays in the fall and spring semesters. Check the [live bus map](https://purdue.flexigo.com/) for a bus that gets you to Brown Family Hall (BHEE) before the loop ends.
 
 ### Walk from the Physics stop
 
-For the evening shuttle, leave time for the last stretch on foot. Head southeast along Northwestern Avenue, past Materials and Electrical Engineering (MSEE). Brown Family Hall is next, at 465 Northwestern. We meet upstairs in rooms 270 and 280.
+From Physics, head southeast along Northwestern Avenue past Materials and Electrical Engineering (MSEE). Brown Family Hall is next, at 465 Northwestern. We meet upstairs in rooms 270 and 280.
 
 ### Staying for midnight?
 
-Check [Friday’s service hours](https://www.purdue.edu/operations/campus-mobility/home/campus-transit/west-lafayette/) before you book. On-demand service at Physics and the CoRec ends at midnight on the regular weekday schedule, right when [Checkpoints](/hack-night/checkpoints/) starts. Arrange another way back if you’re staying for demos.
+Check [Friday’s service hours](https://www.purdue.edu/operations/campus-mobility/home/campus-transit/west-lafayette/) before you book. [Checkpoints](/hack-night/checkpoints/) starts at midnight, just as the shuttle service ends. Plan another way home if you’re staying for demos.
