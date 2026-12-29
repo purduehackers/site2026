@@ -17,10 +17,16 @@ export function renderTopic(markdown: string, published: ReadonlySet<string>) {
         if (element.tagName === 'img')
           throw new Error('Use a dedicated guide illustration');
         if (element.tagName === 'a') {
-          element.properties.href = resolveLink(
+          const destination = resolveLink(
             String(element.properties.href),
             published
           );
+          if (destination.inline === false) {
+            element.tagName = 'span';
+            element.properties = {};
+          } else {
+            element.properties.href = destination.href;
+          }
         }
       });
     })

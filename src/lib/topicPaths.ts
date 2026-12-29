@@ -13,36 +13,84 @@ interface Topic {
   };
 }
 
-// Inline links should keep working even when their companion article is
-// still in review. These are existing destinations for the same tasks.
-const destinations = new Map([
+interface Destination {
+  href: string;
+  label?: string;
+  inline?: boolean;
+}
+
+// Guides can ship in any order. Name the destination readers can visit today.
+// Omit an inline link when the service can't stand in for a specific exercise.
+const destinations = new Map<string, Destination>([
   [
     '/hack-night/first-visit/',
-    'https://events.purduehackers.com/events/hack-night',
+    {
+      href: 'https://events.purduehackers.com/events/hack-night',
+      label: 'Find the next Hack Night',
+    },
   ],
-  ['/hack-night/checkpoints/', 'https://checkpoints.purduehackers.com/'],
-  ['/hack-night/badge-design/', 'https://badges.purduehackers.com/viewer'],
-  ['/hack-night/passports/', 'https://passports.purduehackers.com/'],
-  ['/hardware/soldering/', 'https://makerspace.purduehackers.com/'],
+  [
+    '/hack-night/checkpoints/',
+    {
+      href: 'https://checkpoints.purduehackers.com/',
+      label: 'Open the Checkpoints queue',
+    },
+  ],
+  [
+    '/hack-night/badge-design/',
+    {
+      href: 'https://github.com/purduehackers/badge-designs',
+      label: 'Browse badge and stamp artwork',
+    },
+  ],
+  ['/hack-night/passports/', { href: 'https://passports.purduehackers.com/' }],
+  [
+    '/hardware/soldering/',
+    {
+      href: 'https://makerspace.purduehackers.com/',
+      label: 'Visit the makerspace',
+    },
+  ],
   [
     '/hardware/3d-printed-enclosures/',
-    'https://print.purduehackers.com/submit',
+    {
+      href: 'https://print.purduehackers.com/submit',
+      label: 'Sign in to submit a print',
+      inline: false,
+    },
   ],
-  ['/projects/teammates/', 'https://discord.gg/5paFjKzdPE'],
-  ['/projects/funding/', 'https://grants.purduehackers.com/'],
-  ['/projects/share-your-work/', 'https://ships.purduehackers.com/'],
-  ['/founders/feedback/', '/purdue-founders/'],
+  [
+    '/projects/teammates/',
+    {
+      href: 'https://discord.gg/5paFjKzdPE',
+      label: 'Meet teammates on Discord',
+    },
+  ],
+  ['/projects/funding/', { href: 'https://grants.purduehackers.com/' }],
+  ['/projects/share-your-work/', { href: 'https://ships.purduehackers.com/' }],
+  [
+    '/founders/feedback/',
+    {
+      href: '/purdue-founders/',
+      label: 'Meet other founders at Purdue',
+      inline: false,
+    },
+  ],
 ]);
 
-export function resolveLink(url: string, published: ReadonlySet<string>) {
+export function resolveLink(
+  url: string,
+  published: ReadonlySet<string>
+): Destination {
+  const page = url.split('#', 1)[0];
   if (
     /^https:\/\/[^/]/.test(url) ||
     /^#[a-z][\w-]*$/.test(url) ||
     url === '/purdue-founders/' ||
-    published.has(url)
+    published.has(page)
   )
-    return url;
-  const fallback = destinations.get(url);
+    return { href: url };
+  const fallback = destinations.get(page);
   if (!fallback) throw new Error('Unknown topic link ' + url);
   return fallback;
 }
