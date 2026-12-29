@@ -5,15 +5,15 @@ description: 'Meet Purdue students who build software, hardware and art. See wha
 heading:
   - 'Find a'
   - 'teammate'
-lead: 'The fastest way to meet someone who wants to work on your project is to let them try it. Bring it to Hack Night on Friday at 8pm in BHEE 270/280.'
+lead: 'Come to Hack Night on Fridays during the semester at 8pm in BHEE 270/280. Show someone at your table what you’re making and invite them to build one piece with you.'
 action:
-  label: 'See what people are building'
-  href: 'https://ships.purduehackers.com/'
+  label: 'See an example invitation'
+  href: '#pitch'
 photo: '../../../assets/topics/art/projects/teammates.webp'
 alt: 'A mechanical pencil beside a keycap marked with a pixel pencil, lifted off its yellow switch.'
 jump: 'How to ask someone to join you'
 section: 'Invite them'
-summary: 'Tell us what you’re making, which part you want help with and when you want to meet. Here’s how we’d ask in #introductions on the Purdue Hackers Discord.'
+summary: 'Before Friday, post in #introductions on the Purdue Hackers Discord. Tell us what you’ll bring and what you’d like to make together.'
 inset: 'pitch'
 next:
   - label: 'Plan your first meeting'
@@ -22,14 +22,16 @@ next:
     href: '/hack-night/first-visit/'
 ---
 
-### Find someone who likes the same things
+### Start with something they made
 
-Browse [Ships](https://ships.purduehackers.com/). When you see something you’d love to make, ask the person who built it how they did it. Tell them what you’re trying and invite them to sit with you on Friday.
+Browse [Ships](https://ships.purduehackers.com/) for a game you’d like to play. Try it. If you keep missing the same jump, ask the person who made it how they picked the distance between platforms. Tell them about your own game.
 
-### Pick a piece you can finish together
+### Pull up a chair
 
-Take a table at [Hack Night](/hack-night/first-visit/) and decide what you want to have working by midnight. One of you can draw the first screen while the other makes it respond to a keypress. Ask someone at the next table to [test your prototype](/founders/feedback/) while there’s still time to change it.
+Coming to [Hack Night](/hack-night/first-visit/) alone? Sit next to someone, ask what they’re making and offer them a turn at your one-key game. If all you have is a sketch, put it between you. Ask if they’d like to draw a first level with you on the back of the page.
 
-### Come back next week
+### Make plans for a second round
 
-Show it at [Checkpoints](/hack-night/checkpoints/) and pick the next thing you want to try together. If what you’re building is a company, come [meet other Purdue founders](/purdue-founders/).
+Once you’ve built the level, ask someone at the next table for [feedback on the prototype](/founders/feedback/). Show us the jump at [Checkpoints](/hack-night/checkpoints/) at midnight. If you both want to make another level, swap Discord handles and pick a time before you leave.
+
+Working on a startup? Come [meet other Purdue founders](/purdue-founders/).
