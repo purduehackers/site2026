@@ -5,7 +5,7 @@ description: 'Turn 8pm at Purdue into Lightning Time with a little division. Wor
 heading:
   - 'Convert to'
   - 'Lightning Time'
-lead: 'Hack Night starts at 8pm in West Lafayette. In Lightning Time, that’s d~5~5|5. To get the first digit, count the full 90-minute blocks since midnight.'
+lead: 'Count the full 90-minute blocks since midnight, then multiply the leftover fraction by 16 for each new digit. At 8pm, when Hack Night starts, you get d~5~5|5.'
 action:
   label: 'Try our time converter'
   href: 'https://blog.purduehackers.com/posts/lightning-time#colors'
@@ -34,4 +34,4 @@ Multiply the leftover third by 16 again. That gives you five sparks and a third 
 
 ### Check the last second
 
-Scroll past the color samples to the [Purdue Hackers converters](https://blog.purduehackers.com/posts/lightning-time#colors). Enter 8pm in the first one, then copy `d~5~5|5` into the second. It shows 7:59:59pm. That’s when the charge starts, a fraction of a second before [Hack Night](/hack-night/first-visit/).
+Scroll past the color samples to [our converters](https://blog.purduehackers.com/posts/lightning-time#colors). Enter 8:00:00 PM in **Convert to Lightning Time**, then paste `d~5~5|5` into **Convert from Lightning Time**. You’ll see 7:59:59 PM. Those four digits mark the start of a charge about 0.44 seconds before [Hack Night](/hack-night/first-visit/).
