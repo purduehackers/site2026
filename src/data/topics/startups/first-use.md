@@ -1,19 +1,19 @@
 ---
-question: 'How do I design onboarding for the first users of my app at Purdue?'
+question: 'What should people be able to do the first time they open my app?'
 title: 'Design your app’s first use | Purdue Hackers'
 description: 'Build onboarding around one useful result. See how two roommates at Purdue can combine their grocery lists before creating an account.'
 heading:
   - 'First time'
   - 'in your app'
-lead: 'Open your app on a phone that’s never run it. Count the screens between you and the first thing you came to do. Which ones could you save for later?'
+lead: 'Let people finish one useful task before you ask them to sign up. For a grocery app, put two boxes and a “Combine lists” button on the first screen.'
 action:
-  label: 'Try a five-minute test'
+  label: 'Run a five-minute test'
   href: '/founders/feedback/'
 photo: '../../../assets/topics/art/startups/first-use.webp'
 alt: 'Five limes, one cut open, in a wire grocery basket.'
 jump: 'Design the first screen'
 section: 'Five limes'
-summary: 'Two Purdue roommates are heading out for groceries. Each has a list in their notes app. Your app can add up the quantities when they both need the same thing. Let them do that as soon as they open it.'
+summary: 'Each roommate has a grocery list saved in their notes app. Before they head to the store, they want to know how many limes to buy.'
 inset:
   label: 'Try these two lists'
   text: 'Paste “3 limes, 1 avocado” in the first box and “2 limes, 1 onion” in the second. Tap “Combine lists.” You should see 5 limes, 1 avocado and 1 onion.'
@@ -26,12 +26,12 @@ next:
 
 ### Start with the clipboard
 
-Put the two empty boxes on the first screen. Show a short example below each one. If someone pastes a list with one item per line, keep those line breaks so they can check what went in.
+Paste the first list. Switch back to your notes to copy the second. The first list should still be there when you come back. Try it again with one item per line.
 
-### Let them fix a mistake
+### Let them change the total
 
-Make the total editable. If the roommates already have a lime at home, they can change five to four and head to the store. Keep the list handy when they switch apps to read a text.
+There’s a lime in the fridge. Let the roommates change five to four right on the combined list without editing either of the originals.
 
-### When do they need an account?
+### Keep the four limes
 
-If your app needs an account to sync edits between phones, explain that when someone taps “Share with my roommate.” At [Hack Night](/hack-night/first-visit/), walk through signup yourself. Are those four limes still there?
+If you need an account to sync edits between phones, explain why when someone taps “Share with my roommate.” At [Hack Night](/hack-night/first-visit/), try sharing with someone at your table. After signup, you should both see four limes.
