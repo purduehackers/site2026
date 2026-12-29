@@ -5,7 +5,7 @@ description: 'Turn a confusing instruction into a worked example. Try a document
 heading:
   - 'Fix the'
   - 'docs'
-lead: 'Write down the question that made you stop and look something up. Once you’ve found the answer, put a short example right where the next person will have that question.'
+lead: 'Add a short example where you had to stop and look something up. In our webring guide, you can show which setting to change when a screenshot catches a loading spinner.'
 action:
   label: 'Read the webring guide'
   href: 'https://github.com/purduehackers/webring/blob/master/docs/Configuration.md'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/open-source/fix-the-docs.webp'
 alt: 'A sharpened pencil points to a timing diagram beside a stopwatch drawing in a spiral notebook.'
 jump: 'How to check your example'
 section: 'Two timers'
-summary: 'The Purdue Hackers webring shows previews of people’s websites. Its guide lists two settings for time. Which one would you change if a preview catches a page halfway through loading?'
+summary: 'The Purdue Hackers webring shows previews of people’s websites. One timer runs before the server takes the picture. The other tells it how long to keep that picture.'
 inset:
   label: 'Suggested wording'
-  text: 'If your screenshot catches a loading spinner, try a longer settle-delay. To change how long the webring keeps that screenshot, adjust cache-duration.'
+  text: 'If the preview shows a loading spinner, try a longer settle-delay. To change how long the webring keeps a screenshot before refreshing it, adjust cache-duration.'
 next:
   - label: 'Write an example readers can check'
     href: '/publishing/technical-tutorial/'
@@ -24,14 +24,14 @@ next:
     href: '/open-source/small-pull-request/'
 ---
 
-### Find the decision a reader has to make
+### Follow both timers
 
-Look for the screenshots table in the [configuration guide](https://github.com/purduehackers/webring/blob/master/docs/Configuration.md). Read both definitions and write down what happens first. The server waits for the page to settle, takes a picture, then saves it for later.
+Find `[screenshots]` in the [configuration guide](https://github.com/purduehackers/webring/blob/master/docs/Configuration.md). With the example settings, the server waits one second after the page loads, takes a picture and keeps it for an hour and 15 minutes.
 
 ### Check the names against the project
 
-Compare the spelling in the guide’s example with the settings in [the server code](https://github.com/purduehackers/webring/blob/master/src/config.rs). Search for `settle-delay` to see an example the project uses in a test. Keep the same spelling so a reader can copy it.
+Search [the server code](https://github.com/purduehackers/webring/blob/master/src/config.rs) for `settle-delay`. A test uses `settle-delay = "250ms"`. Keep the hyphen in your example so someone can copy the setting into their file.
 
 ### Read your edit in place
 
-Open the guide on GitHub, click the pencil and put your example beside the table. Choose Preview. Can you now answer the question about the spinner just by reading that section? Ask a friend which setting they’d change and why. If they pick the wrong one, find the phrase that led them there and try again.
+Sign in to GitHub, open the guide and click the pencil. Choose **Fork this repository** if prompted. Put your example below the table and select **Preview**. Ask a friend which setting they’d change for the spinner. If they pick `cache-duration`, ask which phrase sent them there.
