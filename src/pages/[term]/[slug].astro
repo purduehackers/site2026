@@ -34,7 +34,7 @@ const {
   inset,
 } = page.data;
 const compare = Astro.params.term === 'vs';
-const href = resolveLink(action.href, published);
+const { href, label = action.label } = resolveLink(action.href, published);
 const next = page.data.next.filter(({ href }) => published.has(href));
 if (next.length < 2)
   next.push({ label: 'Explore our guides', href: '/explore/' });
@@ -92,18 +92,13 @@ if (!card)
         <div class="lead">
           <p>{lead}</p>
           <a href={href} class="action">
-            {action.label}
+            {label}
             <span aria-hidden="true">{href.startsWith('#') ? '↓' : '↗'}</span>
           </a>
           {
             place && (
-              <a
-                class="location font-inconsolata"
-                href={GOOGLE_MAPS_URL}
-                aria-label={
-                  'Get directions to Brown Family Hall, BHEE ' + place
-                }
-              >
+              <a class="location font-inconsolata" href={GOOGLE_MAPS_URL}>
+                <span class="sr-only">Directions to Brown Family Hall, </span>
                 BHEE {place} · 465 Northwestern Ave{' '}
                 <span aria-hidden="true">↗</span>
               </a>
