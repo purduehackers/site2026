@@ -1,0 +1,292 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  item: CollectionEntry<'topics'>['data']['inset'];
+}
+const { item } = Astro.props;
+const example = [
+  { name: 'Circuit boards', count: 5, price: 3 },
+  { name: 'Microcontrollers', count: 2, price: 8 },
+  { name: 'Connectors', count: 10, price: 0.4 },
+  { name: 'Shipping', count: 1, price: 8 },
+];
+const total = example.reduce((sum, { count, price }) => sum + count * price, 0);
+const money = (amount: number) => '$' + amount.toFixed(2);
+---
+
+{
+  typeof item !== 'string' && (
+    <figure class="sample" id="example">
+      <figcaption>{item.label}</figcaption>
+      <p>{item.text}</p>
+    </figure>
+  )
+}
+{
+  item === 'artwork' && (
+    <div class="pair" id="artwork">
+      {['badge', 'stamp'].map((label) => (
+        <a href={'/examples/practice-' + label + '.svg'} download>
+          <img
+            alt={
+              'Bolt-shaped ' +
+              label +
+              ' artwork inside a red octagonal cut line.'
+            }
+            src={'/examples/practice-' + label + '.svg'}
+            width="256"
+            height="256"
+            loading="lazy"
+          />
+          <span>
+            {label}.svg <span aria-hidden="true">↓</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  )
+}
+{
+  item === 'budget' && (
+    <div class="budget" id="budget">
+      <table>
+        <caption class="sr-only">
+          Example two-prototype project budget in US dollars
+        </caption>
+        <thead>
+          <tr>
+            <>
+              <th scope="col">Part</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Each</th>
+              <th scope="col">Cost</th>
+            </>
+          </tr>
+        </thead>
+        <tbody>
+          {example.map(({ name, count, price }) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{count}</td>
+              <td>{money(price)}</td>
+              <td>{money(price * count)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <>
+              <th scope="row" colspan="3">
+                Example total
+              </th>
+              <td>{money(total)}</td>
+            </>
+          </tr>
+        </tfoot>
+      </table>
+      <a href="/examples/project-budget.csv" download>
+        Download the budget <span class="unit">CSV</span>{' '}
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  )
+}
+{
+  item === 'fit' && (
+    <figure id="fit">
+      <svg
+        viewBox="0 0 430 203"
+        role="img"
+        aria-label="A 32 by 20 millimeter test wall with a centered opening measuring 14 millimeters wide by 8 high."
+      >
+        <defs>
+          <pattern
+            id="dots"
+            viewBox="0 0 4 4"
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="1.8" height="1.8" fill="#8b8a83" />
+          </pattern>
+        </defs>
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M48 24h256v160H48z M120 72h112v64H120z"
+            fill-rule="evenodd"
+            fill="url(#dots)"
+          />
+          <path d="m48 24 14-10h256l-14 10m0 160 14-10V14M120 72v64l14-10V72m0 54h98" />
+        </g>
+        <g fill="var(--yellow)" stroke="var(--yellow)">
+          <path d="M120 72h112v64H120z" stroke-width="2" fill="none" />
+          <path
+            d="M120 61V39m112 22V39M120 48h24m88 0h-24M246 72h101m-101 64h101m-10-64v64"
+            fill="none"
+          />
+          <path d="m120 48 7 -3v6zm112 0-7-3v6zm105 24-3 7h6zm0 64-3-7h6z" />
+        </g>
+        <g fill="var(--yellow)" text-anchor="middle" font-size="18">
+          <text
+            x="176"
+            y="54"
+            stroke="black"
+            stroke-width="5"
+            paint-order="stroke"
+          >
+            14 mm
+          </text>
+          <text x="373" y="110">
+            8 mm
+          </text>
+        </g>
+      </svg>
+      <figcaption>
+        <span>32 × 20 × 2 mm</span>
+        <a href="/examples/cable-fit.stl" download>
+          Print test STL <span aria-hidden="true">↓</span>
+        </a>
+        <a href="/examples/cable-fit.dxf" download>
+          Edit DXF <span aria-hidden="true">↓</span>
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+{
+  item === 'test' && (
+    <figure class="sample" id="test">
+      <blockquote>
+        “Three of you need a room near the Engineering Fountain at 4pm today.
+        Show me which one you’d pick.”
+      </blockquote>
+      <figcaption>Example user test</figcaption>
+    </figure>
+  )
+}
+{
+  item === 'pitch' && (
+    <figure class="sample" id="pitch">
+      <blockquote>
+        “I’m making a little game you play with one key. Anyone want to draw the
+        first level with me at Hack Night this Friday? I’ll bring a playable
+        version.”
+      </blockquote>
+      <figcaption>
+        <a href="https://discord.gg/5paFjKzdPE">
+          Write your introduction <span aria-hidden="true">↗</span>
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+<style>
+  .budget,
+  figure,
+  .pair {
+    position: relative;
+    margin-top: 1.5em;
+    scroll-margin-top: 2.4rem;
+  }
+  .sample figcaption:first-child {
+    color: var(--yellow);
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1.24;
+    margin: 0 0 0.55em;
+  }
+  .sample p {
+    font-size: 1.09em;
+    line-height: 1.36;
+    white-space: pre-line;
+  }
+  .pair,
+  .budget,
+  #fit,
+  figcaption {
+    font-family: var(--font-inconsolata), monospace;
+  }
+  .pair {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding-inline: 2%;
+  }
+  .pair a {
+    width: 43%;
+  }
+  .pair img {
+    background: white;
+    margin-bottom: 0.4em;
+    width: 100%;
+    height: auto;
+    clip-path: polygon(
+      3% 15%,
+      15% 3%,
+      85% 3%,
+      97% 15%,
+      97% 85%,
+      85% 97%,
+      15% 97%,
+      3% 85%
+    );
+  }
+  table {
+    width: 100%;
+    font-size: clamp(0.85rem, 1.4vw, 1em);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    margin-bottom: 1em;
+  }
+  th,
+  td {
+    padding-block: 0.55em;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  td {
+    padding-left: 0.6em;
+  }
+  tr {
+    border-bottom: 1px solid #444;
+  }
+  tfoot,
+  .unit {
+    color: var(--yellow);
+  }
+  .unit {
+    font-size: 0.78em;
+  }
+  #fit svg {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5em 1em;
+    font-size: 0.93em;
+    margin-top: 1em;
+  }
+  #fit figcaption > span {
+    color: #c6c4ba;
+    margin-right: auto;
+  }
+  .sample {
+    background: var(--rule) top left / 100% 2px no-repeat;
+    padding-top: 1.35em;
+  }
+  blockquote {
+    color: var(--yellow);
+    font-size: 1.32em;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+</style>

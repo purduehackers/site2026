@@ -1,0 +1,479 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import NightLayout from '../../layouts/NightLayout.astro';
+import Inset from '../../components/topics/Inset.astro';
+import { GOOGLE_MAPS_URL } from '../../lib/seo';
+import { renderTopic, typeSize } from '../../lib/topicContent';
+import { resolveLink, topicPaths } from '../../lib/topicPaths';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return topicPaths(await getCollection('topics'));
+}
+
+interface Props {
+  page: CollectionEntry<'topics'>;
+  published: ReadonlySet<string>;
+}
+
+const { page, published } = Astro.props;
+const body = renderTopic(page.body ?? '', published);
+const {
+  title,
+  description,
+  heading,
+  lead,
+  action,
+  photo,
+  alt,
+  place,
+  jump,
+  section,
+  summary,
+  inset,
+} = page.data;
+const compare = Astro.params.term === 'vs';
+const { href, label = action.label } = resolveLink(action.href, published);
+const next = page.data.next.filter(({ href }) => published.has(href));
+if (next.length < 2)
+  next.push({ label: 'Explore our guides', href: '/explore/' });
+const cards = import.meta.glob<ImageMetadata>(
+  '../../assets/topics/cards/*/*.webp',
+  {
+    eager: true,
+    import: 'default',
+  }
+);
+const card = cards['../../assets/topics/cards/' + page.id + '.webp'];
+if (!card)
+  throw new Error(
+    'Run bun run topics:cards to generate the preview for ' + page.id
+  );
+---
+
+<NightLayout
+  title={title}
+  description={description}
+  image={card}
+  related={next.map(({ href }) => href)}
+  imageAlt={heading.join(' ') + '. ' + alt}
+>
+  <main id="main" class="topic font-polysans">
+    <article>
+      <div
+        class="hero"
+        style={{
+          '--size': typeSize(heading, 40, 9.2),
+          '--compact': typeSize(heading, 89, 14.2),
+        }}
+      >
+        <h1 class="font-pixel-hackers">
+          {heading[0]}<br />
+          {
+            compare ? (
+              <>
+                <span>vs.</span> {heading[1].replace(/^vs\. /i, '')}
+              </>
+            ) : (
+              heading[1]
+            )
+          }
+        </h1>
+        <div class="scene">
+          <img
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={alt}
+            fetchpriority="high"
+          />
+        </div>
+        <div class="lead">
+          <p>{lead}</p>
+          <a href={href} class="action">
+            {label}
+            <span aria-hidden="true">{href.startsWith('#') ? '↓' : '↗'}</span>
+          </a>
+          {
+            place && (
+              <a class="location font-inconsolata" href={GOOGLE_MAPS_URL}>
+                <span class="sr-only">Directions to Brown Family Hall, </span>
+                BHEE {place} · 465 Northwestern Ave{' '}
+                <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+      <a href="#details" class="jump font-inconsolata"
+        ><span aria-hidden="true">↓</span>{jump}</a
+      >
+      <section id="details" aria-labelledby="topic-section">
+        <div class="feature">
+          <h2
+            id="topic-section"
+            style={{
+              '--title': typeSize([section], 38, 4.65),
+              '--small-title': typeSize([section], 88, 10.4),
+            }}
+            class="font-pixel-hackers"
+          >
+            {section}
+          </h2>
+          <p>{summary}</p>
+          <Inset item={inset} />
+        </div>
+        <div
+          class="copy"
+          id={body.includes('<pre>') ? 'code' : undefined}
+          set:html={body}
+        />
+      </section>
+    </article>
+    <nav aria-label="Related pages" class="next font-inconsolata">
+      {
+        next.map(({ label, href }) => (
+          <a href={href}>
+            {label} <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </nav>
+  </main>
+</NightLayout>
+
+<script>
+  for (const code of document.querySelectorAll<HTMLElement>(
+    '.copy pre > code'
+  )) {
+    const pre = code.parentElement!;
+    const tools = document.createElement('div');
+    tools.className = 'code-tools font-inconsolata';
+    const language = Array.from(code.classList)
+      .find((c) => c.startsWith('language-'))
+      ?.slice(9);
+    const label = document.createElement('span');
+    label.textContent = language ?? 'Example';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Copy';
+    copy.setAttribute('aria-live', 'polite');
+    let reset: ReturnType<typeof setTimeout>;
+    copy.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        copy.textContent = 'Copied';
+      } catch {
+        // Sandboxed previews can block clipboard writes.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copy.textContent = /Mac|iPhone|iPad/.test(navigator.platform)
+          ? 'Press ⌘C'
+          : 'Press Ctrl+C';
+      }
+      reset = setTimeout(() => {
+        copy.textContent = 'Copy';
+      }, 2800);
+    });
+    tools.append(label, copy);
+    pre.before(tools);
+    pre.tabIndex = 0;
+  }
+</script>
+
+<style>
+  .topic {
+    --ink: var(--color-bg);
+    --yellow: var(--color-secondary);
+    --rule: repeating-linear-gradient(
+      90deg,
+      #595851 0 2px,
+      transparent 2px 6px
+    );
+    overflow-wrap: anywhere;
+  }
+  .hero {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: calc(100svh - 3rem);
+    padding: clamp(6.6rem, 14svh, 10rem) 5vw clamp(1.65rem, 5svh, 4rem);
+  }
+  h1,
+  .lead {
+    position: relative;
+  }
+  h1 {
+    font-size: min(var(--size), 15svh);
+    line-height: 0.88;
+    font-weight: 400;
+    margin-left: -0.024em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    width: fit-content;
+    text-shadow: 0 0 0.28em #0009;
+  }
+  h1 span {
+    color: var(--yellow);
+  }
+  .scene {
+    position: absolute;
+    inset: 5% 0 0 auto;
+    width: 55vw;
+    z-index: -1;
+  }
+  .scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .location {
+    display: block;
+    width: fit-content;
+    font-size: 0.88em;
+    margin-top: 0.52em;
+  }
+  .location:hover {
+    color: var(--yellow);
+  }
+  .lead {
+    width: min(33vw, 20em);
+    margin-top: 3em;
+    align-self: end;
+    font-size: clamp(1.04rem, 1.49vw, 1.55rem);
+    line-height: 1.32;
+    text-wrap: pretty;
+  }
+  .action {
+    display: inline-block;
+    margin-top: 1.12em;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+    color: var(--yellow);
+  }
+  .action:hover {
+    color: var(--ink);
+  }
+  .jump {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin-inline: 5vw;
+    min-height: 3rem;
+    font-size: clamp(0.9rem, 1.08vw, 1.15rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .jump::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    margin-left: 0.5em;
+    background: var(--rule);
+  }
+  .jump span,
+  .next span {
+    color: var(--yellow);
+    font: 400 1.26em/1 var(--font-polysans);
+  }
+  #details,
+  .next {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7.4vw, 9.5rem);
+    align-items: start;
+    width: min(90vw, 88rem);
+    margin-inline: auto;
+  }
+  #details {
+    padding-block: clamp(3rem, 7vw, 8rem) clamp(3.5rem, 6.4vw, 7rem);
+    font-size: clamp(1.1rem, 1.46vw, 1.42rem);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  h2 {
+    font-size: min(var(--title), 4.68rem);
+    text-transform: uppercase;
+    line-height: 0.96;
+    text-wrap: balance;
+    margin: 0 0 0.45em -0.02em;
+  }
+  .copy :global(code) {
+    font:
+      600 0.98em var(--font-inconsolata),
+      monospace;
+    color: var(--color-secondary);
+    overflow-wrap: anywhere;
+  }
+  .copy {
+    min-width: 0;
+    scroll-margin-top: 2rem;
+  }
+  .copy :global(.code-tools) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    padding-left: 1rem;
+    background: #1c1c19;
+    color: #cfcec2;
+    text-transform: uppercase;
+  }
+  .copy :global(.code-tools button) {
+    min-height: 2.7rem;
+    padding: 0 1rem;
+    cursor: pointer;
+    color: var(--yellow);
+  }
+  .copy :global(.code-tools button:hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+  .copy :global(pre) {
+    color: #f9f8f2;
+    background: #111110;
+    overflow-x: auto;
+    font-size: clamp(0.98rem, 1.19vw, 1.16rem);
+    line-height: 1.48;
+    padding: 0.95rem 1rem;
+    margin-block: 1rem;
+    tab-size: 2;
+    white-space: pre;
+  }
+  .copy :global(.code-tools + pre) {
+    margin-top: 0;
+  }
+  .copy :global(pre code) {
+    font-weight: 400;
+    color: inherit;
+    overflow-wrap: normal;
+  }
+  .feature :global(#example) {
+    scroll-margin-top: 2rem;
+  }
+  .copy :global(h3) {
+    font-size: 1.36em;
+    font-weight: 600;
+    line-height: 1.17;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin-bottom: 0.4em;
+    scroll-margin-top: 2rem;
+  }
+  .copy :global(* + h3) {
+    margin-top: 1.55em;
+  }
+  #details :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.17em;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 1.4px;
+  }
+  #details :global(a:hover),
+  .jump:hover,
+  .next a:hover {
+    color: var(--yellow);
+  }
+  .next {
+    padding-block: 1.6rem max(2.5rem, 4vw);
+    background: var(--rule) left top / 100% 2px no-repeat;
+    font-size: clamp(1rem, 1.33vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .next a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    min-height: 2.8rem;
+  }
+
+  @media (max-width: 560px), (max-aspect-ratio: 1/1) {
+    .hero {
+      grid-template-rows: auto minmax(min(72vw, 45svh), 1fr) auto;
+      padding-block: max(5.6rem, 10svh) max(1.5rem, 4svh);
+    }
+    h1 {
+      font-size: min(var(--compact), 12svh);
+    }
+    .scene {
+      position: relative;
+      width: auto;
+      inset: auto;
+      margin: 0 -4vw;
+    }
+    .scene img {
+      position: absolute;
+      inset: 0;
+    }
+    .lead {
+      width: min(100%, 31em);
+      margin-top: 0;
+      font-size: clamp(1.08rem, 2.9vw, 1.4rem);
+    }
+    .action {
+      margin-top: 0.9em;
+    }
+  }
+  @media (max-width: 820px), (max-aspect-ratio: 1/1) {
+    #details,
+    .next {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(90vw, 35rem);
+    }
+    #details {
+      gap: 2.6rem;
+      padding-block: 2.6rem 3.4rem;
+    }
+    .next {
+      gap: 0.7rem;
+    }
+    h2 {
+      font-size: min(var(--small-title), 3.8rem);
+    }
+    .jump {
+      min-height: 2.75rem;
+    }
+  }
+  @media (max-width: 400px) and (max-height: 680px) {
+    .lead {
+      font-size: 1rem;
+    }
+    .hero {
+      padding-block: 5.35rem 1.15rem;
+    }
+  }
+  @media (min-width: 561px) and (max-height: 660px) and (orientation: landscape) {
+    .hero {
+      padding-block: 5.8rem 1rem;
+    }
+    h1 {
+      font-size: min(var(--size), 11.5svh);
+    }
+    .lead {
+      width: min(44vw, 27rem);
+      font-size: clamp(0.95rem, 1.9vw, 1rem);
+      margin-top: 1em;
+    }
+    .scene {
+      width: 52vw;
+    }
+    .action {
+      margin-top: 0.7em;
+    }
+  }
+</style>

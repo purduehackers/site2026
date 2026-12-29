@@ -1,0 +1,574 @@
+---
+import { getCollection } from 'astro:content';
+import NightLayout from '../layouts/NightLayout.astro';
+import image from '../assets/topics/directory.webp';
+import { guideIndex, supplementalWords } from '../lib/guideSearch';
+
+export const prerender = true;
+
+// Keep the most common starting points up front as guides arrive independently.
+const labels = new Map([
+  ['hack-night', 'Hack Night'],
+  ['projects', 'Projects'],
+  ['makerspace', 'Makerspace'],
+  ['founders', 'Founders'],
+  ['community', 'Community'],
+  ['purdue', 'On campus'],
+  ['teams', 'Teams'],
+  ['grants', 'Project grants'],
+  ['workshops', 'Workshops'],
+  ['demos', 'Demos'],
+  ['badges', 'Badges'],
+  ['passports', 'Passports'],
+  ['show', 'The Show'],
+  ['winter', 'Commit Overflow'],
+  ['lightning-time', 'Lightning Time'],
+  ['3d-printing', '3D printing'],
+  ['cad', 'CAD'],
+  ['hardware', 'Hardware'],
+  ['electronics', 'Electronics'],
+  ['design', 'Design'],
+  ['media', 'Photo and video'],
+  ['publishing', 'Publishing'],
+  ['software', 'Software'],
+  ['web', 'Websites'],
+  ['games', 'Games'],
+  ['creative-coding', 'Creative coding'],
+  ['open-source', 'Open source'],
+  ['tools', 'Our tools'],
+  ['startups', 'Startups'],
+  ['vs', 'Comparisons'],
+]);
+const first = new Set([
+  'founders/cofounder-trial',
+  'hack-night/first-visit',
+  'projects/choose-an-idea',
+  'makerspace/hours',
+  'founders/feedback',
+  'community/join-discord',
+  '3d-printing/submit',
+]);
+const topics = (await getCollection('topics')).sort(
+  (a, b) =>
+    Number(first.has(b.id)) - Number(first.has(a.id)) ||
+    a.id.localeCompare(b.id)
+);
+const byTerm = new Map<string, typeof topics>();
+for (const topic of topics) {
+  const [term] = topic.id.split('/');
+  if (!labels.has(term)) labels.set(term, term.replaceAll('-', ' '));
+  if (!byTerm.has(term)) byTerm.set(term, []);
+  byTerm.get(term)!.push(topic);
+}
+const destinations = new Map([
+  [
+    'hack-night',
+    {
+      name: 'Next Hack Night',
+      href: 'https://events.purduehackers.com/events/hack-night',
+    },
+  ],
+  ['founders', { name: 'Meet a cofounder', href: '/purdue-founders/' }],
+  [
+    'makerspace',
+    {
+      name: 'Staffed hours',
+      href: 'https://makerspace.purduehackers.com/hours',
+    },
+  ],
+  [
+    '3d-printing',
+    { name: 'Submit a print', href: 'https://print.purduehackers.com/submit' },
+  ],
+  [
+    'grants',
+    { name: 'Apply for a µgrant', href: 'https://grants.purduehackers.com/' },
+  ],
+]);
+const groups = Array.from(labels, ([term, label]) => ({
+  term,
+  label,
+  destination: destinations.get(term),
+  items: byTerm.get(term) ?? [],
+})).filter(({ items }) => items.length);
+---
+
+<NightLayout
+  title="Guides for building projects at Purdue | Purdue Hackers"
+  description="Find answers about Hack Night, the Purdue Hackers makerspace and your next project, from meeting teammates to showing what you built."
+  image={image}
+  imageAlt="Purdue Hackers guides"
+>
+  <main id="main" class="font-polysans">
+    <header class="columns">
+      <h1 class="font-pixel-hackers">
+        <span class="font-inconsolata">Purdue Hackers</span> Guides
+      </h1>
+      {
+        topics.length > 1 && (
+          <div role="search" id="guide-search" hidden>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path
+                d="M5 2h10v3h3v10h-3v3H5v-3H2V5h3ZM15 15l7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+            <input
+              type="search"
+              aria-label="Search guides"
+              placeholder="Search guides"
+              aria-controls="guides"
+              autocomplete="off"
+            />
+            <button type="button" class="font-inconsolata" hidden>
+              Clear
+            </button>
+          </div>
+        )
+      }
+    </header>
+
+    {
+      groups.length > 1 && (
+        <details id="topics">
+          <summary class="font-inconsolata">Browse by topic</summary>
+          <nav aria-label="Guide topics">
+            {groups.map(({ term, label }) => (
+              <a href={'#' + term}>{label}</a>
+            ))}
+          </nav>
+        </details>
+      )
+    }
+
+    <div id="guides">
+      <p role="status"></p>
+      {
+        !groups.length && (
+          <section class="columns">
+            <h2 class="font-pixel-hackers">Start here</h2>
+            <ul role="list">
+              <li>
+                <a href="https://events.purduehackers.com/events/hack-night">
+                  When is the next Hack Night?
+                </a>
+              </li>
+              <li>
+                <a href="https://makerspace.purduehackers.com/hours">
+                  When can I use the makerspace in BHEE 280N?
+                </a>
+              </li>
+              <li>
+                <a href="/purdue-founders/">
+                  Where can I meet a cofounder at Purdue?
+                </a>
+              </li>
+              <li>
+                <a href="https://grants.purduehackers.com/">
+                  How do I get a project funded?
+                </a>
+              </li>
+            </ul>
+          </section>
+        )
+      }
+      {
+        groups.map(({ term, label, items, destination }) => (
+          <section
+            class="columns"
+            id={term}
+            aria-labelledby={'heading-' + term}
+            tabindex="-1"
+          >
+            <div class="section-label">
+              <div class="heading">
+                <h2 class="font-pixel-hackers" id={'heading-' + term}>
+                  {label}
+                </h2>
+                {groups.length > 1 && (
+                  <a href="#main" class="font-inconsolata">
+                    <span aria-hidden="true">↑</span> Top
+                  </a>
+                )}
+              </div>
+              {destination && (
+                <a class="service font-inconsolata" href={destination.href}>
+                  {destination.name}{' '}
+                  <span aria-hidden="true">
+                    {destination.href.startsWith('/') ? '→' : '↗'}
+                  </span>
+                </a>
+              )}
+            </div>
+            <ul role="list">
+              {items.map(({ id, data }) => {
+                const title = data.title.replace(/ \| Purdue Hackers$/, '');
+                const index = guideIndex(label, id, data.question, title);
+                return (
+                  <li
+                    data-title={title}
+                    data-extra={supplementalWords(
+                      index,
+                      data.description + ' ' + data.action.label
+                    )}
+                  >
+                    <a href={'/' + id + '/'}>{data.question}</a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <footer class="columns">
+      <p>Have a question?</p>
+      <a href="https://discord.gg/5paFjKzdPE">
+        Ask us on Discord <span aria-hidden="true">↗</span>
+      </a>
+    </footer>
+  </main>
+</NightLayout>
+
+<script>
+  import { guideIndex, guideWords, searchGuides } from '../lib/guideSearch';
+
+  const search = document.querySelector<HTMLElement>('#guide-search');
+  if (search) {
+    const input = search.querySelector('input')!;
+    const clear = search.querySelector('button')!;
+    const status = document.querySelector<HTMLElement>(
+      '#guides [role=status]'
+    )!;
+    const menu = document.querySelector<HTMLDetailsElement>('#topics');
+
+    // Read each question once. Filtering never needs to fetch a page.
+    const sections = document.querySelectorAll<HTMLElement>('#guides section');
+    const groups = Array.from(sections, (section) => {
+      const label = section.querySelector('h2')!.textContent!;
+      const topic = guideWords(label).join(' ');
+      const rows = Array.from(section.querySelectorAll('li'), (row) => ({
+        row,
+        topic,
+        words: guideIndex(
+          label,
+          row.querySelector('a')!.pathname.slice(1, -1),
+          row.textContent!,
+          row.dataset.title!
+        ),
+        extra: row.dataset.extra?.split(' ') ?? [],
+      }));
+      return { section, rows };
+    });
+    const entries = groups.flatMap(({ rows }) => rows);
+
+    function filter() {
+      const matches = searchGuides(entries, input.value);
+      const any = matches.size > 0;
+      for (const { section, rows } of groups) {
+        for (const entry of rows) entry.row.hidden = !matches.has(entry);
+        section.hidden = !rows.some((entry) => matches.has(entry));
+      }
+      clear.hidden = !input.value;
+      status.classList.toggle('sr-only', any);
+      status.textContent = !input.value
+        ? ''
+        : any
+          ? 'Matching guides below.'
+          : 'No matching guides. Try another word.';
+    }
+
+    function reset() {
+      input.value = '';
+      filter();
+    }
+
+    input.addEventListener('input', () => {
+      if (menu) menu.open = false;
+      filter();
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') reset();
+    });
+    clear.addEventListener('click', () => {
+      reset();
+      input.focus();
+    });
+    // Reveal the destination before the browser follows even a repeated hash.
+    menu?.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        reset();
+        menu.open = false;
+      }
+    });
+    function revealTopic() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (input.value && target?.matches('#guides section')) {
+        reset();
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', revealTopic);
+    search.hidden = false;
+    filter();
+    revealTopic();
+  }
+</script>
+
+<style>
+  main {
+    --yellow: var(--color-secondary);
+    --rule: repeating-linear-gradient(
+      90deg,
+      #68665e 0 2px,
+      transparent 2px 6px
+    );
+    width: min(90vw, 82rem);
+    margin-inline: auto;
+    padding-block: clamp(7rem, 10vw, 10rem) 5rem;
+    font-size: clamp(1.08rem, 1.45vw, 1.34rem);
+    line-height: 1.32;
+  }
+  .columns:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr);
+    column-gap: min(6vw, 5.5rem);
+  }
+  header.columns {
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+  }
+  h1,
+  h2 {
+    text-transform: uppercase;
+    margin-left: -0.02em;
+    line-height: 0.96;
+    font-weight: 400;
+  }
+  h1 {
+    font-size: min(7.4vw, 6.7rem);
+    line-height: 0.83;
+  }
+  h1 span,
+  summary,
+  button,
+  .heading a {
+    font-size: clamp(0.94rem, 1.22vw, 1.14rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  h1 span {
+    display: block;
+    margin-bottom: 0.85em;
+    color: var(--yellow);
+    letter-spacing: 0.08em;
+  }
+  #guide-search:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    min-height: 3.5rem;
+    border-bottom: 2px solid #99988f;
+    margin-bottom: 0.12em;
+  }
+  #guide-search:focus-within {
+    border-color: var(--yellow);
+  }
+  svg {
+    color: var(--yellow);
+    flex: none;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding-block: 0.6em;
+    font-size: 1.12em;
+    caret-color: var(--yellow);
+    appearance: none;
+  }
+  input::placeholder,
+  .heading a {
+    color: #bab8af;
+  }
+  input::-webkit-search-cancel-button,
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  button,
+  summary {
+    cursor: pointer;
+    min-height: 2.8rem;
+  }
+  summary,
+  .heading a {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::before {
+    content: '+' / '';
+    font-size: 1.55em;
+    color: var(--yellow);
+  }
+  details[open] summary::before {
+    content: '−' / '';
+  }
+  summary::after {
+    content: '';
+    height: 2px;
+    background: var(--rule);
+    flex: 1;
+    margin-left: 0.6em;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+    gap: 0 1em;
+    padding-block: 1em;
+    font-size: 0.92em;
+  }
+  nav a,
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 2.8rem;
+  }
+  nav a {
+    padding-block: 0.5em;
+  }
+  section,
+  footer,
+  [role='status']:not(:empty):not(.sr-only) {
+    padding-block: clamp(2rem, 4.2vw, 4rem);
+  }
+  section {
+    align-items: start;
+    scroll-margin-top: 1rem;
+  }
+  header + #guides,
+  section + section,
+  footer {
+    background: var(--rule) top left / 100% 2px no-repeat;
+  }
+  .section-label {
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .heading {
+    display: contents;
+  }
+  .heading a {
+    order: 2;
+  }
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-block: 0.5em;
+    font-size: 1em;
+    min-height: 2.75rem;
+  }
+  .service span {
+    color: var(--yellow);
+  }
+  h2 {
+    color: var(--yellow);
+    font-size: min(3.55vw, 3.2rem);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .heading a {
+    margin-top: 0.6em;
+    min-height: 2.8rem;
+    width: fit-content;
+  }
+  .heading span {
+    font: 400 1.24em/1 var(--font-polysans);
+  }
+  li + li {
+    border-top: 1px solid #34332e;
+  }
+  li a {
+    justify-content: space-between;
+    gap: 1.2em;
+    padding-block: 0.82em;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  li a::after {
+    content: '→' / '';
+    color: var(--yellow);
+    font-size: 1.15em;
+  }
+  footer {
+    padding-bottom: 0;
+  }
+  footer a {
+    color: var(--yellow);
+    width: fit-content;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :is(button, summary, a):is(:hover, :focus-visible) {
+    color: var(--yellow);
+  }
+  footer a:is(:hover, :focus-visible) {
+    color: var(--color-bg);
+  }
+
+  @media (max-width: 800px) {
+    main {
+      max-width: 36rem;
+      padding-block: 6.5rem 3rem;
+    }
+    .columns:not([hidden]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    header.columns {
+      gap: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+    h1 {
+      font-size: min(18vw, 6.4rem);
+    }
+    nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .section-label {
+      position: static;
+    }
+    .heading {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5em;
+      margin-bottom: 0.45em;
+    }
+    h2 {
+      font-size: min(8.1vw, 2.8rem);
+    }
+    .heading a {
+      margin: 0;
+      flex: none;
+    }
+    li a {
+      gap: 0.8em;
+    }
+    footer {
+      gap: 0.4em;
+    }
+  }
+</style>
