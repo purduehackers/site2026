@@ -5,18 +5,18 @@ description: 'Find a tutorial or tool in the Purdue Hackers Discord. Search by c
 heading:
   - 'Search our'
   - 'Discord'
-lead: 'Lost the tab with that tutorial? Open Purdue Hackers in Discord, search for a word you remember and filter the results to messages with links.'
+lead: 'In the Purdue Hackers Discord, search for a word you remember and filter for messages with links. If the link came in a separate reply, search for the question instead.'
 action:
-  label: 'Open our Discord'
+  label: 'Open our Discord invite'
   href: 'https://discord.gg/5paFjKzdPE'
 photo: '../../../assets/topics/art/community/discord-search.webp'
 alt: 'Brass dividers span a plotted yellow coastline on a folded chart beside a pocket compass.'
 jump: 'When the link is a reply'
 section: 'One clue'
-summary: 'Start with the oddest word you remember. If you read a conversation about drawing coastlines with a pen plotter, “coastlines” gives you a better shot at finding it than “drawing.”'
+summary: 'Start with the oddest word you remember. In a conversation about drawing coastlines with a pen plotter, “coastlines” gives you a better shot than “drawing.”'
 inset:
   label: 'Try this search'
-  text: 'For a plotter tutorial in #code, search for plotter, select #code as the channel and choose links as the content type.'
+  text: 'Search for coastlines, pick #code as the channel and filter for messages with links. If nothing comes up, try plotter instead.'
 next:
   - label: 'Ask about a bug in Discord'
     href: '/community/technical-questions/'
@@ -30,8 +30,8 @@ Select the [Purdue Hackers server](https://discord.gg/5paFjKzdPE) and use search
 
 ### Narrow it down to a week
 
-If you remember seeing the link around a particular Friday, use the before and after filters to look a few days on either side. On desktop, open More filters. On your phone, tap the search icon to see the date options.
+If you remember seeing the link around a particular Friday, use More filters on desktop to pick a date range. On your phone, tap the search icon and choose Before a date or After a date.
 
 ### Look one message down
 
-Sometimes the entire reply is a URL. Clear the link filter and search for the words in the question that came before it. Select that result to jump into the conversation, then read the next few replies.
+Sometimes the entire reply is a URL. Clear the link filter and search for the words in the question that came before it. Jump to that message and read the next few replies.
