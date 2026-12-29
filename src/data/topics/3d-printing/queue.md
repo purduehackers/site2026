@@ -5,15 +5,15 @@ description: 'Find your part in the live PrintHive queue, read the time estimate
 heading:
   - 'Track'
   - 'your print'
-lead: 'The Purdue Hackers print queue is public. Look for your part under Queued or Printing. The time beside your model in the preview covers one copy on the printer.'
+lead: 'PrintHive estimates printer time for one copy. Your wait also depends on the jobs ahead of you, so check the live queue and look for Completed in your history before pickup.'
 action:
   label: 'See the live queue'
   href: 'https://print.purduehackers.com/'
 photo: '../../../assets/topics/art/3d-printing/queue.webp'
 alt: 'Three matching rover wheels with yellow spokes and deep tread.'
-jump: 'How long will I wait?'
+jump: 'How to read the estimate'
 section: 'Print time'
-summary: 'Count the copies you asked for when you plan a build. Leave room for the jobs ahead of yours and a trip to the shop during staffed hours.'
+summary: 'Look for Print time beside the model when you submit your STL. Even with Copies set to 3, you’ll see an estimate for one wheel on the printer named there.'
 inset:
   label: 'Three wheels'
   text: 'At 42 minutes per wheel, three wheels printed one after another take about 126 minutes. That’s 2 hours and 6 minutes on the machine.'
@@ -30,8 +30,8 @@ Sign in to [Manage prints](https://print.purduehackers.com/manage-prints) and op
 
 ### Read the two lists
 
-**Queued** shows the parts waiting to start in the order they joined. **Printing** shows the jobs in progress. We can run several jobs at once, so two jobs ahead of yours can finish at the same time.
+**Queued** lists jobs waiting to start in the order they joined. **Printing** shows what’s on the machines. We can run several jobs at once, so adding up the times ahead of yours won’t tell you when to leave for the shop.
 
-### Did your part disappear?
+### When a job leaves the queue
 
-Go back to **Manage prints** and choose **History**. Check the status next to your reference number. If it says **Completed**, pick a time to stop by BHEE 280N from our [shop hours](https://makerspace.purduehackers.com/hours).
+Go back to **Manage prints → History**. Look for **Completed** next to your reference number. For pickup in BHEE 280N, check [staffed hours](https://makerspace.purduehackers.com/hours) and [ping us on Discord](https://makerspace.purduehackers.com/#visit) before heading over.
