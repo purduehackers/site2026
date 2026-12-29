@@ -1,19 +1,19 @@
 ---
-question: 'When should two students pair program and when should we split up the code at Purdue Hack Night?'
+question: 'When should we share a keyboard and when should we split up the code?'
 title: 'Pair programming or splitting the code? | Purdue Hackers'
 description: 'Building a scoreboard with a friend at Purdue Hack Night? Pair up to decide what counts as a point, then test the keyboard and display separately.'
 heading:
   - 'One keyboard'
   - 'vs. two'
-lead: 'At Purdue Hack Night, share a keyboard while you’re deciding what one function should pass to the next. Split up once you can each test your half with the same example.'
+lead: 'Share a keyboard until you agree on what one function should pass to the next. Split up once you can each test your half with the same example.'
 action:
-  label: 'Bring a coding partner'
+  label: 'Plan your first Hack Night'
   href: '/hack-night/first-visit/'
 photo: '../../../assets/topics/art/vs/pair-or-split.webp'
 alt: 'A tabletop flip scoreboard reads seven to four above a textured table tennis paddle and ball.'
 jump: 'Can you test each half yet?'
 section: 'One point'
-summary: 'You and a friend are making a browser scoreboard for a game of table tennis. You hold down G for Gold and the score jumps from six to nine. How many points did the keyboard send?'
+summary: 'You and a friend are making a browser scoreboard for table tennis. Hold down G for Gold. If the score jumps from six to nine, stay at one keyboard a little longer.'
 inset:
   label: 'Agree on one call'
   text: 'With Gold at 6 and Black at 4, one press of G should call drawScore(7, 4) once. The first number is always Gold, even when Black scores.'
@@ -26,7 +26,7 @@ next:
 
 ### Stay together for the first point
 
-Log each `keydown` event and the score just before you draw it. Read the log together. If one long press sends several events, skip the ones where [event.repeat](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat) is true. Check that two separate taps still earn two points.
+Start at 6–4. Log each `keydown` event and the score just before you draw it. Read the log together. If one long press sends several events, skip the ones where [event.repeat](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat) is true. Reset to 6–4. Two separate taps should get you to 8–4.
 
 ### Take a laptop each
 
