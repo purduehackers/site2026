@@ -5,7 +5,7 @@ description: 'Match the baud rate on your Arduino Uno R3, print a word you recog
 heading:
   - 'Garbled'
   - 'serial text'
-lead: 'On an Arduino Uno R3, find Serial.begin in your sketch. If the number in parentheses is 9600, open Serial Monitor and choose 9600 baud in the dropdown.'
+lead: 'On an Arduino Uno R3, match the baud rate in Serial Monitor to the number in Serial.begin(). For Serial.begin(9600), choose 9600 baud in the dropdown.'
 action:
   label: 'See the monitor controls'
   href: 'https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor/'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/electronics/serial-monitor.webp'
 alt: 'A serial monitor shows garbled characters followed by two readable lines at 9600 baud.'
 jump: 'What if the baud rates match?'
 section: 'Try a word'
-summary: 'It’s hard to tell if a sensor reading looks right when you’ve never used the sensor before. You know exactly what the word “hello” should look like.'
+summary: 'Print a word you know before you try to interpret a sensor reading. If “hello” comes through clearly, check how the sketch sends the number.'
 inset:
   label: 'One byte'
   text: 'Serial.write(65) sends the byte for the letter A. Serial.print(65) sends two characters, a 6 followed by a 5.'
@@ -26,7 +26,7 @@ next:
 
 ### Give yourself a familiar line
 
-Temporarily replace a repeating print call with `Serial.println("hello")`. Upload the edited sketch. If you can read the word, leave the monitor settings alone and look at the line that sent your original reading.
+Temporarily replace a repeating print call with `Serial.println("hello");` and upload the sketch. You should see `hello` on its own line each time that code runs.
 
 ### Print a number as text
 
@@ -34,4 +34,4 @@ If you used [Serial.write](https://docs.arduino.cc/language-reference/en/functio
 
 ### Still getting symbols?
 
-Check the board and port selected in this sketch’s window. The [baud rate setting](https://docs.arduino.cc/language-reference/en/functions/communication/serial/begin/) works differently on boards like the Leonardo, where USB Serial ignores it. Bring the sketch to [Hack Night](/hack-night/first-visit/) at Purdue. Show us the first line that comes out wrong and the code that printed it.
+Check the board and port selected in this sketch’s window. The [baud rate setting](https://docs.arduino.cc/language-reference/en/functions/communication/serial/begin/) works differently on boards like the Leonardo, where USB Serial ignores it. If you bring the sketch to [Hack Night](/hack-night/first-visit/), show us the first line that comes out wrong and the code that printed it.
