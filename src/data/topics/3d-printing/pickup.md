@@ -5,7 +5,7 @@ description: 'Check that each part is complete in PrintHive, find a staffed pick
 heading:
   - 'Pick up'
   - 'your print'
-lead: 'When PrintHive marks your part Completed, come to the Purdue Hackers makerspace in BHEE 280N. We’re on the second floor of Brown Family Hall. Check staffed hours before you leave.'
+lead: 'When PrintHive marks your part Completed, pick it up at the Purdue Hackers makerspace in BHEE 280N, Brown Family Hall. Check staffed hours and ping us on Discord before heading over.'
 action:
   label: 'Check staffed hours'
   href: 'https://makerspace.purduehackers.com/hours'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/3d-printing/pickup.webp'
 alt: 'A fluted lampshade, a pedestal base and two hinge knobs.'
 jump: 'What to check before you leave'
 section: 'All there?'
-summary: 'For a project with several files, check each one. A completion email can cover just one part. If you want to take everything home in one trip, wait until all the pieces are ready.'
+summary: 'The pickup email for your lampshade covers that print. The base has its own status. Check each file in PrintHive if you’d like to bring the whole lamp home in one trip.'
 inset:
   label: 'Packing list'
   text: 'For a little desk lamp, look for the base, the shade and two hinge knobs. Three files in PrintHive can mean four pieces in your bag.'
@@ -30,7 +30,7 @@ Open **History** in [Manage prints](https://print.purduehackers.com/manage-print
 
 ### Find the room
 
-Follow the [first visit instructions](https://makerspace.purduehackers.com/#visit) to reach us on Discord before you leave. Look for BHEE on the campus map at 465 Northwestern Avenue in West Lafayette. Head to the second floor and find the door marked 280N.
+Pick a shift on [this week’s schedule](https://makerspace.purduehackers.com/hours). If it’s empty, ask us about the next opening. Follow the [first visit instructions](https://makerspace.purduehackers.com/#visit) to ping us on Discord before you leave. Look for BHEE at 465 Northwestern Avenue in West Lafayette. Head to the second floor and find 280N.
 
 ### Match the pieces
 
