@@ -1,19 +1,19 @@
 ---
-question: 'How do I compare two quotes for the same part for my Purdue project?'
+question: 'How do I compare two quotes for the same part?'
 title: 'Compare parts quotes with shipping | Purdue Hackers'
 description: 'Price six switches from two suppliers for a Purdue project. See how minimum orders and shipping change which quote costs less for the same build.'
 heading:
   - 'Compare'
   - 'two quotes'
-lead: 'Put the same part in both carts and enter the quantity your build needs. Compare what each supplier would charge to get the parts to you at Purdue.'
+lead: 'Compare cart totals after minimum orders and shipping. In our example, ordering six arcade switches at $1.75 each costs $4.50 less than buying ten at $1.20 each.'
 action:
-  label: 'See the µgrants program'
-  href: 'https://grants.purduehackers.com/'
+  label: 'Compare the two quotes'
+  href: '#example'
 photo: '../../../assets/topics/art/grants/compare-suppliers.webp'
 alt: 'Six yellow arcade buttons mounted in a dark control panel, with four extra switches below showing their metal terminals.'
 jump: 'Compare two orders for six switches'
 section: 'Six switches'
-summary: 'You’re building a six-button arcade controller. In this example, both suppliers sell the same switch. One lists it at $1.20 and the other at $1.75. We’ll compare both orders before tax.'
+summary: 'Both suppliers sell the same switch for a six-button arcade controller. Here’s what you’d pay to get each order to Purdue, before tax.'
 inset:
   label: 'Two sample quotes'
   text: 'Supplier A has a ten-switch minimum. Ten at $1.20 plus $6 shipping comes to $18. Supplier B sells singles. Six at $1.75 plus $3 shipping comes to $13.50.'
@@ -34,4 +34,4 @@ You’ll install six switches. The first cart includes four extras, so multiplyi
 
 ### Compare arrival dates
 
-The second quote is $4.50 lower. Would both orders arrive in time to put the controller together at [Hack Night](/hack-night/first-visit/)? Save the delivery estimate beside each total so you can explain which quote you used in your [µgrant budget](/projects/funding/).
+Check whether both orders will get here in time to build the controller at [Hack Night](/hack-night/first-visit/). If you need faster shipping, update that price and check the total with tax before you put it in your [µgrant budget](/projects/funding/).
