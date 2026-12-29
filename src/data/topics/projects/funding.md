@@ -16,8 +16,8 @@ section: 'Add it up'
 summary: 'Say you’ve got a circuit working on a breadboard and you’re ready to make your first batch of boards. Here’s an example budget. Swap in prices from your own cart.'
 inset: 'budget'
 next:
-  - label: 'Find a project teammate'
-    href: '/projects/teammates/'
+  - label: 'Make a µgrant parts list'
+    href: '/grants/parts-list/'
   - label: 'Print a case for your electronics'
     href: '/hardware/3d-printed-enclosures/'
 ---
