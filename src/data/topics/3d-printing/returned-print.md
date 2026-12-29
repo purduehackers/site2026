@@ -1,19 +1,19 @@
 ---
-question: 'What should I do if PrintHive returned my Purdue 3D print with feedback?'
+question: 'How do I resubmit a 3D print that Purdue Hackers returned with feedback?'
 title: 'Resubmit a 3D print after feedback | Purdue Hackers'
 description: 'Find the operator’s feedback in your PrintHive email, match it to the right part and send Purdue Hackers a revision without duplicating other jobs.'
 heading:
   - 'Revise'
   - 'a print'
-lead: 'If we return a print for changes, look for “returned with feedback” in your Purdue inbox. The email tells you what to fix and includes a link to send us the revision.'
+lead: 'Search your Purdue email for “returned with feedback.” Read the operator’s note, fix the files listed in the email and use the link there to submit just those parts again.'
 action:
-  label: 'Check your print history'
+  label: 'Open Manage prints'
   href: 'https://print.purduehackers.com/manage-prints'
 photo: '../../../assets/topics/art/3d-printing/returned-print.webp'
 alt: 'An arcade panel split between the joystick and six button holes.'
 jump: 'Which parts should I send again?'
 section: 'Read the note'
-summary: 'Suppose you’re building an arcade controller and we ask you to split a wide button panel. Send the two halves in one submission and tell us where the seam goes in the operator notes.'
+summary: 'If we ask you to split a wide arcade panel, keep the joystick on one half and the buttons on the other. Send both halves in one submission. Here’s what we’d put in Notes for the operator.'
 inset:
   label: 'A note to send with v2'
   text: 'I split the panel between the joystick and the buttons. The straight edges meet in the middle. I need one of each half.'
@@ -34,4 +34,4 @@ One message can list several prints. Read the whole list before you export new f
 
 ### Send the revision
 
-Name the new files “joystick-left-v2.stl” and “buttons-right-v2.stl” so you can spot them in a folder full of versions. Use the [submission link](https://print.purduehackers.com/submit) from the email, add a short note about the change and check the preview against the feedback. Confirm the new submission and keep its new reference numbers.
+Name the new files `joystick-left-v2.stl` and `buttons-right-v2.stl`. Open the [submission link](https://print.purduehackers.com/submit) from the email. Add both files and your note. Choose **Review 2 prints**, check for one copy of each half, then **Confirm & queue 2 prints**. Open **Manage this submission** to find both new reference numbers.
