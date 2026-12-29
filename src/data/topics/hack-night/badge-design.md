@@ -5,15 +5,15 @@ description: 'Download two example SVGs for a Purdue Hackers badge and passport 
 heading:
   - 'Design a'
   - 'badge'
-lead: 'Every Hack Night gets its own acrylic badge and a matching passport stamp. You can design both. Start with two SVG files and see how your art looks in acrylic.'
+lead: 'Open the two Hack Night SVGs in Figma or Illustrator. Draw your design in black on the badge and cut that shape out of the black on the stamp so it picks up ink.'
 action:
-  label: 'Get both example files'
+  label: 'See both SVG downloads'
   href: '#artwork'
 photo: '../../../assets/topics/art/hack-night/badge-design.webp'
 alt: 'A laser head engraving a black lightning bolt and two small crosses on a yellow acrylic badge with clipped corners.'
 jump: 'From drawing to acrylic'
 section: 'Two SVGs'
-summary: 'Open these in Figma or Illustrator. The red outline is the cut. The black fill tells the laser where to engrave. On the stamp, the bolt stays raised so it picks up ink.'
+summary: 'Look for the lightning bolt in both files. The laser cuts along the red outline and engraves the black areas. On the stamp, the bolt and both little crosses stay raised. That’s what prints in your passport.'
 inset: 'artwork'
 next:
   - label: 'Make a Purdue Hackers passport'
@@ -24,12 +24,14 @@ next:
 
 ### Draw the badge
 
-Start with a silhouette you’d recognize from across the table. Draw one closed path around it, set the stroke to pure red (#FF0000) and remove the fill. Draw the artwork inside with solid black fills (#000000).
+Replace the bolt with your own design. Use solid black fills (#000000) for the artwork and one closed red stroke (#FF0000) with no fill for the outline. Convert lettering and interior strokes to filled paths.
 
 ### Make the stamp
 
-Duplicate the badge and subtract the shapes you want to print from the black background. Our stamp is 1.5 inches on its shortest side. Check your lettering at that size. Leave the design facing forward. We mirror it when we export the cutting file.
+Duplicate the badge. Fill a copy of the silhouette with black, put it behind the artwork and subtract the shapes you want to print. Keep the red outline separate. Check the lettering at 1.5 inches on the stamp’s shortest side. Leave the design facing forward. We mirror it when we export the cutting file.
 
-### Take it for a spin
+### Review your designs
 
-Convert lettering and interior strokes to filled paths. Keep the red cut line as a stroke. Export the badge and stamp separately as SVGs. Upload the badge to [our renderer](https://badges.purduehackers.com/viewer) and try a few acrylic colors. Show us both designs in [Discord](https://discord.gg/5paFjKzdPE).
+Export two SVGs. Drop the badge into [our renderer](https://badges.purduehackers.com/viewer) to try a few acrylic colors.
+
+In a **#p-badges** thread on [Discord](https://discord.gg/5paFjKzdPE), run `/badge` with your badge SVG and optional stamp SVG. Choose **Review my artwork** on Wack Hacker’s reply. Open the private link and sign in with the Purdue Hackers ID linked to your Discord account. Pick your Hack Night and acrylic, then check the date, version number and stamp impression before you confirm.
