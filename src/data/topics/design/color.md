@@ -1,19 +1,19 @@
 ---
-question: 'How can I use color to show the status of a 3D print in my app and make it readable for colorblind users?'
+question: 'How do I show which 3D prints are done without relying on color?'
 title: 'Design app states that work without color | Purdue Hackers'
-description: 'Design a 3D print queue at Purdue Hack Night. Pair status colors with icons and labels, then check whether you can still tell which parts are ready.'
+description: 'Design a 3D print queue in Figma. Pair each status with a label and icon, then check whether someone can tell which part finished without seeing the colors.'
 heading:
   - 'More than'
   - 'color'
-lead: 'Give each state in your app a name, a shape and a color. Make it clear when a 3D print has finished, even on a grayscale display.'
+lead: 'Put a word and an icon beside each part in your 3D print queue. A checkmark and the word “Done” tell you which print finished even if you can’t see the green.'
 action:
-  label: 'Design with us on Friday'
-  href: '/hack-night/first-visit/'
+  label: 'Try the three status labels'
+  href: '#example'
 photo: '../../../assets/topics/art/design/color.webp'
 alt: 'A print queue pairs Queued, Printing, and Done with a clock, progress ring, and checkmark for the same gear.'
 jump: 'Try a print queue in one color'
 section: 'In the queue'
-summary: 'Bring a sketch of your app to Purdue Hack Night. For a printer queue, we’d draw the same part three times and change just the status beside its name.'
+summary: 'In Figma, draw three rows for the same gear at different points in a print. Keep the part name on the left and change just the status on the right.'
 inset:
   label: 'Try these combinations'
   text: 'A gray clock for Queued, a blue progress ring for Printing and a green check for Done. Write each word beside its icon.'
@@ -26,12 +26,12 @@ next:
 
 ### Line up the labels
 
-In Figma, put the part name on the left and the status on the right. Give each icon the same amount of space. Keep the words visible so nobody has to guess what an empty ring means.
+Give each icon the same amount of space so all three labels start in the same place. Leave the words visible. An empty ring could mean a job just started or that it’s still waiting.
 
 ### Take away the color
 
-Make a copy and turn every icon black on white. Can you still pick out the finished parts? If a nearly full progress ring looks like the clock, give the clock longer hands. This is a quick way to check [what your colors communicate](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color).
+Duplicate the rows and turn the icons and text black on white. If the clock looks like a nearly full progress ring, give the clock longer hands. This is a quick way to check [what your colors communicate](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color).
 
-### Put the colors back
+### Check the lid and base
 
-Try the queue with six different parts, including the lid and base of a [printed case](/hardware/3d-printed-enclosures/). Mark just the lid Done. Check that you can tell which half finished and read the other half’s progress at a glance.
+Use the black and white version for a [printed case](/hardware/3d-printed-enclosures/). Mark the original lid Done, the base Printing and a spare lid Queued. Ask a friend which lid has finished and whether they can assemble the case yet. If they miss the base, try moving each status closer to its part name.
