@@ -5,15 +5,15 @@ description: 'Plot a light sensor’s readings in the Arduino IDE at Purdue Hack
 heading:
   - 'Plot your'
   - 'sensor'
-lead: 'A tiny shadow on your desk can make a big dent in a graph. At Hack Night, share a live plot of your sensor readings and tell us when you move your hand.'
+lead: 'Share Arduino’s Serial Plotter at Checkpoints. Cover a light sensor for half a second, then for two seconds, and look for a second dip or peak about four times as wide.'
 action:
-  label: 'Find the electronics bench'
-  href: '/hardware/soldering/'
+  label: 'Open Arduino’s AnalogReadSerial example'
+  href: 'https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/'
 photo: '../../../assets/topics/art/demos/sensor.webp'
 alt: 'Light from a phone reaches a photoresistor above a graph with a short dip and a longer one.'
 jump: 'Make a shadow we can see'
 section: 'Two waves'
-summary: 'Hold a phone flashlight still above a light sensor you already have working. Pass your hand through the beam once quickly, then once slowly. Look for a short change in the line and a longer one.'
+summary: 'Point a phone flashlight at a working light sensor and prop the phone up so it stays put. Block the beam twice, leaving a couple seconds of light in between.'
 inset:
   label: 'How much did it move?'
   text: 'If the reading wanders between 410 and 415 and settles at 370 in shadow, your hand moved it by about 40 counts. That’s easy to spot beside a five-count wobble.'
@@ -26,7 +26,7 @@ next:
 
 ### Draw a line with the readings
 
-Inside your Arduino loop, put `Serial.println(reading);` after each measurement. Replace `reading` with your sensor variable. Start with ten readings a second. Open the [Serial Plotter](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/) in Arduino IDE 2 and match its baud rate to the one in your sketch.
+For an analog light sensor on A0, open Arduino’s [AnalogReadSerial](https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/) example. Change `delay(1)` to `delay(100)` for about ten readings a second. Upload the sketch. In Arduino IDE 2, open the [Serial Plotter](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/) and set it to 9600 baud.
 
 ### Check the light at your seat
 
@@ -34,4 +34,4 @@ Watch the line for a few seconds with your hand out of the way. Cover the sensor
 
 ### Let us guess
 
-At [Checkpoints](/hack-night/checkpoints/), show us the quick pass first. Ask what’ll happen if you hold your hand there for two seconds. Lift it and let us watch the reading come back to where it started.
+At [Checkpoints](/hack-night/checkpoints/), share the plot window. After the first shadow, ask us whether a longer one will change the height or width of the bump in the line. Block the same amount of light for two seconds and see who got it right.
