@@ -1,11 +1,11 @@
 ---
-question: 'Where can I use Allen keys and a socket set to assemble a project at Purdue?'
+question: 'Where can I use Allen keys and a socket set at Purdue?'
 title: 'Allen keys and sockets for student projects | Purdue Hackers'
 description: 'Use hand tools in BHEE 280N at Purdue. See what to bring for a frame assembly and how to check that you can reach both sides of a bolt.'
 heading:
   - 'Hand tools'
   - 'at Purdue'
-lead: 'Bring your frame, bolts and nuts to BHEE 280N during staffed hours. We have Allen keys, a socket set and pliers in the Purdue Hackers makerspace.'
+lead: 'We have Allen keys, a socket set and pliers in the Purdue Hackers makerspace in BHEE 280N. Bring your frame, bolts and nuts during staffed hours.'
 action:
   label: 'See our hand tools'
   href: 'https://makerspace.purduehackers.com/#tools'
@@ -26,12 +26,12 @@ next:
 
 ### Check the sizes on your plan
 
-Look for the tool sizes in your assembly instructions. If the plan only gives you a bolt size, bring a sample bolt and nut. For a particular key or socket size, [ask us on Discord](https://discord.gg/5paFjKzdPE) before you come over.
+If your instructions list the key and socket sizes, [ask us on Discord](https://discord.gg/5paFjKzdPE) whether we have both. If all you have is a bolt size, bring a sample bolt and nut. Pick a time on the [shop schedule](https://makerspace.purduehackers.com/hours) and [ping us for entry](https://makerspace.purduehackers.com/#visit) before you head over.
 
-### Which piece goes on last?
+### Try the side panel
 
 Hold a side panel in place and look at that first corner again. Can you still get the socket onto the nut? If the panel covers it, circle that joint on your drawing so you remember to finish it first.
 
 ### Working on a big frame?
 
-Our [shop rules](https://makerspace.purduehackers.com/#rules) ask you to keep tools in the room. If the whole frame is too big to carry across campus, bring one corner to check the fit. Ask an organizer before borrowing any tools.
+If the frame is too big to carry across campus, bring one corner to check the fit. Write the tool sizes on your drawing. Our [shop rules](https://makerspace.purduehackers.com/#rules) ask you to keep tools in the room. Ask an organizer before borrowing anything.
