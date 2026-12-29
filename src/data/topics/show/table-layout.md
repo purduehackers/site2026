@@ -1,22 +1,22 @@
 ---
-question: 'How do I lay out a tabletop project for The Show at Purdue?'
+question: 'How much table space will my project need at The Show?'
 title: 'Plan a tabletop exhibit for The Show | Purdue Hackers'
 description: 'Measure the space your project takes up in motion. Try a full-size paper layout and check what visitors can see from either side.'
 heading:
   - 'Lay out'
   - 'your table'
-lead: 'If you’re bringing a tabletop project to The Show at Purdue, trace it on paper with every moving part extended. That’s how much room you’ll need to start.'
+lead: 'Trace your project on paper at full size. For The Show, include the farthest each part travels, the cables sticking out the back and room to reach the controls.'
 action:
-  label: 'Try it at Hack Night'
-  href: '/hack-night/first-visit/'
+  label: 'Check the plotter dimensions'
+  href: '#example'
 photo: '../../../assets/topics/art/show/table-layout.webp'
 alt: 'A pen plotter feeds out a looping rosette beside a ruler and marks showing the space the machine needs.'
-jump: 'How much space do I need?'
+jump: 'Measure a plotter in motion'
 section: 'In motion'
-summary: 'A drawing machine takes up more room once it starts feeding out paper. Run your longest drawing and mark where the sheet lands. Include the plug sticking out of the back.'
+summary: 'A pen plotter takes up more room once it starts feeding out paper. Run your longest drawing and mark how far the paper sticks out on each side.'
 inset:
   label: 'Example depth'
-  text: 'A 12-inch base, 8 inches of paper out front and 3 inches for the cable behind it take up 23 inches from front to back.'
+  text: 'A 12-inch base, 8 inches of paper out front and 3 inches for the cable behind it take up 23 inches. On a 24-inch-deep table, that leaves one inch to spare.'
 next:
   - label: 'Make room for earlier prototypes'
     href: '/show/process/'
@@ -26,12 +26,12 @@ next:
 
 ### Make a paper tabletop
 
-Tape sheets together on your desk. Trace the machine, its controller and the tray for finished drawings. Cut out each shape so you can slide things around once you know the dimensions of your space.
+Cut out the plotter’s full outline, including the space for paper and cables. Make separate cutouts for the controller and tray. Once you know the table size, tape out its edges on your desk and try a few layouts.
 
 ### Watch someone reach across
 
-Ask a friend at [Hack Night](/hack-night/first-visit/) to start a drawing. Stand to their left, then their right. If their sleeve hides the pen on its first pass, move the controller off to one side and try again.
+Set up the plotter at [Hack Night](/hack-night/first-visit/) and ask a friend to start a drawing. Stand to their left, then their right. If they have to reach over the moving pen, put the controller off to one side.
 
 ### Pull up a chair
 
-Sit where a visitor could watch the drawing take shape. Can you see the pen touch the page over the lip of the tray? Try moving the tray beside the machine and collecting finished sheets there by hand.
+Sit where a visitor could watch the drawing take shape. If the lip of the tray hides the pen, move the tray beside the machine and collect finished sheets there by hand.
