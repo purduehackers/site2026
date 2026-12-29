@@ -16,8 +16,8 @@ section: 'Invite them'
 summary: 'Tell us what you’re making, which part you want help with and when you want to meet. Here’s how we’d ask in #introductions on the Purdue Hackers Discord.'
 inset: 'pitch'
 next:
-  - label: 'Budget for your first parts'
-    href: '/projects/funding/'
+  - label: 'Plan your first meeting'
+    href: '/teams/first-meeting/'
   - label: 'What happens at Hack Night?'
     href: '/hack-night/first-visit/'
 ---
