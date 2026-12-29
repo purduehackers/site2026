@@ -5,7 +5,7 @@ description: 'Find the first post about a winter project, compare two versions u
 heading:
   - 'Follow a'
   - 'build log'
-lead: 'Use “first posts” in the Commit Overflow feed to see how projects began. Open a project title and pick a day on its graph to see what the builder tried next.'
+lead: 'Choose “first posts” in the Commit Overflow feed and search for the project. Open its title to follow the build day by day on the Updates graph.'
 action:
   label: 'Browse first posts'
   href: 'https://commit.purduehackers.com/feed?show=first'
@@ -13,25 +13,25 @@ photo: '../../../assets/topics/art/winter/project-history.webp'
 alt: 'A yellow drafting lamp on spring-loaded arms, with a dashed outline tracing a lower position of the shade.'
 jump: 'Trace a change between versions'
 section: 'Find a hinge'
-summary: 'Say you remember a folding lamp with a clever hinge from the Purdue Hackers winter challenge. Start with the word “lamp.” The feed searches project titles and the text of each update.'
+summary: 'To trace the hinge on a folding lamp, search for “lamp” first. With “first posts” selected, the feed checks each project’s title and the text of its earliest public update.'
 inset:
   label: 'Try another search'
-  text: 'If the first post only mentions a desk light, switch to “all” and search for “hinge.” Open the title above a matching photo to see the rest of that build.'
+  text: 'If “lamp” turns up nothing, switch to “all” and try “hinge” instead. A later update can lead you back to the same project.'
 next:
-  - label: 'Explore a hand-drawn winter project'
+  - label: 'Draw a flipbook for Commit Overflow'
     href: '/winter/no-code/'
   - label: 'Plan your own ten days'
     href: '/winter/ten-day-plan/'
 ---
 
-### Start with the earliest bar
+### Find the first day
 
-On the project page, look just below the Updates heading for the graph. Pick the first bar with activity to see everything the builder published that day. Look for a side view of the joint or a sketch of the arm.
+Open the project title above a matching post. Under Updates, pick the leftmost bar with activity. If there’s more than one update that day, scroll to the bottom for the earliest one.
 
 ### Move forward one change at a time
 
-Use the next date above the graph to skip ahead to the next day with an update. Compare the angle of the lamp in each photo. When did the arm start staying up on its own?
+Use the date with the right arrow above the graph to jump to the next day with an update. Compare side views of the lamp. Look for the first photo where the arm holds up the shade on its own.
 
 ### Ask about that version
 
-Find the update where the hinge changed and choose Reply in Discord. That link takes you to the original message. We’d ask, “How did you get the arm to hold its position when you added the shade?” You can go back to the [feed](https://commit.purduehackers.com/feed) for other approaches.
+Choose Reply in Discord under the update where the hinge changed. That opens the original message so you can ask how they got the arm to stay up. Return to the [feed](https://commit.purduehackers.com/feed) to look for another build.
