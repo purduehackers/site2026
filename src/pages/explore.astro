@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import NightLayout from '../layouts/NightLayout.astro';
 import image from '../assets/topics/directory.webp';
+import { guideIndex, supplementalWords } from '../lib/guideSearch';
 
 export const prerender = true;
 
@@ -39,6 +40,7 @@ const labels = new Map([
   ['vs', 'Comparisons'],
 ]);
 const first = new Set([
+  'founders/cofounder-trial',
   'hack-night/first-visit',
   'projects/choose-an-idea',
   'makerspace/hours',
@@ -58,9 +60,35 @@ for (const topic of topics) {
   if (!byTerm.has(term)) byTerm.set(term, []);
   byTerm.get(term)!.push(topic);
 }
+const destinations = new Map([
+  [
+    'hack-night',
+    {
+      name: 'Next Hack Night',
+      href: 'https://events.purduehackers.com/events/hack-night',
+    },
+  ],
+  ['founders', { name: 'Meet a cofounder', href: '/purdue-founders/' }],
+  [
+    'makerspace',
+    {
+      name: 'Staffed hours',
+      href: 'https://makerspace.purduehackers.com/hours',
+    },
+  ],
+  [
+    '3d-printing',
+    { name: 'Submit a print', href: 'https://print.purduehackers.com/submit' },
+  ],
+  [
+    'grants',
+    { name: 'Apply for a µgrant', href: 'https://grants.purduehackers.com/' },
+  ],
+]);
 const groups = Array.from(labels, ([term, label]) => ({
   term,
   label,
+  destination: destinations.get(term),
   items: byTerm.get(term) ?? [],
 })).filter(({ items }) => items.length);
 ---
@@ -147,29 +175,49 @@ const groups = Array.from(labels, ([term, label]) => ({
         )
       }
       {
-        groups.map(({ term, label, items }) => (
+        groups.map(({ term, label, items, destination }) => (
           <section
             class="columns"
             id={term}
             aria-labelledby={'heading-' + term}
             tabindex="-1"
           >
-            <div class="heading">
-              <h2 class="font-pixel-hackers" id={'heading-' + term}>
-                {label}
-              </h2>
-              {groups.length > 1 && (
-                <a href="#main" class="font-inconsolata">
-                  <span aria-hidden="true">↑</span> Top
+            <div class="section-label">
+              <div class="heading">
+                <h2 class="font-pixel-hackers" id={'heading-' + term}>
+                  {label}
+                </h2>
+                {groups.length > 1 && (
+                  <a href="#main" class="font-inconsolata">
+                    <span aria-hidden="true">↑</span> Top
+                  </a>
+                )}
+              </div>
+              {destination && (
+                <a class="service font-inconsolata" href={destination.href}>
+                  {destination.name}{' '}
+                  <span aria-hidden="true">
+                    {destination.href.startsWith('/') ? '→' : '↗'}
+                  </span>
                 </a>
               )}
             </div>
             <ul role="list">
-              {items.map(({ id, data }) => (
-                <li data-title={data.title.split(' | ')[0]}>
-                  <a href={'/' + id + '/'}>{data.question}</a>
-                </li>
-              ))}
+              {items.map(({ id, data }) => {
+                const title = data.title.replace(/ \| Purdue Hackers$/, '');
+                const index = guideIndex(label, id, data.question, title);
+                return (
+                  <li
+                    data-title={title}
+                    data-extra={supplementalWords(
+                      index,
+                      data.description + ' ' + data.action.label
+                    )}
+                  >
+                    <a href={'/' + id + '/'}>{data.question}</a>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))
@@ -186,6 +234,8 @@ const groups = Array.from(labels, ([term, label]) => ({
 </NightLayout>
 
 <script>
+  import { guideIndex, guideWords, searchGuides } from '../lib/guideSearch';
+
   const search = document.querySelector<HTMLElement>('#guide-search');
   if (search) {
     const input = search.querySelector('input')!;
@@ -194,54 +244,33 @@ const groups = Array.from(labels, ([term, label]) => ({
       '#guides [role=status]'
     )!;
     const menu = document.querySelector<HTMLDetailsElement>('#topics');
-    const normalize = (text: string) =>
-      text
-        .toLowerCase()
-        .replace(/(?:micro|[µμu])grant/g, 'grant')
-        .replace(/[’']/g, '')
-        .replace(/\bmakers?[\s-]?spaces?\b/g, 'makerspace')
-        .replace(/\bco[\s-]?founders?\b/g, 'cofounder')
-        .replace(
-          /\b(guide|project|founder|grant|team|workshop|startup|badge|passport|sensor|event)s\b/g,
-          '$1'
-        )
-        .replace(/\bprint(ers?|s|ing|ed)\b/g, 'print')
-        .replace(/\b3[- ]d\b/g, '3d')
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim();
 
     // Read each question once. Filtering never needs to fetch a page.
     const sections = document.querySelectorAll<HTMLElement>('#guides section');
     const groups = Array.from(sections, (section) => {
-      const label = section.querySelector('h2')!.textContent;
+      const label = section.querySelector('h2')!.textContent!;
+      const topic = guideWords(label).join(' ');
       const rows = Array.from(section.querySelectorAll('li'), (row) => ({
         row,
-        text: normalize(
-          label +
-            ' ' +
-            row.dataset.title +
-            ' ' +
-            row.textContent +
-            ' ' +
-            row.querySelector('a')!.pathname
-        ).split(' '),
+        topic,
+        words: guideIndex(
+          label,
+          row.querySelector('a')!.pathname.slice(1, -1),
+          row.textContent!,
+          row.dataset.title!
+        ),
+        extra: row.dataset.extra?.split(' ') ?? [],
       }));
       return { section, rows };
     });
+    const entries = groups.flatMap(({ rows }) => rows);
 
     function filter() {
-      const words = normalize(input.value).split(' ');
-      let any = false;
+      const matches = searchGuides(entries, input.value);
+      const any = matches.size > 0;
       for (const { section, rows } of groups) {
-        let match = false;
-        for (const { row, text } of rows) {
-          row.hidden = !words.every((word) =>
-            text.some((token) => token.startsWith(word))
-          );
-          if (!row.hidden) match = true;
-        }
-        section.hidden = !match;
-        if (match) any = true;
+        for (const entry of rows) entry.row.hidden = !matches.has(entry);
+        section.hidden = !rows.some((entry) => matches.has(entry));
       }
       clear.hidden = !input.value;
       status.classList.toggle('sr-only', any);
@@ -429,9 +458,29 @@ const groups = Array.from(labels, ([term, label]) => ({
   footer {
     background: var(--rule) top left / 100% 2px no-repeat;
   }
-  .heading {
+  .section-label {
     position: sticky;
     top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .heading {
+    display: contents;
+  }
+  .heading a {
+    order: 2;
+  }
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-block: 0.5em;
+    font-size: 1em;
+    min-height: 2.75rem;
+  }
+  .service span {
+    color: var(--yellow);
   }
   h2 {
     color: var(--yellow);
@@ -497,8 +546,11 @@ const groups = Array.from(labels, ([term, label]) => ({
     nav {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .heading {
+    .section-label {
       position: static;
+    }
+    .heading {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
