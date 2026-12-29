@@ -1,14 +1,14 @@
 ---
-question: 'How do I cut features when my side project at Purdue gets too big?'
+question: 'Which features can I cut from my side project?'
 title: 'Cut features from an overgrown side project | Purdue Hackers'
 description: 'Get a stalled project moving again. Trace one trip through a Purdue sound map, keep the parts it needs and put the rest aside for later.'
 heading:
   - 'Cut a few'
   - 'features'
-lead: 'Open the version you have today and walk through your favorite part. Write down every feature you touch along the way. Try setting the rest aside.'
+lead: 'Write down the shortest path to the part you want to show us at Hack Night. Set aside anything you can skip and still get there.'
 action:
-  label: 'Browse finished projects'
-  href: 'https://ships.purduehackers.com/'
+  label: 'Try the sound map example'
+  href: '#example'
 photo: '../../../assets/topics/art/projects/cut-features.webp'
 alt: 'Scissors trim a folded map with an audio waveform between two sound markers.'
 jump: 'Rescue a campus sound map'
@@ -20,18 +20,18 @@ inset:
 next:
   - label: 'Write a test for the smaller version'
     href: '/projects/definition-of-done/'
-  - label: 'Tackle the last unfinished details'
+  - label: 'Finish a hardware project'
     href: '/projects/finish-a-build/'
 ---
 
 ### Follow the sound
 
-Try that route on your current build. Mark the first place you get stuck on your list. If an empty profile stops you from reaching the map, make the map the first screen and let everyone listen as a guest.
+Try that route on your current build. If a blank profile stops you at sign-in, make the map the first screen and let people listen as guests. You can drop the playlist editor too. Tapping a second pin already lets you pick what plays next.
 
 ### Look for work you can do by hand
 
-Say you have the map working but you’re still building a way to upload recordings. Place your three clips on the map yourself. You can set aside the upload form, the progress bar and the whole account page together.
+Place your three clips on the map yourself. You can set aside the upload form, the progress bar and the whole account page together.
 
 ### Give a feature a reason to come back
 
-Keep the unfinished work in a separate copy. Write down when you’d want it back. We’d revisit uploads once a [teammate](/projects/teammates/) starts collecting sounds across campus. Until then, spend your next [Hack Night](/hack-night/first-visit/) getting that fade between clips just right.
+Keep the unfinished work in a separate copy. Write down when you’d want it back. We’d revisit uploads once a [teammate](/projects/teammates/) starts collecting sounds across campus. At [Hack Night](/hack-night/first-visit/), hand someone your phone. Can they go from fountain to bells in two taps?
