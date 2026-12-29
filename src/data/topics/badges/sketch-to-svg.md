@@ -7,16 +7,16 @@ heading:
   - 'to SVG'
 lead: 'You can start a Hack Night badge in the margins of your notebook. Photograph your drawing and use Image Trace in Adobe Illustrator to turn the ink into editable shapes.'
 action:
-  label: 'Get the example badge'
-  href: '/hack-night/badge-design/'
+  label: 'See the example badge SVG'
+  href: '/hack-night/badge-design/#artwork'
 photo: '../../../assets/topics/art/badges/sketch-to-svg.webp'
 alt: 'A grinning frog sketched in a spiral notebook appears as a yellow vector drawing with editable points on a laptop screen.'
 jump: 'How to keep the little details'
 section: 'Keep the ink'
-summary: 'Circle your favorite detail on a copy of the photo. As you adjust the trace, watch that one spot. We’d happily lose a few pencil marks to keep the crooked grin on a little frog.'
+summary: 'Pick one detail you’d hate to lose. On this frog it’s the crooked grin. Keep an eye on it as you adjust the trace.'
 inset:
   label: 'Try a quick test'
-  text: 'Pick two dots. One is the frog’s eye and one is a speck on the page. Can you get rid of the speck while keeping the eye?'
+  text: 'Watch the frog’s eye and a speck on the page. If they disappear together, lower Noise until the eye comes back. Delete the speck by hand after you expand the trace.'
 next:
   - label: 'Build a single outline in Figma'
     href: '/badges/single-cut-path/'
@@ -30,8 +30,10 @@ Lay the page flat in even light. Crop the photo close to the drawing so the spir
 
 ### Trace the dark parts
 
-Open [Image Trace](https://helpx.adobe.com/illustrator/desktop/manage-objects/traces-mockups-symbols/image-trace-panel-options.html) from the Window menu. Choose Black and White mode and turn on Preview. Move the Threshold slider until you can see the faint lines and the spaces between the frog’s toes. Increase Noise a little to drop small specks.
+Open [Image Trace](https://helpx.adobe.com/illustrator/desktop/manage-objects/traces-mockups-symbols/image-trace-panel-options.html) from the Window menu. Choose **Black and White** mode and turn on **Preview**. Raise **Threshold** until the faint lines appear. If the gaps between the frog’s toes fill in, back it off. Under **Advanced**, raise **Noise** a little to drop small specks.
 
 ### Lift the drawing off the page
 
-Select Fills, set Ignore Color to white and choose Expand to turn the trace into paths. Move the black shapes into your [badge drawing](/hack-night/badge-design/). Keep the photo in your sketch file. Export the badge as an SVG and check the grin in the [Purdue Hackers badge viewer](https://badges.purduehackers.com/viewer).
+Choose **Fills**, set **Ignore Color** to white and select **Expand**. You now have editable paths. Ungroup them to delete stray marks.
+
+In a copy of the [example badge](/hack-night/badge-design/), replace the black artwork with the frog. Keep the red outline. Export the badge as an SVG and check the grin in the [Purdue Hackers badge viewer](https://badges.purduehackers.com/viewer).
