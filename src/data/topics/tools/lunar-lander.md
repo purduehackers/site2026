@@ -5,7 +5,7 @@ description: 'Learn the controls for Purdue Hackers Lunar Lander, slow your desc
 heading:
   - 'Lunar Lander'
   - 'scoring'
-lead: 'For 50 points in Purdue Hackers Lunar Lander, touch down moving sideways at less than 0.5 and descending at less than 2. Watch both speed readings in the upper right.'
+lead: 'For 50 points in Purdue Hackers Lunar Lander, touch down moving sideways at less than 0.5 and descending at less than 2. Even a 0 on the horizontal speed display can be too fast.'
 action:
   label: 'Play Lunar Lander'
   href: 'https://lunar.purduehackers.com/'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/tools/lunar-lander.webp'
 alt: 'A lander fires its engine above a ledge. Its speed indicators read zero to the right and one downward.'
 jump: 'Read the speed arrows'
 section: 'Zero drift'
-summary: 'The game rounds both speeds down for display. A horizontal speed of 0 means you’re moving sideways at less than 1. Half of that range is still too fast for 50 points.'
+summary: 'The two speed readings in the upper right drop the decimal places. The game uses your full speed to score the landing.'
 inset:
   label: 'Same screen, two scores'
   text: 'At a downward speed of 1, a sideways speed of 0.3 earns 50 points. At 0.8 you get 15. The screen shows 0 sideways in both cases.'
@@ -30,8 +30,8 @@ Enter a name in [Lunar Lander](https://lunar.purduehackers.com/) and hit Launch.
 
 ### Cancel the sideways motion
 
-If the horizontal arrow points right, tilt left a little and tap Up. As the speed drops to zero, watch the arrow. If it flips, you’ve just started drifting the other way. Turn upright so your next burst slows your fall.
+If the horizontal arrow points right, tilt left a little and tap Up. When the display hits 0, keep tapping in short bursts until the arrow flips. You’ve just crossed zero. Turn upright so your next burst slows your fall.
 
 ### Watch the last few seconds
 
-Aim for a downward arrow with a reading of 1. Still working on it? The [scoring rules](https://github.com/purduehackers/lunar/blob/main/src/lib/simulation.ts) give you 15 points for a harder landing with sideways speed below 1.5 and downward speed below 5.
+Aim for a downward arrow with a reading of 1. A 2 is already too fast for 50 points. You can still [earn 15 points](https://github.com/purduehackers/lunar/blob/main/src/lib/simulation.ts) if your sideways speed stays below 1.5 and your descent stays below 5 at touchdown.
