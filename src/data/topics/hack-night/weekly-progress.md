@@ -7,7 +7,7 @@ heading:
   - 'progress'
 lead: 'You can bring the same unfinished project to Hack Night all semester. Before you leave Brown Family Hall, write down the first thing you’ll try when you come back.'
 action:
-  label: 'Pick your next Friday'
+  label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/hack-night/weekly-progress.webp'
 alt: 'A yellow pushpin marks BHEE at the end of a highlighted route across a folded campus map.'
@@ -26,9 +26,9 @@ next:
 
 ### Start with last week’s test
 
-Say you’re making a map of Purdue. Pull up your note and try both searches again. If you’ve got an hour at [Hack Night](/hack-night/first-visit/), spend it getting those two names to land on the same pin.
+Open your map at [Hack Night](/hack-night/first-visit/) and try both searches again. Add BHEE as another name for Brown Family Hall. Both searches should now land on the same pin.
 
-### Take a walk across campus
+### Find another building to try
 
 Between classes, look at the signs outside the buildings you pass. Jot down another pair of names to try on your map. That’s enough to bring back next week.
 
