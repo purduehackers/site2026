@@ -5,7 +5,7 @@ description: 'Crop your Commit Overflow cover to fit 520 × 274 pixels, preview 
 heading:
   - 'Project cover'
   - 'images'
-lead: 'Crop a landscape photo to 520 × 274 pixels for a precise fit. We use black and three shades of green on your Commit Overflow cover. Photos in the feed keep their original colors.'
+lead: 'Crop your Commit Overflow cover to 520 × 274 pixels or the same proportions. We dither the cover in near-black and three shades of green while feed photos stay in full color.'
 action:
   label: 'Open the project editor'
   href: 'https://commit.purduehackers.com/me?edit=1'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/winter/project-cover.webp'
 alt: 'Yellow crop marks frame a compact mechanical keyboard with sculpted ivory keys, a yellow space bar and a braided cable.'
 jump: 'Pick a photo that reads at a glance'
 section: 'The crop'
-summary: 'Commit Overflow fills the whole rectangle from the center of your picture. Try the crop yourself first, especially if the part you care about sits near an edge.'
+summary: 'We center your photo and crop it to fill the cover. Check the edges in the preview. On a keyboard, we’d look for the Esc key in the top left.'
 inset:
   label: 'A larger crop'
-  text: 'A 1040 × 548 image has the same proportions. Put a light-colored keyboard on a dark desk so you can still see its outline when the colors change.'
+  text: 'A 1040 × 548 photo scales down by half in both directions. All four corners stay in the picture.'
 next:
   - label: 'Update the title and description'
     href: '/winter/project-page/'
@@ -26,7 +26,7 @@ next:
 
 ### Look at the small version
 
-Open the [Purdue Hackers winter gallery](https://commit.purduehackers.com/projects) on your phone. Think about what would help you recognize your project at that size. For a keyboard, we’d fill the frame with the keys and leave the monitor out.
+Open the [Purdue Hackers winter gallery](https://commit.purduehackers.com/projects) on your phone. For a cover that small, we’d put a light keyboard on a dark desk and leave the monitor out of the shot.
 
 ### Try a shot from your thread
 
@@ -34,4 +34,4 @@ Sign in to the [project editor](https://commit.purduehackers.com/me?edit=1). If 
 
 ### Upload a different crop
 
-Choose Upload cover for a JPEG, PNG or WebP up to 4 MB and 24 megapixels. Check the preview, then claim your project or save your changes. If you painted each key by hand, put a color close-up in a feed update too.
+Use Upload cover for a JPEG, PNG or WebP up to 4 MB and 24 megapixels. Check the preview, then select Claim project or Save changes. If you painted each key by hand, put a color close-up in a feed update too.
