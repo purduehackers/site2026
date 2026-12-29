@@ -5,7 +5,7 @@ description: 'Give a midnight project demo at Purdue Hack Night. Join the Checkp
 heading:
   - 'Midnight'
   - 'demos'
-lead: 'We call our midnight demos Checkpoints. Every Friday at Hack Night, we stop working, get everyone in one room and pass around a mic. Show us what you built this week.'
+lead: 'To demo at Hack Night, join the Checkpoints queue when the host opens it. At midnight we get everyone in one room to see what you’ve been working on.'
 action:
   label: 'Open the demo queue'
   href: 'https://checkpoints.purduehackers.com/'
@@ -14,10 +14,10 @@ alt: 'A handheld microphone with a woven metal grille, a sliding switch and yell
 place: '270/280'
 jump: 'How to give a demo'
 section: 'Your turn'
-summary: 'A button that finally does something makes a great demo. Have the window open, put your cursor over the button and press it as soon as the room can see your screen.'
+summary: 'A button that finally does something makes a great demo. Open your game and get to the part where that button matters.'
 inset:
-  label: 'A demo in three lines'
-  text: 'I wanted to play this game with one button. Watch what happens when I hold it down. I’m at the table by the door if you want to try it.'
+  label: 'A one-button demo'
+  text: 'Tap once to jump. Now hold the button down and clear a gap you couldn’t make with a tap. Tell us where you’re sitting so we can try it too.'
 next:
   - label: 'Where else can I share my work?'
     href: '/projects/share-your-work/'
@@ -25,14 +25,14 @@ next:
     href: '/hack-night/badge-design/'
 ---
 
-### How do I get in line?
+### Get in line
 
-When the host opens [the queue](https://checkpoints.purduehackers.com/), sign in with your Purdue Hackers ID. Enter your name and the name of your project. The queue shows who’s up next.
+Open [the queue](https://checkpoints.purduehackers.com/) on the device you’ll present from. Sign in with your Purdue Hackers ID if prompted. Fill in **Your Name** and **Project Name**. You’ll see how much time you get for your demo.
 
-### What if I built hardware?
+### Choose what we’ll see
 
-Use your camera. Point it at the board, get close enough that the back row can see the part that moves and try it once before your turn. For software, share the window you want us to see.
+On a laptop, choose **Pick a screen to share** and select your project window. For hardware, open the queue on your phone and choose **Share my camera**. Get close enough that the back row can see the part that moves. Holding something up yourself? Choose **I won’t need to share**.
 
-### What do I say?
+### Take the mic
 
-Tell us what you were trying to do. Show the part you got working. If you’re stuck, leave the problem on screen and tell us where you’re sitting. Some of the best conversations at Hack Night happen right after [the demos](https://blog.purduehackers.com/posts/how-we-cracked-demos).
+Keep the page open. When you’re called, come up front and press **Start Presenting**. Show us what changed, even if you’re still stuck on part of it. Tap **I’m done** when you finish. We wrote about [how Checkpoints got started](https://blog.purduehackers.com/posts/how-we-cracked-demos).
