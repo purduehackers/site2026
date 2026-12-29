@@ -5,7 +5,7 @@ description: 'Read the Purdue Hackers clock one digit at a time. Learn what bolt
 heading:
   - 'Lightning'
   - 'Time'
-lead: 'We made a clock at Hack Night that divides the day into 16 equal parts. We call each one a bolt. Look at the first digit to see which bolt you’re in.'
+lead: 'We came up with Lightning Time at Hack Night by splitting the day into 16 equal parts called bolts. Read the three digits before the bar as bolts, zaps and sparks.'
 action:
   label: 'Watch the clock'
   href: 'https://time.purduehackers.com/'
@@ -34,4 +34,4 @@ In `c~3~2|7`, the three digits before the bar give you 12 bolts, 3 zaps and 2 sp
 
 ### Catch a spark
 
-Watch the first digit after the bar. That’s the charge. It takes about 1.3 seconds to change. Put a finger over the fast digit on the far right. When the charge reaches `f`, try calling out the next spark before it appears.
+Cover the fast digit on the far right of the live clock. The first digit after the bar is the charge. It changes about every 1.3 seconds. For example, `c~3~2|f` rolls over to `c~3~3|0`. Try calling out the next spark before it appears.
