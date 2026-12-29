@@ -1,22 +1,22 @@
 ---
 question: 'How can I trade skills with someone in another major at Purdue?'
-title: 'Trade skills with a friend at Purdue Hack Night'
-description: 'Teach a Purdue friend a spreadsheet trick and get a lesson in taking project photos. Bring one collection to Hack Night and take turns teaching.'
+title: 'Trade skills at Hack Night | Purdue Hackers'
+description: 'Trade a spreadsheet trick for a lesson in taking project photos. Bring shiny pins to Hack Night at Purdue and take turns making a catalog together.'
 heading:
   - 'Trade'
   - 'skills'
-lead: 'Pick a friend who knows how to do something you’ve been meaning to learn. Offer to teach them one of your favorite tricks in exchange at Purdue Hack Night.'
+lead: 'Pick one thing you can make together at Hack Night. To catalog a pin collection, you could trade a spreadsheet trick for a lesson in photographing shiny objects.'
 action:
-  label: 'Pick a Friday'
+  label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/purdue/skill-swap.webp'
 alt: 'A shiny yellow moth pin and its metal clutch sit in front of a camera lens with a visible aperture.'
 jump: 'What could we teach each other?'
 section: 'Pin catalog'
-summary: 'Say you’re good with spreadsheets and your friend takes great photos. Bring a handful of pins, patches or stickers to catalog. You’ve got a reason to practice both skills on the same collection.'
+summary: 'Ask a friend who takes great photos to show you how they do it. Tell them what’s been giving you trouble, then offer to teach them something in return.'
 inset:
   label: 'An invitation'
-  text: '“Can you teach me how to photograph a shiny pin without getting my face in it? I’ll show you how to sort your collection by year.”'
+  text: 'Can you teach me how to photograph a shiny pin without getting my face in it? I’ll show you how to sort your collection by year.'
 next:
   - label: 'Photograph small objects up close'
     href: '/media/project-photo/'
