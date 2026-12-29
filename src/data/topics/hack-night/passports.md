@@ -5,7 +5,7 @@ description: 'Design your Purdue Hackers passport, make the booklet at a passpor
 heading:
   - 'Hacker'
   - 'passports'
-lead: 'We have our own passports. You design the first page, make the booklet by hand and fill it with a different stamp every time you come to Hack Night.'
+lead: 'Request your passport online through the Purdue Hackers Passport Issuing Office. Then make the booklet by hand at a passport ceremony during Hack Night.'
 action:
   label: 'Design your passport'
   href: 'https://passports.purduehackers.com/'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/hack-night/passports.webp'
 alt: 'A yellow-handled rubber stamp above an open hand-stitched passport with impressions of a planet, a mechanical flower and a shooting star.'
 jump: 'From a portrait to a passport'
 section: 'Ink & paper'
-summary: 'Every week we make an acrylic badge and a matching rubber stamp. The badge goes home with you. The stamp goes in your passport. Flip through a semester of them and you can see exactly which Fridays you were here.'
+summary: 'Each week we make an acrylic badge and a matching rubber stamp. The badge goes home with you. The stamp goes in your passport. Flip through a semester of them and you can see which Fridays you were here.'
 inset:
-  label: 'Your first stamp'
-  text: 'Bring your booklet back on Friday. Put the badge next to its mark on the page and look for the lines that came through in ink.'
+  label: 'Your portrait'
+  text: 'You’ll see your picture on the page before you send it in. It can be a photo of you. It can also be a photo of your cat.'
 next:
   - label: 'Design a badge and stamp'
     href: '/hack-night/badge-design/'
@@ -24,13 +24,13 @@ next:
     href: '/hack-night/first-visit/'
 ---
 
-### Start with the photo
+### Request your page
 
-Sign in to the [Passport Issuing Office](https://passports.purduehackers.com/) with your Purdue Hackers ID. Add a portrait, design your biographical page and submit it. You can edit the page until we print it.
+Open the [Passport Issuing Office](https://passports.purduehackers.com/) and choose **Sign in with ID**. Fill in your biographical page, add a portrait and select **Request passport**. Once you see **Request received**, you can use **Change request** to make edits until we print it.
 
 ### Make the booklet
 
-Check [our Discord](https://discord.gg/5paFjKzdPE) for the next passport ceremony at Hack Night. That’s when you put your printed page, cover and stamp pages together.
+Ask in [our Discord](https://discord.gg/5paFjKzdPE) about the next passport ceremony at Hack Night. That’s when you put your printed page, cover and stamp pages together.
 
 ### What’s inside the cover?
 
