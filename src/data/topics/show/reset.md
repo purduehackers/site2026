@@ -5,18 +5,18 @@ description: 'Give your installation a clear starting state, build a way back to
 heading:
   - 'Reset your'
   - 'exhibit'
-lead: 'Give visitors to The Show at Purdue Hackers a way to start a fresh turn. Try it after someone finishes your installation and again when they walk away halfway through.'
+lead: 'Mark where the pieces go and add a reset button that cancels the last turn. Test it after someone finishes and again when they walk away halfway through.'
 action:
-  label: 'Test with another hacker'
-  href: '/founders/feedback/'
+  label: 'See the reset checklist'
+  href: '#example'
 photo: '../../../assets/topics/art/show/reset.webp'
 alt: 'Sun, raindrop and leaf tiles sit below a pixelated sunflower and a yellow reset button.'
-jump: 'What should a reset clear?'
+jump: 'Test an interrupted turn'
 section: 'Back to zero'
-summary: 'Imagine a puzzle where you arrange three wooden tiles under a camera to grow a garden on screen. We’d write down exactly what the next person should see.'
+summary: 'In this puzzle, a camera watches three wooden tiles. Each tile you put down grows a plant on screen. Here’s how to check that the next visitor gets a fresh garden.'
 inset:
   label: 'Ready for a new gardener'
-  text: 'Three tiles in the rack. Empty garden on screen. Timer stopped. Put down the sun tile and exactly one sunflower should appear.'
+  text: 'Three tiles on their outlines. Empty garden on screen. Timer stopped. Put down the sun tile and exactly one sunflower should appear.'
 next:
   - label: 'Teach a teammate to take over'
     href: '/show/handoff/'
@@ -26,7 +26,7 @@ next:
 
 ### Decide what gets to stay
 
-Want a running count of every flower planted at [The Show](https://www.purduehackers.com/#the-show)? Keep that count separate from the current garden so you can clear one visitor’s flowers without losing the total.
+To count every flower planted at [The Show](https://www.purduehackers.com/#the-show), keep the total separate from the current garden. Clearing one visitor’s flowers should leave that number alone.
 
 ### Give the pieces a home
 
@@ -34,4 +34,4 @@ Trace the tiles on a strip of cardboard outside the camera’s view. Put them ba
 
 ### Interrupt a turn
 
-Start a flower growing and reset before it opens. Wait long enough for the old animation to finish. If a flower pops up in the empty garden, you’ve found a bit of the previous turn still running.
+Start a flower growing and reset before it opens. Wait long enough for the old animation to finish. The garden should stay empty. Put down the sun tile again and check that you get just one sunflower.
