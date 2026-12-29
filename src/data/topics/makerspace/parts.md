@@ -5,7 +5,7 @@ description: 'Looking for a particular switch, resistor or sensor at Purdue? See
 heading:
   - 'Makerspace'
   - 'parts'
-lead: 'Send a part number or a close photo and the quantity you need in #makerspace on the Purdue Hackers Discord. Ask before you make the trip to BHEE 280N.'
+lead: 'Post the part number or a close-up photo in #makerspace on the Purdue Hackers Discord. Tell us how many you need so we can check before you walk over to BHEE 280N.'
 action:
   label: 'Ask on Discord'
   href: 'https://discord.gg/5paFjKzdPE'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/makerspace/parts.webp'
 alt: 'A pushbutton beside a ruler, with its 6 mm width and 5 mm height marked.'
 jump: 'What helps us check?'
 section: 'Which one?'
-summary: 'Say you’re replacing the button on a little handheld game. A photo from above tells us what shape it is. A side view shows how far the button needs to stick up through the case.'
+summary: 'For a replacement button on a handheld game, take two photos with a ruler. Shoot from above to show the shape and from the side to show how high the button sits above the board.'
 inset:
   label: 'Try this in #makerspace'
   text: 'Does the shop have two 6 × 6 mm pushbuttons like this one? The top sits 5 mm above the board. I’ve attached a side view with a ruler.'
@@ -30,8 +30,8 @@ The [electronics directory](https://makerspace.purduehackers.com/#electronics) l
 
 ### What could you swap?
 
-Tell us what you’ve already built. Any color works, but you’ve cut a square hole for the button and the case is finished. That detail helps someone looking through the parts decide which ones to show you.
+If you’ve already made the case, tell us what has to fit through the opening. A blue button can replace a red one of the same size. A shorter one can get lost inside the case.
 
 ### Count what’s missing
 
-Making a few copies? Multiply the number of buttons per game by the number of games. Take off the ones you already have. That’s the quantity to check for and, if you need to order some, put in your [project budget](/projects/funding/).
+Three games with two buttons each take six buttons. If you already have four, ask for two. Add any you need to order to your [project budget](/projects/funding/). If we have both, check [staffed hours](https://makerspace.purduehackers.com/hours) and [ping us for entry](https://makerspace.purduehackers.com/#visit) before heading over.
