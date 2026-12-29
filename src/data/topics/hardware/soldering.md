@@ -1,11 +1,11 @@
 ---
-question: 'Where can I solder a circuit board at Purdue?'
+question: 'Where can I solder a personal project at Purdue if I’m not in ECE?'
 title: 'Where to solder at Purdue | Electronics bench in BHEE 280N'
 description: 'Any Purdue student can solder a personal project at the Purdue Hackers makerspace in BHEE 280N. Find staffed hours, soldering irons, crimpers and supplies.'
 heading:
   - 'Soldering'
   - 'at Purdue'
-lead: 'Bring your board to the Purdue Hackers makerspace in BHEE 280N. Any Purdue student can use our electronics bench for personal projects during staffed hours, whatever your major.'
+lead: 'Bring your board to the Purdue Hackers makerspace in BHEE 280N. Purdue students in every major can solder personal projects here during staffed hours.'
 action:
   label: 'Check staffed hours'
   href: 'https://makerspace.purduehackers.com/hours'
@@ -14,10 +14,10 @@ alt: 'A soldering iron and a fine wire from a spool meet at a circuit board pad.
 place: '280N'
 jump: 'What’s on the bench?'
 section: 'BHEE 280N'
-summary: 'Our shop is in BHEE 280N on the second floor of Brown Family Hall. Message us on Discord before heading over so we can let you in.'
+summary: 'We’re on the second floor of Brown Family Hall. There’s no application. Ping us on Discord before you head over.'
 inset:
-  label: 'Bring the matching part'
-  text: 'Putting a header on your board? Bring the cable that plugs into it. Hold both in place and check that the cable clears the case.'
+  label: 'Bring the matching cable'
+  text: 'Before you solder a header to your board, plug the cable into the loose header. Hold it in place and check that the lid closes without pinching the cable.'
 next:
   - label: 'Which Purdue makerspace fits my project?'
     href: '/vs/bechtel/'
@@ -27,12 +27,12 @@ next:
 
 ### Soldering and rework
 
-Before you walk over, check [who to message for entry](https://makerspace.purduehackers.com/#visit). We have soldering irons, a hot-air gun and a Pinecil with tips for heat-set inserts. Bring your PCB, the components that go on it and a picture of the finished assembly if you have one.
+Our [electronics bench](https://makerspace.purduehackers.com/#electronics) has soldering irons, a hot-air gun and a Pinecil with tips for heat-set inserts. We don’t have a reflow oven or a hot plate. Bring your board and the components you want to solder.
 
 ### Wires and connectors
 
-You’ll find wire strippers, cutters, tweezers, JST crimpers and ferrule crimpers. Bring both halves of the connector you’re using so you can check the fit before you go.
+We have wire strippers, cutters, tweezers, JST crimpers and ferrule crimpers. If you’re making a cable, send us the contact part number and wire size in [#makerspace](https://discord.gg/5paFjKzdPE) so we can check the crimper.
 
-### Still prototyping?
+### Parts and supplies
 
-We also keep breadboards, wire, resistors and microcontrollers in the [shop](https://makerspace.purduehackers.com/#electronics). Looking for a particular part? Send a photo or part number in [#makerspace](https://discord.gg/5paFjKzdPE) before you head over.
+We keep breadboards, wire, a resistor kit and microcontrollers in the shop. If you’re counting on a specific part, send the part number and quantity ahead of time. Before you leave, [check who to ping for entry](https://makerspace.purduehackers.com/#visit).
