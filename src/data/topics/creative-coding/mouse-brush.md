@@ -5,15 +5,15 @@ description: 'Draw both wings of a butterfly with one mouse stroke. Make a mirro
 heading:
   - 'A mirror brush'
   - 'in p5.js'
-lead: 'Draw both wings of a butterfly with a single stroke. Bring your mirror brush to Hack Night and see what other Purdue students draw with it.'
+lead: 'Draw both wings of a butterfly with a single stroke. For each point you draw, subtract its x coordinate from the canvas width to put a matching point on the other side.'
 action:
-  label: 'Build the brush'
+  label: 'Open the p5.js Web Editor'
   href: 'https://editor.p5js.org/'
 photo: '../../../assets/topics/art/creative-coding/mouse-brush.webp'
 alt: 'Yellow and white butterfly wings mirror each other across a dashed vertical line, with a brush mark at each tip.'
 jump: 'How to mirror a stroke'
 section: 'Fold it'
-summary: 'Imagine folding the canvas down the middle. Every point along your stroke has a partner the same distance from the fold. Both points sit at the same height.'
+summary: 'Drag from the middle of the canvas out to the left and curl back to where you started. You should get a pair of indigo wings. Let go and move the mouse. The ink stays put.'
 inset:
   label: 'Try a straight line'
   text: 'On a canvas 400 pixels wide, a stroke 50 pixels from the left edge gets a twin at x = 350. Draw at x = 200 and the strokes overlap.'
@@ -24,14 +24,31 @@ next:
     href: '/badges/sketch-to-svg/'
 ---
 
-### Keep the ink on the page
+### Make the brush
 
-Open the [p5.js editor](https://editor.p5js.org/) and move the background line from `draw()` into `setup()`, just below `createCanvas(400, 400)`. Add `stroke('indigo')` and `strokeWeight(6)` on separate lines. Now the paper gets painted gray only once.
+In the [p5.js Web Editor](https://editor.p5js.org/), replace the contents of `sketch.js` with this code and press Play.
 
-### Connect each pair of points
+```javascript
+function setup() {
+  createCanvas(400, 400);
+  background(220);
+  stroke('indigo');
+  strokeWeight(6);
+}
 
-Inside the empty `draw()`, write `if (!mouseIsPressed) return`. On the next line put `line(pmouseX, pmouseY, mouseX, mouseY)`. The first two numbers give the [previous mouse position](https://p5js.org/reference/p5/pmouseX/). Joining it to the current one keeps a quick stroke continuous.
+function draw() {
+  if (!mouseIsPressed) return;
+  line(pmouseX, pmouseY, mouseX, mouseY);
+  line(width - pmouseX, pmouseY, width - mouseX, mouseY);
+}
+```
 
-### Reflect both ends
+### Mirror both ends
 
-Add `line(width - pmouseX, pmouseY, width - mouseX, mouseY)` just below the first line inside `draw()`. Press Play and drag from the middle out to the left and back. At [Hack Night](/hack-night/first-visit/), hand the mouse to someone else and let them fill in the wings. Restart the sketch for a fresh page.
+The first line connects your [previous mouse position](https://p5js.org/reference/p5/pmouseX/) to your current one. The second flips both ends across the middle, keeping each end at the same height. Try a fast diagonal stroke. You should see two solid lines that slope in opposite directions.
+
+### Fill in the wings
+
+The gray paper goes down once in `setup()`. Move `background(220)` to the top of `draw()` and press Play to see what happens when you paint over your work every frame.
+
+Move it back and restart for a fresh page. At [Hack Night](/hack-night/first-visit/), draw the outline and hand the mouse to someone else to fill in the wings.
