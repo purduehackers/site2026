@@ -5,7 +5,7 @@ description: 'Read the message under 400 Bad Request, check which site the webri
 heading:
   - 'Webring'
   - 'error 400'
-lead: 'Click Next from your published homepage and read the line under 400 Bad Request. It tells you whether the Purdue Hackers webring can identify your site.'
+lead: 'Click Next from your homepage and look under Reason. A 400 can mean your site isn’t listed yet or the Purdue Hackers webring can’t tell which site sent you.'
 action:
   label: 'Check the member list'
   href: 'https://ring.purduehackers.com/'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/publishing/webring-error.webp'
 alt: 'A metal tag stamped 400 hangs from a steel chain with a broken yellow link.'
 jump: 'What does the error say?'
 section: 'Which site?'
-summary: 'The ring needs your starting point to find your neighbor. Typing the address for Next directly into your browser skips the part where you follow a link from your site.'
+summary: 'The ring needs your starting point to find your neighbor. If you paste the plain Next address into your browser, you’ll get a 400 even if you’re already in the ring.'
 inset:
-  label: 'A domain with a path'
-  text: 'For a homepage at example.org/art/, the host is example.org. The end of your Next link would read /next?host=example.org.'
+  label: 'A homepage with a path'
+  text: 'For a homepage at example.org/art/, the host is example.org. If you need to supply it yourself, the end of your Next link should read /next?host=example.org.'
 next:
   - label: 'Check all three webring links'
     href: '/publishing/join-webring/'
@@ -24,14 +24,14 @@ next:
     href: '/tools/webring-routing/'
 ---
 
-### The ring recognizes your address
+### The error names your site
 
-If the error names an unlisted domain, compare it with the [webring index](https://ring.purduehackers.com/). Check for a small difference like a missing www. If your listing needs an update, send us both addresses in #webring on Discord.
+If you’re joining for the first time, this is the message you want. Send your homepage URL and display name in [#webring](https://discord.com/channels/772576325897945119/1319140464812753009). Already on the [member list](https://ring.purduehackers.com/)? Compare the domain in the error with the one we’ve listed. Send us both if they differ.
 
-### The ring needs a starting address
+### The request has no origin
 
-If the message says the request has no origin, check Previous and Next on your homepage. Remove `noreferrer` from their `rel` attributes, publish and try again. Still seeing the same message? Set `referrerpolicy` to `origin` on those two links and retest.
+On your homepage, remove `noreferrer` from the `rel` attribute on Previous and Next. Publish and try again. If the ring still can’t see where you came from, add `referrerpolicy="origin"` to both links and retest.
 
 ### Supply the host yourself
 
-If the starting site is still missing, append `?host=example.org` to both direction links, substituting your domain. Leave the index link alone. Try Previous and Next again. Our [webring instructions](https://github.com/purduehackers/webring#want-to-join) include a link to #webring if you’re stuck.
+If the origin is still missing, append `?host=example.org` to both direction links, replacing `example.org` with your domain. Leave the middle link alone. Publish and try both directions. Still stuck? Check your links against [our HTML example](https://github.com/purduehackers/webring#want-to-join) and send us the message under Reason.
