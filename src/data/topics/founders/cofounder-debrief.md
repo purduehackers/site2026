@@ -1,22 +1,22 @@
 ---
-question: 'How do I decide whether to keep working with a potential cofounder after a trial at Purdue?'
+question: 'How do we decide whether to keep working together after a cofounder trial?'
 title: 'After a cofounder trial at Purdue | Purdue Hackers'
-description: 'Use two moments from your trial project to decide whether to keep building together, try one more night at Purdue Hack Night or wrap up here.'
+description: 'Compare notes after a cofounder trial at Hack Night. Decide whether to keep building together, try one change next Friday or wrap up here.'
 heading:
   - 'After your'
   - 'trial build'
-lead: 'Before you pack up at Purdue Hack Night, each of you can jot down one moment you’d gladly repeat and one you’d handle differently. Would you spend another Friday together?'
+lead: 'Before you pack up at Hack Night, write down one moment you’d gladly repeat and one you’d handle differently. Trade notes and ask each other if you want another Friday together.'
 action:
-  label: 'Find your next Friday'
+  label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/founders/cofounder-debrief.webp'
 alt: 'A metal tabletop scoreboard reads two to three above a pair of wired arcade buttons.'
-jump: 'What did you learn about each other?'
+jump: 'Talk through the swap'
 section: 'Look back'
-summary: 'Your tabletop scoreboard made it through the midnight demo. Think back to ten minutes earlier, when pressing the button once still gave you two points. What did each of you do?'
+summary: 'If you built the stage timer, think back to the 10pm swap. What was the first thing you tried on your partner’s laptop? How far did you get before you needed a hand?'
 inset:
   label: 'A way to say it'
-  text: 'I liked how you caught the double count. When you took the board apart, I lost track of what we were trying. Could we talk through the next fix first?'
+  text: 'I liked how you tested the warning from the back row. When you took the keyboard back, I lost track of the fix. Could you walk me through it next time while I type?'
 next:
   - label: 'Compare what you both want'
     href: '/founders/cofounder-goals/'
@@ -24,13 +24,13 @@ next:
     href: '/founders/cofounder-roles/'
 ---
 
-### Compare the stories
+### Hear their side
 
-Give your cofounder room to tell you what was happening on their side of the table. Were they waiting for you to get ready for [Checkpoints](/hack-night/checkpoints/) while you were waiting for them to hand back the board?
+Pick a moment you both remember, like the scramble to get ready for [Checkpoints](/hack-night/checkpoints/). Tell your partner what you were trying to do. What did it look like from their side of the table?
 
-### What would you try again?
+### Make a plan for Friday
 
-If you’re both in, pick the next job and a time to meet. If you’re unsure, try one more evening with a specific change. For the scoreboard, take turns explaining each fix before touching the board. Compare notes after a full game.
+If you’re both in, pick the next job and a time to meet. “Want to meet at 8 next Friday and add a pause button?” If you’re still deciding, try an hour with one change. Take turns explaining a fix while the other person types, then talk again at 9.
 
 ### If you’re done, say so
 
