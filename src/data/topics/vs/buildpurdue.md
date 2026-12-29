@@ -5,7 +5,7 @@ description: 'Compare Hack Night and Nightshift at Purdue. See who can join each
 heading:
   - 'Purdue Hackers'
   - 'vs. buildpurdue'
-lead: 'At Purdue Hackers’ Hack Night, you can build a prototype and demo it at midnight. Nightshift is buildpurdue’s weekly work session. Both are open to every Purdue student.'
+lead: 'Bring your prototype to Purdue Hackers’ Hack Night if you want to put it on the big screen at midnight. Nightshift is buildpurdue’s coworking session for Purdue students.'
 action:
   label: 'Find the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/vs/buildpurdue.webp'
 alt: 'A projector casting a circuit board design onto a screen during a demo.'
 jump: 'Hack Night and Nightshift'
 section: 'On Friday'
-summary: 'Meet us at 8pm in BHEE 270/280. You’ve got four hours to try something before demos. Bring the roughest version you have. We want to be the first people to use it.'
+summary: 'Meet us at 8pm in BHEE 270/280. Bring the roughest version you have. We want to be the first people to use it. You’ve got four hours to change it before you show the room.'
 inset:
   label: 'Try it before midnight'
   text: 'If you’re working on a campus map, hand someone your phone and ask them to find the room you’re in. Watch the first thing they tap.'
@@ -26,7 +26,7 @@ next:
 
 ### Where do Purdue founders meet?
 
-At [Hack Night](/hack-night/first-visit/), you’ll find people making things in software, hardware and design at the same tables. Looking for a [cofounder at Purdue](/purdue-founders/)? Pick a piece of your startup you can build together in one night.
+At [Hack Night](/hack-night/first-visit/), the person sitting next to you can try your prototype while you’re still working on it. Looking for a [cofounder at Purdue](/purdue-founders/)? Pick a piece of your startup you can build together in one night.
 
 ### Want to give a demo?
 
@@ -34,4 +34,4 @@ At midnight we run [Checkpoints](/hack-night/checkpoints/). Show the room what c
 
 ### How does Nightshift work?
 
-Bring a project to [Nightshift](https://www.buildpurdue.org/nightshift) to work alongside other students and get feedback. You can attend without joining buildpurdue’s startup cohort. The cohort has a separate application.
+You can attend [Nightshift](https://www.buildpurdue.org/nightshift) with an unfinished project. It’s open to Purdue students. The application is for buildpurdue’s startup cohort.
