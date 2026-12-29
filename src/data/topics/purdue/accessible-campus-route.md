@@ -5,7 +5,7 @@ description: 'Find accessible doors at Brown Family Hall on Purdue’s campus ma
 heading:
   - 'Accessible'
   - 'entrances'
-lead: 'For Hack Night in Brown Family Hall, search BHEE on Purdue’s campus map. Open the layer list and turn on Accessible Entry to see the doors marked with blue diamonds.'
+lead: 'Search BHEE on Purdue’s campus map and turn on Accessible Entry in the layer list. In Brown Family Hall, the elevator is on your left just inside the south double doors.'
 action:
   label: 'Open Purdue’s campus map'
   href: 'https://www.purdue.edu/campus-map/'
@@ -14,10 +14,10 @@ alt: 'An elevator panel with raised floor numbers and the second-floor button li
 place: '270/280'
 jump: 'Find the elevator and check access'
 section: 'Door IDs'
-summary: 'Zoom in until you can tell the entrances apart. Select a blue diamond to see its door ID. The map uses EE for doors on Brown Family Hall, including EE7 on the west side.'
+summary: 'Zoom in on the south side of Brown Family Hall. Select the blue diamond nearest the south doors to see the door ID. The map uses EE for this building’s doors.'
 inset:
   label: 'Ask us before Friday'
-  text: '“I’m coming to Hack Night at 8pm and need a step-free route to room 270. Which entrance will be open near the elevator?”'
+  text: 'I’m coming to Hack Night at 8pm and need a step-free route to room 270. Which entrance will be open near the elevator?'
 next:
   - label: 'Find your room inside BHEE'
     href: '/purdue/bhee-rooms/'
@@ -25,13 +25,13 @@ next:
     href: '/purdue/walk-to-hack-night/'
 ---
 
-### Locate the elevator
+### Find the south doors
 
-The south side of Brown Family Hall has double doors near the Electrical Engineering bus stop. As you come through those doors, look to your left for the elevator. Hack Night rooms 270 and 280 are on the second floor.
+The south double doors are near the Electrical Engineering bus stop. Ask us on [Discord](https://discord.gg/5paFjKzdPE) whether your entrance will be open at 8pm. Include the door ID. Inside the south doors, take the elevator on your left to the second floor for Hack Night in rooms 270 and 280.
 
 ### Check evening access
 
-A blue diamond tells you where an accessible entrance is. Door hours can vary. Read [Purdue’s physical access guide](https://www.purdue.edu/vpec/ocr/accessibility-resources/access-guide/physical-access/) for details about after-hours access and ask us on [Discord](https://discord.gg/5paFjKzdPE) about the entrance for your visit.
+A blue diamond marks an accessible entrance. You may need [swipe access after hours](https://www.purdue.edu/vpec/ocr/accessibility-resources/access-guide/physical-access/). Ask us on [Discord](https://discord.gg/5paFjKzdPE) which door to use on Friday before you head over.
 
 ### Trace the sidewalk to your door
 
