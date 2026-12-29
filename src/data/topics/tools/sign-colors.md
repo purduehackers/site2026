@@ -1,11 +1,11 @@
 ---
-question: 'How does the Purdue Hackers Sign give each block a different color?'
-title: 'How the Purdue Hackers Sign mixes five colors'
+question: 'How does the Purdue Hackers Sign control the color of each block?'
+title: 'How the Purdue Hackers Sign controls five RGB blocks'
 description: 'Count the 15 color channels inside the Purdue Hackers Sign and work out how many you’d need to dim each section of your own RGB sign.'
 heading:
   - 'Sign colors'
   - 'in RGB'
-lead: 'The original Purdue Hackers Sign shows Lightning Time in color. Each of its five blocks has separate red, green and blue controls. That’s 15 channels in all.'
+lead: 'Each of the five blocks on the original Purdue Hackers Sign has its own red, green and blue controls. That gives us 15 channels to display the three colors of Lightning Time.'
 action:
   label: 'See inside the Sign'
   href: 'https://blog.purduehackers.com/posts/sign'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/tools/sign-colors.webp'
 alt: 'The magenta cover on the top block of the five-block Sign lifts away to reveal an RGB light strip.'
 jump: 'Count your color channels'
 section: 'Draw a row'
-summary: 'Grab a sheet of paper and label three columns R, G and B. Give each block a row. Now you can describe a whole lighting pattern with numbers from 0 to 255.'
+summary: 'Draw five rows with three columns labeled R, G and B. Give each block a row and each channel a number from 0 to 255.'
 inset:
   label: 'Try two colors'
-  text: 'Give one block (255, 0, 255) for magenta and another (0, 255, 255) for cyan. Blue stays at full brightness in both.'
+  text: 'Set the top block to (255, 0, 255) for magenta and the bottom left to (0, 255, 255) for cyan. Blue stays at full brightness in both.'
 next:
   - label: 'Design a Lightning Time palette'
     href: '/lightning-time/color-palette/'
@@ -24,14 +24,14 @@ next:
     href: '/software/csv-totals/'
 ---
 
-### How does a block dim?
+### Fade magenta to blue
 
-Our Sign uses pulse width modulation, or PWM. Each color switches on and off quickly. The longer red stays on during each cycle, the more red you see in the mix. Dim the red in your magenta block and watch it turn blue.
+Turn the red in your top row down to 0 and you’re left with pure blue. Our Sign dims each color by switching it on and off quickly. The less time red spends on in each cycle, the dimmer it looks. That’s pulse width modulation, or PWM.
 
-### Why count channels first?
+### Find the matching blocks
 
-One controller we tried ran out of PWM channels. You can see the [15 channels in our firmware](https://github.com/purduehackers/sign-firmware/blob/main/src/main.rs) by searching for `let leds`. Each group of three takes care of one block.
+Look for `set_colors` in [our firmware](https://github.com/purduehackers/sign-firmware/blob/main/src/main.rs). The bottom left gets the bolt color. The top and center share the zap color. The right and bottom right share the spark color. Try filling in all five rows with just those three colors.
 
-### Which pieces move together?
+### Count the channels for your own sign
 
-Sketch a sign for your desk with a moon and four stars. Want all four stars to fade together? Using our approach, that’s three channels for the stars and three for the moon. To dim each star separately, you’re back to 15.
+The ESP32-S3 we tried didn’t have enough PWM channels. For a desk sign with a moon and four stars, you could give all four stars the same three controls and the moon its own three. That’s six channels. To dim each star separately, you’re back to 15.
