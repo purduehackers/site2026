@@ -1,11 +1,11 @@
 ---
 question: 'How does the Purdue Hackers Bar shuffle five ingredients without moving the menu?'
-title: 'Build a shuffle button like the Purdue Hackers Bar'
+title: 'How the Purdue Hackers Bar shuffles its menu'
 description: 'See how the Hack Night mixer highlights five ingredients while the menu stays put. Try the same interaction with a short list and two paper markers.'
 heading:
   - 'Shuffle the'
   - 'drink menu'
-lead: 'Tap the circular arrows on the Purdue Hackers Bar menu. Five ingredients light up. Tap again and watch the highlights move while every ingredient stays in the same row.'
+lead: 'The Purdue Hackers Bar shuffles a copy of the menu and highlights the first five picks on the original list. Tap the circular arrows twice and watch the highlights move.'
 action:
   label: 'Try the mixer'
   href: 'https://drinks.purduehackers.com/'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/tools/hacker-bar.webp'
 alt: 'A phone beside a fizzy lemon drink shows five of the ten Hacker Bar ingredients highlighted in yellow.'
 jump: 'Make a paper prototype'
 section: 'Two markers'
-summary: 'Write club soda, lemon juice, cherries and root beer down the side of a page. Cut out two paper circles. Label them 1 and 2 so you can follow each one through a shuffle.'
+summary: 'Write Root Beer, Club Soda, Lemon Juice and Cherries down the side of a page. Cut out two paper circles. Label them 1 and 2 so you can follow each one through a shuffle.'
 inset:
   label: 'Try a second draw'
-  text: 'Your first two picks are club soda and cherries. Put 1 and 2 beside them. Next you pick cherries and lemon juice. Slide 1 to cherries and 2 to lemon juice.'
+  text: 'Put 1 beside Club Soda and 2 beside Cherries. For the second draw, slide 1 to Cherries and 2 to Lemon Juice.'
 next:
   - label: 'Shuffle a roster in Python'
     href: '/software/split-teams/'
@@ -24,14 +24,14 @@ next:
     href: '/design/color/'
 ---
 
-### Which part moved?
+### Keep an eye on Cherries
 
-Cherries made both draws. Look at the number beside it. A different circle ended up on the same row. Our [Hack Night mixer](https://drinks.purduehackers.com/) does this with five moving highlights and ten ingredients.
+Cherries made both draws, but its marker changed from 2 to 1. Our [Hack Night mixer](https://drinks.purduehackers.com/) does this with five moving highlights and ten ingredients.
 
 ### Keep two lists in React
 
-Use one list for the menu in its original order. When someone taps the button, shuffle a copy and save the first five entries as your selection. Render the rows from the original list so the words stay put.
+In the [menu code](https://github.com/purduehackers/drinks/blob/main/app/page.tsx), `DRINKS.map` draws the rows in order. The button saves the five picks in `ingredients`. Each row checks `ingredients.includes(drink)` to decide whether to show a highlight.
 
 ### Give each highlight a number
 
-In the [menu code](https://github.com/purduehackers/drinks/blob/main/app/page.tsx), look for `layoutId`. Each highlight gets its identity from its position in the draw. Try reversing the order of the same five picks. The middle highlight stays put while the other four trade places.
+Look for `layoutId`. We number each highlight by its place in the draw, starting at zero. Try reversing the same five picks in your own version. All five rows stay lit, but four highlights trade places. Only the middle one stays put.
