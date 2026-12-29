@@ -7,7 +7,7 @@ heading:
   - 'a bug'
 lead: 'Ask us in #code on the Purdue Hackers Discord. Tell us what you expected, what you got and the smallest thing we can run to see the same bug.'
 action:
-  label: 'Ask on Discord'
+  label: 'Open our Discord invite'
   href: 'https://discord.gg/5paFjKzdPE'
 photo: '../../../assets/topics/art/community/technical-questions.webp'
 alt: 'An overhead view of a yellow number two race car crossing a checkered stripe next to a mechanical stopwatch.'
@@ -26,12 +26,12 @@ next:
 
 ### Keep the part that matters
 
-Those quotes around the numbers are a big clue. Try the line in a fresh Python session before posting it in [#code](https://discord.gg/5paFjKzdPE). If you still see the bug, we can try it without installing your game.
+Those quotes around the numbers are a big clue. Try the line in a fresh Python session before posting it in #code on [our Discord](https://discord.gg/5paFjKzdPE). If you still see the bug, we can try it without installing your game.
 
 ### Show us what changed
 
-Run the same line with the numbers 2 and 11, this time without quotes. The order flips. Mention that in your message. You’ve narrowed the question down to how Python compares text and numbers.
+Try `sorted([2, 11])` without the quotes. You’ll get `[2, 11]`. Mention that in your message. You’ve narrowed the question down to how Python compares text and numbers.
 
 ### Leave the answer with the question
 
-For whole seconds, `sorted(['2', '11'], key=int)` compares the values as integers and keeps the original strings. Reply with the line that worked and the result you got. The next person looking for the same bug can try it too.
+For whole seconds, `sorted(['2', '11'], key=int)` compares the times as integers and gives you `['2', '11']`. Reply with the line that worked and its output so the next person can try it too.
