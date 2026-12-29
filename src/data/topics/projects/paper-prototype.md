@@ -1,5 +1,5 @@
 ---
-question: 'How do I make a paper prototype of my app at Purdue?'
+question: 'How do I make a paper prototype of my app?'
 title: 'Make a paper prototype of your app | Purdue Hackers'
 description: 'Build a paper version of a postcard app with a pen and a few sticky notes. Try changing a design, writing a message and going back.'
 heading:
@@ -7,16 +7,16 @@ heading:
   - 'on paper'
 lead: 'Trace your phone on a sheet of paper. Draw the parts of your app that stay put, then use loose pieces of paper for everything that changes when you tap.'
 action:
-  label: 'Bring it to Hack Night'
-  href: '/hack-night/first-visit/'
+  label: 'Try the paper postcard'
+  href: '#example'
 photo: '../../../assets/topics/art/projects/paper-prototype.webp'
 alt: 'A paper postcard with a bell tower lifts off a phone cutout to reveal a fountain drawing.'
 jump: 'Make the paper screen work'
 section: 'Postcards'
-summary: 'Imagine an app for making postcards from Purdue. Pick a drawing of campus, write a message and flip the card over to see how the front looks.'
+summary: 'Make a postcard app for Purdue. Try changing the picture from a fountain to a bell tower after you’ve written a message on the back.'
 inset:
   label: 'What to cut out'
-  text: 'Make two picture cards, one blank message card and a little paper tab that says Flip. Keep a pencil nearby so you can type.'
+  text: 'Cut two picture cards and one blank message card to the same size. Keep a pencil nearby so you can type.'
 next:
   - label: 'Connect your screens in Figma'
     href: '/design/figma-prototype/'
@@ -26,7 +26,7 @@ next:
 
 ### Lay out the screen
 
-Draw a large rectangle for the postcard and two small picture buttons below it. Sketch a fountain on one button and a bell tower on the other. Draw a matching picture on each loose card.
+Trace one card on the paper screen. Draw a Flip button beside it and two small picture buttons below it. Sketch a fountain on one button and a bell tower on the other. Copy those pictures onto the two picture cards. Leave the message card blank.
 
 ### Play the part of the app
 
@@ -34,4 +34,4 @@ Tap the fountain and drop its card into the rectangle. Tap Flip, cover the pictu
 
 ### Change your mind halfway through
 
-Choose the bell tower and flip again. Should your message still be there? Put the same message card back if you want to keep it. At [Hack Night](/hack-night/first-visit/), you can walk a [teammate](/projects/teammates/) through that decision with all three cards on the table.
+At [Hack Night](/hack-night/first-visit/), ask a [teammate](/projects/teammates/) to switch to the bell tower and tap Flip. Before you move a card, ask what they expect to see. If they expect their message back, put the same card down and write “Changing the picture keeps the message” beside the screen.
