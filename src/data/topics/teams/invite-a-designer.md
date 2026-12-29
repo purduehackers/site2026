@@ -5,18 +5,18 @@ description: 'Write a design brief for a Purdue project in a few sentences. Show
 heading:
   - 'Invite a'
   - 'designer'
-lead: 'Show a designer the moment you want to fix. Tell them what you’ve tried, which decisions they can make and how much time you’d like to spend together.'
+lead: 'Show a designer where someone got stuck and ask them to sketch a fix with you. Tell them what’s open to change and how much time you’re asking for.'
 action:
-  label: 'Meet at Hack Night'
-  href: 'https://events.purduehackers.com/events/hack-night'
+  label: 'Read the sample invitation'
+  href: '#example'
 photo: '../../../assets/topics/art/teams/invite-a-designer.webp'
 alt: 'A photo booth with separate retake and print controls feeding out a strip of cat portraits.'
 jump: 'Write a short design brief'
 section: 'One screen'
-summary: 'Say you’re making a photo booth at Purdue. People love posing for the camera. Then they get to the preview and print a picture they meant to retake. Here’s how we’d bring a designer in.'
+summary: 'For a photo booth, we’d send a screenshot of the preview with the invitation. The designer can see how close Print and Retake are before you meet.'
 inset:
-  label: 'An invitation'
-  text: 'People keep hitting Print by accident. Want to spend half an hour sketching a new preview together on Friday? The screen is fixed at 7 inches. We can change everything on it.'
+  label: 'Sample invitation'
+  text: 'It’s easy to hit Print when you mean to tap Retake. Want to spend half an hour at Hack Night on Friday sketching a new preview together? The screen is 7 inches. We can change everything on it.'
 next:
   - label: 'Sketch the new screen on paper'
     href: '/projects/paper-prototype/'
@@ -30,7 +30,7 @@ Let them take a picture at [Hack Night](/hack-night/first-visit/). If the booth�
 
 ### Leave room for a different idea
 
-Say you want a bigger Retake button. Your designer wants to ask how many copies you’d like before printing. Sketch both ideas at the size of the screen and try tapping through each one.
+A bigger Retake button is one idea. Asking how many copies to print gives you a chance to catch a mistake. Sketch both at the size of the screen and ask someone to take a second picture without printing the first.
 
 ### Agree on what happens to the sketch
 
