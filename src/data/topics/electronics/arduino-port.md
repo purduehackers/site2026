@@ -5,7 +5,7 @@ description: 'Plug your Arduino back in and watch the port list change. Try a US
 heading:
   - 'Where is'
   - 'my port?'
-lead: 'Unplug your Arduino, open the board selector in Arduino IDE 2 and look at the list. Plug it back in and reopen the selector. Which entry just appeared?'
+lead: 'Arduino IDE 2 hides Tools > Port when it detects no ports. Compare the board selector before and after plugging in your Arduino and pick the new entry, even if it says Unknown.'
 action:
   label: 'Open Arduino’s connection guide'
   href: 'https://support.arduino.cc/hc/en-us/articles/4412955149586-If-your-board-is-not-detected-by-Arduino-IDE'
@@ -24,14 +24,14 @@ next:
     href: '/electronics/serial-monitor/'
 ---
 
-### Does it say Unknown?
+### Select an Unknown board
 
-If that entry appeared when you plugged in the board, click it. Choose the model printed on your board and confirm. Arduino’s [board selector guide](https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE) shows what that dialog looks like. If the IDE detects zero ports, it hides the Port menu entirely.
+Click **Unknown** to open the [board and port dialog](https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE). Select the model printed on your board, check that the new port is selected and click **OK**.
 
 ### Try a cable you’ve moved files with
 
-A charging cable can light up the board without carrying any data. Try a cable you’ve used to transfer photos. Plug it directly into your laptop and check the selector again.
+If no new entry appears, try a cable you’ve used to transfer photos. A charge-only cable can light up the board without carrying any data. Plug directly into your laptop and reopen the selector.
 
 ### Does your laptop see it?
 
-Compare Device Manager on Windows or the USB list in System Information on a Mac before and after plugging in. Still stuck? Bring the same board and cable to [Hack Night](/hack-night/first-visit/) at Purdue. Ask someone to try that pair on their laptop so you can change just one thing at a time.
+Open Device Manager on Windows or **System Information → USB** on a Mac. Look for a new device when you plug in. If nothing changes, try the same board and cable on a second laptop at [Hack Night](/hack-night/first-visit/). That way you’re changing just one thing at a time.
