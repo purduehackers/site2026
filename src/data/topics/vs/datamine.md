@@ -1,11 +1,11 @@
 ---
-question: 'Can I do a data science project at Purdue Hackers as a first-year student or should I join The Data Mine?'
+question: 'Can I start a data science project in my first year at Purdue?'
 title: 'Hack Night vs. The Data Mine | Data science at Purdue'
 description: 'Start a data project at Purdue Hackers in your first year. Compare a Friday at Hack Night with The Data Mine’s seminar and Corporate Partners program.'
 heading:
   - 'Hack Night'
   - 'vs. Data Mine'
-lead: 'Bring a data project to Hack Night in your first week at Purdue. You can take a Data Mine seminar in your first year and apply to Corporate Partners in your second.'
+lead: 'You can bring your own dataset to Hack Night the week you get to Purdue. The Data Mine offers a first-year seminar for credit. Corporate Partners starts in your second year.'
 action:
   label: 'Join us on Friday'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/vs/datamine.webp'
 alt: 'A cheeseburger beside a stopwatch marked at the five sample lunch waits of 2, 3, 4, 5 and 26 minutes.'
 jump: 'What can I try in my first year?'
 section: 'Lunch rush'
-summary: 'How long do you wait for lunch on a typical day? Time your next few trips to the same dining court. Start when you get in line and stop when you reach the front.'
+summary: 'Time five trips through the line at your dining court. Start when you join the line and stop when you reach the front. How long should a friend budget for lunch?'
 inset:
   label: 'Five sample waits'
   text: 'For waits of 2, 3, 4, 5 and 26 minutes, the median is 4 minutes. The average is 8. Which would you tell a friend with ten minutes to spare?'
