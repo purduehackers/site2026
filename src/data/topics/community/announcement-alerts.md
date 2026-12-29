@@ -1,11 +1,11 @@
 ---
-question: 'How do I get weekly emails about Purdue Hackers events or change my reminders?'
+question: 'How do I choose which Purdue Hackers event emails I get?'
 title: 'Choose your Purdue Hackers event emails and reminders'
 description: 'Get a Monday email when a Purdue Hackers event matches your interests. Pick which reminders, confirmations and organizer updates you want to keep.'
 heading:
   - 'Event'
   - 'emails'
-lead: 'Turn on Weekly recommendations in Purdue Hackers Events and choose your interests. We’ll send one email on Mondays when there’s a match.'
+lead: 'Open Notification settings in Purdue Hackers Events. You can turn on Weekly recommendations for a Monday email when events match your interests, or just keep your RSVP reminders.'
 action:
   label: 'Open notification settings'
   href: 'https://events.purduehackers.com/notifications'
@@ -16,7 +16,7 @@ section: 'Your inbox'
 summary: 'If we ask for an email, enter the address you use to RSVP and choose Email me a private link. Open it within 24 hours. If you already see the switches, you can start there.'
 inset:
   label: 'Just the shows'
-  text: 'To hear about every show in the Monday email, select All shows. Leave the other two interests unchecked to keep that email focused on shows.'
+  text: 'For a Monday email about shows only, select All shows and leave the other two interests unchecked.'
 next:
   - label: 'Put events on your calendar'
     href: '/community/event-calendar/'
@@ -28,10 +28,10 @@ next:
 
 In [Notification settings](https://events.purduehackers.com/notifications), you can use your past RSVPs to find similar events. You can also pick All workshops, All shows or both. Choose at least one interest while Weekly recommendations is on.
 
-### Keep the messages you use
+### Skip a recurring reminder
 
-Event reminders give you a heads-up before something you signed up for. Organizer updates are messages from the people running it. If you like getting a receipt and a calendar invite as soon as you sign up, keep RSVP confirmations on.
+To stop the emails before each Hack Night while keeping reminders for workshops, leave Event reminders on. If you see Hack Night reminders underneath, uncheck just that box.
 
-### Take a break from recommendations
+### Save your choices
 
-During a busy stretch of classes, switch off Weekly recommendations and leave your reminders on. Click Save settings and look for the confirmation. Changing these email preferences keeps your RSVPs in place.
+Keep RSVP confirmations on for a receipt and calendar invite. Organizer updates come from the people running the event. Click Save settings and look for “Settings saved.” You’ll keep your RSVPs, including recurring ones.
