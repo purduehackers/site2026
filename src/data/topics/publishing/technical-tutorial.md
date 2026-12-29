@@ -1,5 +1,5 @@
 ---
-question: 'How do I write a technical tutorial another Purdue student can follow?'
+question: 'How do I write a technical tutorial with a worked example?'
 title: 'Write a technical tutorial with a worked example | Purdue Hackers'
 description: 'Write a tutorial with a worked example from the Purdue Hackers Sign. Show how to scale a model, catch a missing step and test the draft with a friend.'
 heading:
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/publishing/technical-tutorial.webp'
 alt: 'A bookshelf and its one-fifth scale model sit beside a yellow ruler marked at five equal intervals.'
 jump: 'Teach someone to scale a model'
 section: 'Two sizes'
-summary: 'The Purdue Hackers Sign is a meter tall. We also built a tiny one at a fifth of the size. Say you want to teach someone to make their own miniature. What would you tell them to measure first?'
+summary: 'We built a miniature Purdue Hackers Sign a fifth as tall as the original. Here’s how we’d teach someone to scale down a project of their own.'
 inset:
-  label: 'An opening to try'
-  text: 'Measure the height of your original in millimeters. The big Sign is 1,000 mm tall. Divide that by 5 and you get 200 mm for the little one.'
+  label: 'A worked example'
+  text: 'The big Sign is 1 meter tall. Convert that to 1,000 mm, then divide by 5. The little Sign should be 200 mm tall.'
 next:
   - label: 'Find the full-size glider Sign'
     href: '/hack-night/glider-sign/'
@@ -26,12 +26,12 @@ next:
 
 ### Put the result in sight
 
-Start your tutorial with the [photo of the little Sign in front of the big one](https://blog.purduehackers.com/posts/sign). Give the reader a chance to guess how many little Signs would stack up to the height of the big one.
+Start with the [photo of the little Sign in front of the big one](https://blog.purduehackers.com/posts/sign). Label the height of each one. A reader can check the answer to your calculation right there.
 
 ### Find the step you skipped
 
-Ask a classmate to shrink a 60 cm shelf to the same scale. If they get 12 mm, you’ve found a gap in your instructions. Show the conversion right before the division. The shelf is 600 mm wide, so the model should be 120 mm wide.
+Give a friend your draft and ask them to draw a 60 cm shelf at the same scale. Ask for the width in millimeters. If they write 12 mm, ask them to show you the math. Check which units they used before dividing by 5.
 
-### Give the reader a way to check
+### Write the check into your tutorial
 
-End with a test they can do with a ruler. Mark five model widths along the edge of a table. Does the line measure 60 cm? Try the revised tutorial with someone else and see where they pause.
+Show the conversion right before the division. The shelf is 600 mm wide, so the model should be 120 mm wide. Have your reader mark five model widths along the edge of a table and measure the whole line. They should get the original 60 cm back.
