@@ -5,9 +5,9 @@ description: 'Share a keyboard with a friend at Purdue Hack Night. Take turns ty
 heading:
   - 'Pair'
   - 'programming'
-lead: 'Try pair programming at Purdue Hack Night on Fridays in BHEE 270/280. Bring one laptop. One of you types while the other thinks through the next move, then you swap.'
+lead: 'Come to Hack Night on Fridays at 8pm in BHEE 270/280 during the semester. Share a laptop and take turns coding a button that picks a lunch spot.'
 action:
-  label: 'Plan a Friday together'
+  label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/hack-night/pair-programming.webp'
 alt: 'A mechanical keyboard with the yellow F and J keys lifted above their switches and an arrow curving each way.'
@@ -24,14 +24,29 @@ next:
     href: '/purdue/mixed-majors/'
 ---
 
-### Start with something that runs
+### Make the first click work
 
-Open a personal project on the laptop you brought to [Hack Night](/hack-night/first-visit/). A button that always shows the same lunch spot is plenty. Click it together so you both know where you’re starting.
+At [Hack Night](/hack-night/first-visit/), have the driver save this as `lunch.html` and open it in a browser. The navigator predicts what you’ll see on the second click.
 
-### Talk through one change
+```html
+<button>Pick lunch</button>
+<script>
+  const spots = [
+    "Deli", "Taco truck", "Diner"
+  ]
+  const button =
+    document.querySelector("button")
+  let index = 0
+  button.onclick = () => {
+    button.textContent = spots[index]
+  }
+</script>
+```
 
-The navigator reads out the next two spots. The driver adds them to the list and finds the line that picks a name. If your friend knows the exact line, have them describe where to look so you can find it yourself.
+### Get to the taco truck
 
-### Swap when the button works
+Right now the button always says Deli. Have the navigator point out which number picks a spot on the list. The driver can add `index += 1` right after the line that changes the button text. Save the file, refresh and click twice.
 
-Pass the laptop across the table once the button advances from the first spot to the second. Now it’s your turn to predict what happens at the end of the list. Reset the program and read off your four guesses while your friend clicks through them.
+### Switch drivers
+
+Pass the keyboard across the table when you get to Taco truck. Click twice more. There’s no fourth spot. Have the new driver replace the line you added with `index = (index + 1) % spots.length`. The `%` gives you the remainder, so after 2 the index wraps back to 0. Refresh and check all four clicks together.
