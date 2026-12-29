@@ -1,22 +1,22 @@
 ---
 question: 'Where can I find beginner workshops at Purdue?'
 title: 'Find a beginner workshop at Purdue | Purdue Hackers'
-description: 'Filter Purdue Hackers events for workshops, check what you need to know before you go and get an email when a new workshop is coming up.'
+description: 'Find beginner workshops on Purdue Hackers Events, check what to bring and sign up for a Monday email when a workshop is coming up.'
 heading:
   - 'Find a'
   - 'workshop'
-lead: 'Open Purdue Hackers Events and choose Workshop under Category. Start with Upcoming, then check the next Hack Night for sessions happening during the night.'
+lead: 'Choose Workshop under Category on Purdue Hackers Events. Look under Upcoming for a session that welcomes beginners, then check what you’ll need to bring.'
 action:
   label: 'Browse our workshops'
   href: 'https://events.purduehackers.com/?cat=workshop'
 photo: '../../../assets/topics/art/workshops/find-a-workshop.webp'
 alt: 'A magnifying glass enlarges a circled day on a spiral-bound desk calendar.'
-jump: 'Which one should I try?'
+jump: 'How to pick your first workshop'
 section: 'Your pick'
-summary: 'What would you love to walk out knowing how to do? A language you’ve never touched can be a great place to start. Look for “no experience required” in the event details.'
+summary: 'A language you’ve never touched can be a great place to start. Check what the host expects you to know and what they’ll walk you through together.'
 inset:
   label: 'Ask about the first step'
-  text: '“I’ve written a few lines of Python in a browser. Will we go through how to run a program on my laptop together?”'
+  text: 'I’ve only used Python in a browser. Will we go through how to run a program on my laptop together?'
 next:
   - label: 'Get your laptop ready'
     href: '/workshops/laptop-setup/'
@@ -26,12 +26,12 @@ next:
 
 ### Read the invitation
 
-Open the event that caught your eye. Check the time, room and anything the host asks you to bring. Use the RSVP button if you see one. If you’re curious about a prerequisite, drop the link and your question in [our Discord](https://discord.gg/5paFjKzdPE).
+Look for “no experience required” in the event details. Check the time, room and anything the host asks you to bring. If you’re unsure about a prerequisite, drop the link and your question in [our Discord](https://discord.gg/5paFjKzdPE). Use the RSVP button if you see one.
 
-### Look inside Hack Night
+### If Upcoming is empty
 
-Students also run workshops at [Hack Night](/hack-night/first-visit/). Check [the next listing](https://events.purduehackers.com/events/hack-night) for a topic and start time. When there’s no session listed, you can still bring an idea and spend Friday trying it with us.
+Students also run workshops at [Hack Night](/hack-night/first-visit/). Check [the next listing](https://events.purduehackers.com/events/hack-night) for a topic and start time. If there’s no workshop listed, you can still spend Friday trying something new with us.
 
 ### Get the next one by email
 
-Open [Notification settings](https://events.purduehackers.com/notifications), follow the email link if prompted and turn on Weekly recommendations. Choose All workshops and save. If you only want workshops, leave the other interests unchecked.
+Open [Notification settings](https://events.purduehackers.com/notifications). If prompted, choose **Email me a private link** and open it from your inbox. Turn on **Weekly recommendations**, check **All workshops** and choose **Save settings**. Keep any other interests you want. You’ll get an email on Mondays when there’s a match.
