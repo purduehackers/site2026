@@ -87,12 +87,16 @@ test('the founders invitation shows the next public meetup and a first visit to 
     page.includes('https://events.purduehackers.com/events/hack-night')
   );
   assert.doesNotMatch(page, /<(?:canvas|script|input|form)\b/);
-  const photos = Array.from(
-    page.matchAll(/\.\.\/assets\/hack-night\/[0-9]+\.webp/g)
-  );
-  assert.equal(new Set(photos.map(([filename]) => filename)).size, 2);
+  assert.doesNotMatch(page, /\.\.\/assets\/hack-night\//);
+  const images = Array.from(page.matchAll(/\.\.\/assets\/[\w-]+\.webp/g));
+  assert.deepEqual(images.map(([filename]) => filename).sort(), [
+    '../assets/founders-build.webp',
+    '../assets/purdue-founders-card.webp',
+  ]);
+  assert.equal((page.match(/<img\b/g) ?? []).length, 1);
   assert.equal((page.match(/fetchpriority="high"/g) ?? []).length, 1);
-  assert.match(page, /loading="lazy"/);
+  assert.match(page, /src=\{controller\.src\}/);
+  assert.match(page, /alt=\{alt\}/);
   assert.ok(
     page.includes('href="#hack-night"') && page.includes('id="hack-night"')
   );
@@ -100,7 +104,7 @@ test('the founders invitation shows the next public meetup and a first visit to 
   assert.match(page, /<time datetime=/);
   assert.match(page, /next\.room/);
   assert.doesNotMatch(page, /blog\.purduehackers\.com/);
-  for (const [photo] of photos) {
+  for (const [photo] of images) {
     const path = new URL('../src/pages/' + photo, import.meta.url);
     const image = await readFile(path);
     assert.equal(image.toString('ascii', 8, 12), 'WEBP');

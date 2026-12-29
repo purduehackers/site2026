@@ -1,37 +1,56 @@
 ---
 import NightLayout from '../layouts/NightLayout.astro';
 import preview from '../assets/purdue-founders-card.webp';
-import room from '../assets/hack-night/3609.webp';
-import photo from '../assets/hack-night/3631.webp';
+import controller from '../assets/founders-build.webp';
+import Inset from '../components/topics/Inset.astro';
+import { typeSize } from '../lib/topicContent';
+import { GOOGLE_MAPS_URL } from '../lib/seo';
 import { getNextHackNight } from '../lib/nextHackNight';
 
 const next = await getNextHackNight();
+const heading = ['Meet your', 'cofounder'];
+// Only link the trial after its guide ships. No request to the content API.
+const trial = Object.keys(
+  import.meta.glob('../data/topics/founders/cofounder-trial.md', {
+    query: '?raw',
+  })
+).length
+  ? '/founders/cofounder-trial/'
+  : undefined;
 const alt =
-  'Two people on a couch at Hack Night comparing what’s on their laptops.';
+  'One student connects a cable while another presses a yellow key on the controller they’re building together.';
 ---
 
 <NightLayout
   title="Purdue Founders | Find a cofounder at Hack Night"
   description="Meet Purdue founders at Hack Night. Find a cofounder, work on your startup together and demo it at midnight. Fridays at 8pm in Brown Family Hall."
   image={preview}
-  imageAlt="Meet your cofounder at Hack Night. Two hackers working side by side on a Friday at Purdue."
+  related={trial ? [trial] : undefined}
+  imageAlt={heading.join(' ') + '. ' + alt}
 >
   <main id="main" class="font-polysans">
-    <div class="founders">
-      <h1 class="font-pixel-hackers">Meet your<br />cofounder</h1>
+    <div
+      class="founders"
+      style={{
+        '--size': typeSize(heading, 40, 9.2),
+        '--compact': typeSize(heading, 89, 14.2),
+      }}
+    >
+      <h1 class="font-pixel-hackers">{heading[0]}<br />{heading[1]}</h1>
       <div class="scene">
         <img
-          src={photo.src}
-          width={photo.width}
-          height={photo.height}
+          src={controller.src}
+          width={controller.width}
+          height={controller.height}
           fetchpriority="high"
           alt={alt}
         />
       </div>
       <div class="invitation">
         <p>
-          Building a startup at Purdue? Spend a Friday night working on it
-          alongside 120+ other hackers.
+          Building a startup at Purdue? Bring your prototype to Hack Night. Sit
+          down with someone new at 8pm and demo what you built together at
+          midnight.
         </p>
         <a
           class="next"
@@ -50,7 +69,10 @@ const alt =
             </p>
           ) : (
             <p class="when font-inconsolata">
-              Fridays during the semester <span>BHEE 270/280</span>
+              Fridays at 8pm{' '}
+              <span>
+                <a href={GOOGLE_MAPS_URL}>BHEE 270/280</a>
+              </span>
             </p>
           )
         }
@@ -67,34 +89,37 @@ const alt =
           We take over rooms 270 and 280 in Brown Family Hall at 8pm. If you go
           to Purdue, you’re invited.
         </p>
-        <div class="print-photo">
-          <img
-            src={room.src}
-            width={room.width}
-            height={room.height}
-            alt="People working together around long tables in Brown Family Hall at Hack Night."
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        <Inset
+          item={{
+            label: 'A first message',
+            text: '“I’ve had your demo open in a tab all week. I’ve got an idea for the next version. Want to work on it together at Hack Night this Friday?”',
+          }}
+        />
       </div>
       <div>
         <h3 id="introductions">Before Friday</h3>
         <p>
-          Look through <a href="https://ships.purduehackers.com/"
+          Take a look at <a href="https://ships.purduehackers.com/"
             >what people have shipped</a
-          >. If you see someone working on a problem you care about, ask them to
-          meet up at Hack Night. Starting a company? Post what you’re building
-          and who you’d love to meet in <a href="https://discord.gg/5paFjKzdPE"
-            >#introductions on Discord</a
-          >.
+          >. When you find something you love, message the person who made it.
+          You can also post a link to your own project in <a
+            href="https://discord.gg/5paFjKzdPE">#introductions on Discord</a
+          > and tell us who you’d love to meet.
         </p>
         <h3 id="cofounders">At 8pm</h3>
         <p>
           The best way to get to know a potential cofounder is to build
-          something together. You’ve got four hours until demos. Grab a table,
-          open up your prototype and decide what you want to show the room at
-          midnight.
+          something together. Pick one thing you both want to show the room in
+          four hours. Halfway through, switch seats and pick up where the other
+          person left off.
+          {
+            trial && (
+              <>
+                {' '}
+                Try our <a href={trial}>one-night cofounder project</a>.
+              </>
+            )
+          }
         </p>
         <h3 id="checkpoints">Midnight demos</h3>
         <p>
@@ -114,6 +139,7 @@ const alt =
     isolation: isolate;
     display: grid;
     grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: calc(100svh - 3rem);
     padding: clamp(6.5rem, 14.5svh, 10rem) 5vw clamp(1.6rem, 5svh, 4rem);
     overflow: clip;
@@ -123,44 +149,22 @@ const alt =
     width: max-content;
     position: relative;
     margin-left: -0.025em;
-    font-size: min(8.25vw, 15svh);
-    line-height: 0.84;
+    font-size: min(var(--size), 15svh);
+    line-height: 0.88;
     font-weight: 400;
     text-transform: uppercase;
-    mix-blend-mode: difference;
+    text-shadow: 0 0 0.28em #0009;
   }
   .scene {
     position: absolute;
-    width: min(83vw, 141svh);
-    right: -9vw;
-    top: 63%;
-    transform: translateY(-50%);
+    inset: 5% 0 0 auto;
+    width: 59vw;
     z-index: -1;
-    isolation: isolate;
-    mask-image:
-      radial-gradient(
-        ellipse 46% 54% at 49% 49%,
-        black 44%,
-        #000a 66%,
-        transparent 98%
-      ),
-      linear-gradient(transparent 8%, black 29%, black 72%, transparent 96%);
-    mask-composite: intersect;
-    filter: contrast(1.5);
   }
-  img {
+  .scene img {
     width: 100%;
-    height: auto;
-    filter: grayscale(1) brightness(1.18);
-  }
-  .scene::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(#888 25%, #444 0 50%, #bbb 0 75%, #555 0) 0 0 /
-      4px 4px;
-    mix-blend-mode: overlay;
-    opacity: 0.74;
+    height: 100%;
+    object-fit: contain;
   }
   .invitation {
     width: min(32vw, 18.5em);
@@ -189,32 +193,35 @@ const alt =
     margin-top: 0.45em;
     font-size: 0.88em;
   }
+  .when a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-secondary);
+  }
+  .when a:hover {
+    color: var(--color-secondary);
+  }
   .when span::before {
     content: '·';
     margin-right: 0.72em;
   }
-  @media (max-width: 620px),
-    (max-width: 820px) and (min-height: 540px),
-    (max-aspect-ratio: 1/1) {
+  @media (max-width: 560px), (max-aspect-ratio: 1/1) {
     .founders {
       padding-block: max(5.6rem, 10svh) max(1.6rem, 4svh);
-      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(min(72vw, 45svh), 1fr) auto;
     }
     h1 {
-      font-size: min(14.8vw, 11.4svh);
+      font-size: min(var(--compact), 12svh);
     }
     .scene {
       position: relative;
-      right: auto;
-      top: auto;
-      transform: none;
-      width: min(138vw, max(26rem, 78svh));
-      justify-self: center;
-      margin: max(-9vw, -7svh) -24vw;
-      mask-image:
-        radial-gradient(ellipse 55% 52% at 49% 50%, black 48%, transparent 98%),
-        linear-gradient(transparent 5%, black 28%, black 74%, transparent 97%);
-      align-self: center;
+      width: auto;
+      inset: auto;
+      margin: 0 -4vw;
+    }
+    .scene img {
+      position: absolute;
+      inset: 0;
     }
     .invitation {
       margin-top: 0;
@@ -230,18 +237,16 @@ const alt =
       margin-top: 1em;
     }
   }
-  @media (min-width: 621px) and (max-height: 539px) {
+  @media (min-width: 561px) and (max-height: 660px) and (orientation: landscape) {
     .founders {
       padding-block: 4.9rem 1.35rem;
       min-height: max(22rem, 100svh);
     }
     h1 {
-      font-size: min(6.65vw, 13svh);
+      font-size: min(var(--size), 11.5svh);
     }
     .scene {
-      right: -7vw;
-      top: 60%;
-      width: min(75vw, 153svh);
+      width: 52vw;
     }
     .invitation {
       width: min(37vw, 24rem);
@@ -284,6 +289,7 @@ const alt =
     color: var(--color-secondary);
   }
   .details {
+    --yellow: var(--color-secondary);
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     align-items: start;
@@ -317,28 +323,6 @@ const alt =
     text-decoration-thickness: 1.4px;
     text-underline-offset: 0.17em;
     text-decoration-color: var(--color-secondary);
-  }
-  .print-photo {
-    position: relative;
-    isolation: isolate;
-    margin-top: 1.65em;
-  }
-  .print-photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.72;
-    object-fit: cover;
-    object-position: 50% 60%;
-    filter: grayscale(1) contrast(1.23);
-  }
-  .print-photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(#888 25%, #444 0 50%, #bbb 0 75%, #555 0) 0 0 /
-      4px 4px;
-    mix-blend-mode: overlay;
-    opacity: 0.7;
   }
   @media (max-width: 820px) {
     .details {
