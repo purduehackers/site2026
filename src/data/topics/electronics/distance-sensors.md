@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/electronics/distance-sensors.webp'
 alt: 'An ultrasonic range finder and a smaller optical distance sensor beside a ruler.'
 jump: 'Test the space around your target'
 section: 'Two marks'
-summary: 'Say you’re making a game where sliding a box across a table moves a paddle on screen. Mark the two ends of the slide with tape. Measure both distances from the face of the sensor.'
+summary: 'Make a game controller out of a box. Sliding it toward or away from the sensor moves a paddle on screen. Mark both ends of the slide with tape and measure from the face of the sensor.'
 inset:
   label: 'Example game'
   text: 'Set the left edge of the screen at 15 cm and the right edge at 55 cm. With the box 35 cm away, the paddle should sit in the middle.'
@@ -26,12 +26,12 @@ next:
 
 ### Give sound a way back
 
-The [HC-SR04](https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/overview) times an echo. A broad, hard face on the box gives sound a good path back to the sensor. Turn the box at an angle and the echo can bounce off toward the next table.
+The [HC-SR04](https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/overview) times an echo. A broad, hard face on the box gives sound a good path back. Turn the box at an angle and the echo can bounce toward the next table. The module’s Echo pin sends a 5 V signal. Use a voltage divider before connecting it to a 3.3 V input.
 
 ### Choose what fits in view
 
-The [VL53L1X](https://www.pololu.com/product/3415) times reflected light. Its usual field of view is 27 degrees. You can narrow it in software if the sensor also sees a cup beside the track.
+The [VL53L1X](https://www.pololu.com/product/3415) times reflected light. Its full field of view is typically 27 degrees. If it picks up a cup beside the track, shrink the region of interest (ROI) in software to narrow the view.
 
 ### Play a round at Hack Night
 
-Bring the box and your ruler to [Hack Night](/hack-night/first-visit/). Ask someone to slide the box between your marks while you watch the readings. Try a round with the cup in place and another with it gone. Does the paddle follow the box both times?
+At [Hack Night](/hack-night/first-visit/), ask someone to stop the box at 15, 35 and 55 cm while you watch the readings. Repeat with a cup beside the track. If the paddle gets stuck, check whether the reported distance matches the cup’s position.
