@@ -5,7 +5,7 @@ description: 'Use your homepage for the Purdue Hackers webring and link to the p
 heading:
   - 'Webring'
   - 'vs. Ships'
-lead: 'Give the Purdue Hackers webring your homepage. On Ships, send people straight to the thing you just made. If you just launched your personal site, the same URL can work for both.'
+lead: 'Give the Purdue Hackers webring your homepage. On Ships, link straight to the thing you just made, even if that’s the homepage itself.'
 action:
   label: 'Explore the webring'
   href: 'https://ring.purduehackers.com/'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/vs/webring-or-ships.webp'
 alt: 'A hand cursor touches the yellow wing of a folded paper crane.'
 jump: 'Which link should I share?'
 section: 'Paper cranes'
-summary: 'Say your portfolio has a dozen projects. A visitor from the ring can browse all twelve. Someone who clicked a photo of your paper crane wants to fold one.'
+summary: 'Your homepage can show a dozen projects. Give the person who clicked a photo of your paper crane a link straight to the first fold.'
 inset:
   label: 'Two links on one site'
-  text: 'Use your homepage for the ring. If your folding instructions live halfway down it, give that section the ID “cranes” and add #cranes to the URL you post on Ships.'
+  text: 'If the instructions are halfway down your homepage, give their heading the HTML ID “cranes” and share the URL with #cranes at the end.'
 next:
   - label: 'Add your homepage to the ring'
     href: '/publishing/join-webring/'
@@ -24,13 +24,13 @@ next:
     href: '/publishing/ships-link/'
 ---
 
-### Where do you want a neighbor to land?
+### A homepage for the ring
 
-A visitor can arrive from either neighbor in [the ring](https://ring.purduehackers.com/). Give them a little introduction and a few things to explore. Keep the [three webring links](https://github.com/purduehackers/webring#want-to-join) visible on that homepage so they can continue their trip.
+Members and alumni link their personal sites together in [the ring](https://ring.purduehackers.com/). Keep the [three webring links](https://github.com/purduehackers/webring#want-to-join) visible on your homepage so visitors can continue to a neighbor’s site.
 
-### Where does the first fold happen?
+### A shortcut to the first fold
 
-For [Ships](https://ships.purduehackers.com/), copy the address that opens your instructions. Post it in **#ship** on [Discord](https://discord.gg/5paFjKzdPE) with a photo of the finished crane and the size of paper to start with.
+Open your link in a new tab. If it takes you straight to the first fold, post it in **#ship** on [Discord](https://discord.gg/5paFjKzdPE) with a photo of the finished crane and the size of paper to start with. The post appears on [Ships](https://ships.purduehackers.com/).
 
 ### What if the homepage is the project?
 
