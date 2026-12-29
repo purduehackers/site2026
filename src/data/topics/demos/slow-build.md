@@ -13,9 +13,9 @@ photo: '../../../assets/topics/art/demos/slow-build.webp'
 alt: 'A neon diner and its glowing sign reflect in a puddle, with part of the building drawn in wireframe.'
 jump: 'Prepare the two renders'
 section: 'Same frame'
-summary: 'Say you’ve spent Friday getting the neon sign outside a diner to reflect in a puddle. Save the finished frame where you can open it while Blender works on a copy of the scene.'
+summary: 'To show a neon sign reflected in a puddle, keep the camera and frame number the same. Save the full render first. In Blender’s render window, choose Image, then Save As.'
 inset:
-  label: 'Label both windows'
+  label: 'Example labels'
   text: '“Rendering live · 480 × 270” and “Rendered earlier · 1920 × 1080 · 21 minutes.” Time your own render and use the dimensions from your file.'
 next:
   - label: 'Compare your preview and final frame'
@@ -26,11 +26,11 @@ next:
 
 ### Try a quarter of the width
 
-In Blender’s [output settings](https://docs.blender.org/manual/en/latest/render/output/properties/format.html), set the resolution percentage to 25% in your copy. That cuts each dimension to a quarter. Time a test run at [Hack Night](/hack-night/first-visit/) so you know how far it gets while you talk.
+In a copy of your Blender file, open the [output settings](https://docs.blender.org/manual/en/latest/render/output/properties/format.html) and set Percentage to 25%. At 1920 × 1080, that gives you a 480 × 270 preview. Time a test run at [Hack Night](/hack-night/first-visit/) so you know how far it gets while you talk.
 
 ### Start the preview in front of us
 
-Show the frame number and start the render. Point out the sign and tell us where its reflection should land. If the preview is still running, leave it going and switch to the image you saved earlier.
+Open the saved image beside Blender. Close private windows and pause notifications. At Checkpoints, share the screen with both windows so we can follow when you switch. Start the preview and point out where the reflection should land.
 
 ### Read the reflection
 
