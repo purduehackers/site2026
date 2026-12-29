@@ -7,7 +7,7 @@ heading:
   - 'one canvas'
 lead: 'Share your canvas at Checkpoints and have a friend draw on it from a second laptop. Give each of you a different pen color so we can see who drew what.'
 action:
-  label: 'Find a demo partner'
+  label: 'How to find a teammate'
   href: '/projects/teammates/'
 photo: '../../../assets/topics/art/demos/two-people.webp'
 alt: 'Two pens draw a smiling potato with round glasses, one in yellow ink and one in ivory.'
@@ -16,7 +16,7 @@ section: 'Your move'
 summary: 'Try finishing each other’s drawings. You draw the outline of a potato. Your friend gets to pick its face. Leave the expression a surprise so you get to see it for the first time with us.'
 inset:
   label: 'A cue for your partner'
-  text: '“When you see me finish the outline on your screen, give it a face. When I see both eyes, I’ll add the glasses.”'
+  text: 'When the outline closes on your screen, give the potato a face. Once I see both eyes on mine, I’ll draw the glasses.'
 next:
   - label: 'Demo a new game mechanic'
     href: '/demos/gameplay/'
@@ -30,8 +30,8 @@ Open your app on both laptops at [Hack Night](/hack-night/first-visit/). Join th
 
 ### Let one person narrate
 
-Decide who’ll share their window and do the talking. Try a quick cue like “I’ve got the blue pen. Anything you see in orange is coming from the next table.” Keep the same window up through the whole exchange.
+Have the person drawing the outline share their window. Tell us which pen color is coming from the next table. Keep that one window up so we can watch your friend’s strokes arrive.
 
 ### Wait for the other person’s mark
 
-At [Checkpoints](/hack-night/checkpoints/), follow what appears on the canvas. If the glasses show up before the eyes, we’ve missed the handoff. If the drawing stalls, ask your partner what they can see. Did the last stroke appear on both screens?
+At [Checkpoints](/hack-night/checkpoints/), wait until both eyes land on your screen to start the glasses. If the face never shows up, ask your partner what they can see. A potato with eyes on one screen and a blank face on the other is a pretty good demo of a bug.
