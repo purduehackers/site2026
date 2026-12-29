@@ -5,7 +5,7 @@ description: 'Keep an Arduino button responsive between LED flashes. Save the ti
 heading:
   - 'Blink without'
   - 'missing taps'
-lead: 'Read the button every time through loop(). When it’s time to change the LED, flip it and save the time. Arduino’s millis() tells you how long it’s been since the sketch started.'
+lead: 'Read the button every time through loop(). Use millis() to check whether 500 ms have passed since the LED last changed, then flip it and save the time.'
 action:
   label: 'Open Blink Without Delay'
   href: 'https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/'
@@ -26,7 +26,7 @@ next:
 
 ### Remember the last change
 
-Declare an `unsigned long` called `lastFlip` outside `loop()` and start it at zero. That way it survives between passes. Inside the loop, read the button and store `millis()` in another `unsigned long` called `now`.
+Put `unsigned long lastFlip = 0;` outside `loop()` so it survives between passes. Inside `loop()`, read the button and set `unsigned long now = millis();` to get the time in milliseconds since the sketch started.
 
 ### Decide whether to blink
 
@@ -34,4 +34,4 @@ Remove the half-second delay. Put the code that toggles the LED inside `if (now 
 
 ### Try to sneak in a tap
 
-Press and release between flashes. Did the sketch catch it? The [alarm clock on the Purdue Hackers blog](https://blog.purduehackers.com/posts/i-reinvented-the-wheel) had a similar problem at Hack Night. Its buzzer kept the board busy during button presses. That project gave the buzzer a separate thread. For a blinking LED, one loop and a timestamp will do.
+Press and release the button while the LED is dark. Your sketch should respond before the light comes back on. Still missing taps? Check for other work that keeps `loop()` busy, like [playing a buzzer tone](https://blog.purduehackers.com/posts/i-reinvented-the-wheel) one pulse at a time.
