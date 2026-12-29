@@ -1,11 +1,11 @@
 ---
-question: 'What’s the difference between Purdue Hackers and Hack the Future for software designers and developers?'
+question: 'Can I design my own app or work with a nonprofit at Purdue?'
 title: 'Purdue Hackers vs. Hack the Future | Who’s the app for?'
 description: 'Try your own app at Hack Night or build software for a nonprofit at Purdue’s Hack the Future. See what designers and developers do on each project.'
 heading:
   - 'Hack Night'
   - 'vs. HTF'
-lead: 'Have an app you want to use yourself? Bring it to Hack Night. At Hack the Future, you apply to join a team that builds software for a nonprofit over the school year.'
+lead: 'At Purdue Hackers’ Hack Night, you pick the app you want to build. At Hack the Future, you apply to work with a nonprofit on software for its staff or community.'
 action:
   label: 'Try your app at Hack Night'
   href: '/hack-night/first-visit/'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/vs/hack-the-future.webp'
 alt: 'Two wire-bound calendar blocks marked 7 and 8 with yellow arrows showing a swap.'
 jump: 'Who decides what the app does?'
 section: 'Shift swaps'
-summary: 'Imagine making a tool for trading volunteer shifts. You’ve sketched a button that lets two people swap. Does the coordinator need to approve it? The answer changes what you show both volunteers after they tap Swap.'
+summary: 'Two volunteers tap Swap. Who’s working Saturday? If a coordinator has to approve the change first, both people need to see that the swap is pending.'
 inset:
   label: 'Try this in Figma'
   text: 'Make two versions of the confirmation screen. One says “You’re on for Saturday.” The other says “Waiting for approval.”'
@@ -30,7 +30,7 @@ At [Hack Night](https://events.purduehackers.com/events/hack-night), ask someone
 
 ### Ask the person running the schedule
 
-[Hack the Future](https://www.htfpurdue.org/) teams meet with nonprofit staff to decide what to build. A designer could watch a coordinator handle a swap, then draw the steps in Figma. A developer could make sure both volunteers see the new schedule after approval.
+[Hack the Future](https://www.htfpurdue.org/) teams meet with nonprofit staff to decide what to build. For a shift swap, the designer can watch a coordinator handle a request and draw the steps in Figma. The developer can check that both volunteers see the new schedule after approval.
 
 ### Pick a role
 
