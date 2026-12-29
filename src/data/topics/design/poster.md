@@ -1,5 +1,5 @@
 ---
-question: 'How do I lay out a student event poster in Canva for my Purdue club?'
+question: 'How do I lay out a student event poster in Canva?'
 title: 'Design a student event poster in Canva | Purdue Hackers'
 description: 'Lay out a poster for your Purdue club in Canva. Give the event a headline, keep the time and room together and try a quick readability check.'
 heading:
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/design/poster.webp'
 alt: 'A sample paper airplane contest poster places a folded plane between the headline and the time and room.'
 jump: 'Plan the reading order'
 section: 'First glance'
-summary: 'Here’s a poster we’d love to see on the way to class at Purdue. Imagine your club is hosting a paper airplane contest. You’ve got one sheet of paper to get someone curious.'
+summary: 'Make a poster for a paper airplane contest at Purdue. Someone walking past it on the way to class should know they can show up empty-handed and fold a plane at the door.'
 inset:
   label: 'A headline to try'
   text: 'How far can you throw a sheet of paper? Fold a plane at the door and take three shots at the distance record.'
@@ -30,8 +30,8 @@ Put the question across the top in two or three big lines. Draw one plane flying
 
 ### Leave room for the room
 
-Keep the day, start time, building and room number in a single text box. Give that block more space above it than you leave between its lines. Put the club name and how to enter underneath.
+Borrow the date, time and room from your club’s next meeting for the draft. Put them together in one text box and include the building name. Give that block more space above it than you leave between its lines. Put your club name and how to enter underneath.
 
-### Shrink the whole page
+### Give it a few seconds
 
-At [Hack Night](/hack-night/first-visit/), zoom out until the poster is about as wide as your palm. What catches your eye first? If you can read the club name before you can find the contest, swap their type sizes. Zoom back in and check that someone can find where to go next.
+At [Hack Night](/hack-night/first-visit/), show the poster to someone across the table for a few seconds. Hide it and ask what they’d get to do. If they remember the club name but miss the contest, swap the type sizes. Show it again and have them point to the time and room.
