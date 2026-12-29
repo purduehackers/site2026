@@ -130,6 +130,8 @@ test('students can find a collaborator and join Checkpoints without waiting for 
   assert.equal((invitation.match(/class="next"/g) ?? []).length, 1);
   for (const text of [
     'Purdue founders',
+    'Purdue Hackers’ Hack Night',
+    'Come with an idea',
     'cofounder',
     'Friday',
     'Brown Family Hall',
