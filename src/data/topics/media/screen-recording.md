@@ -1,22 +1,22 @@
 ---
-question: 'How can I record a short demo of my app on Windows or Mac at Purdue?'
+question: 'How do I record part of my screen on Windows or Mac for an app demo?'
 title: 'Record an app demo on Windows or Mac | Purdue Hackers'
-description: 'Frame one interaction in your Purdue project with Snipping Tool on Windows 11 or Screenshot on Mac. Keep the click and its result in view.'
+description: 'Record a five-second app demo with Snipping Tool on Windows 11 or Screenshot on Mac. Frame one click and the result so both are visible on a phone.'
 heading:
   - 'Record your'
   - 'screen'
-lead: 'Draw a recording box around the control you’re about to use and the part of the app that changes. Leave a second on either side of the click.'
+lead: 'Press Windows + Shift + R on Windows 11 or Shift + Command + 5 on Mac. Frame the spot you’ll click and the part of your app that changes.'
 action:
-  label: 'Open the Windows guide'
+  label: 'Read the Snipping Tool guide'
   href: 'https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots'
 photo: '../../../assets/topics/art/media/screen-recording.webp'
 alt: 'A paint bucket fills a pixel lightning bolt inside a dashed recording selection.'
-jump: 'Which keys start a recording?'
+jump: 'Record a five-second demo'
 section: 'One click'
-summary: 'Imagine you made a pixel editor at Hack Night. We want to see what happens when you drop a color into a shape. Pick the color ahead of time and leave the paint bucket selected.'
+summary: 'Try a five-second demo in a pixel editor. Draw the outline of a lightning bolt, pick yellow and select the paint bucket before you start recording.'
 inset:
   label: 'Five seconds'
-  text: 'Start on an empty outline of a lightning bolt. Move the cursor inside, click once and slide it off the canvas. Let us see the whole yellow bolt.'
+  text: 'Hold on the empty bolt for a second. Move the cursor inside, click once and slide it off the canvas. Give us a second to see the whole yellow bolt.'
 next:
   - label: 'Talk through one click'
     href: '/media/voiceover/'
@@ -30,7 +30,7 @@ Pause notifications and hide the sidebars you won’t use. Zoom in until someone
 
 ### Pick your recorder
 
-On Windows 11, press Windows + Shift + R, drag over the area you want and select Start. On a [Mac](https://support.apple.com/en-us/102618), press Shift + Command + 5, choose Record Selected Portion, adjust the box and click Record.
+In Snipping Tool on Windows 11, drag over the canvas and select Start. In Screenshot on a [Mac](https://support.apple.com/en-us/102618), choose Record Selected Portion, adjust the box and click Record.
 
 ### Watch the cursor
 
