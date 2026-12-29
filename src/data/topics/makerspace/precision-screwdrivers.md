@@ -1,19 +1,19 @@
 ---
-question: 'Where can I use an iFixit precision screwdriver set for tiny screws at Purdue?'
+question: 'Where can I use an iFixit precision screwdriver set at Purdue?'
 title: 'Use an iFixit precision screwdriver set at Purdue | Purdue Hackers'
 description: 'Find an iFixit screwdriver set in BHEE 280N at Purdue. Check for the bit you need and make a paper map to keep tiny screws in the right places.'
 heading:
   - 'Tiny'
   - 'screws'
-lead: 'Our iFixit precision screwdriver set is in BHEE 280N. If your project needs a particular bit, send us its name or a photo of the screw head in #makerspace.'
+lead: 'You can use our iFixit precision screwdriver set in BHEE 280N during staffed hours. Send us the bit name or a photo of the screw head in #makerspace.'
 action:
-  label: 'Check for a bit'
+  label: 'Ask about a bit on Discord'
   href: 'https://discord.gg/5paFjKzdPE'
 photo: '../../../assets/topics/art/makerspace/precision-screwdrivers.webp'
 alt: 'A precision driver and bit kit beside six screws arranged on a paper map.'
 jump: 'How to keep track of tiny screws'
 section: 'Draw a map'
-summary: 'Taking apart a mechanical keyboard? Lay it on a piece of paper and trace the outline. Mark the spacebar edge so you’ll know which way the drawing goes when you flip the keyboard over.'
+summary: 'Before you take the screws out of a mechanical keyboard, flip it over and trace it on paper. Mark the edge nearest the spacebar. Draw a circle for each screw in the bottom of the case.'
 inset:
   label: 'Six screws, two lengths'
   text: 'Draw two rows of three circles. If the two short screws came from the corners nearest the spacebar, mark those circles with an S.'
@@ -26,7 +26,7 @@ next:
 
 ### Find the bit name
 
-Check the tool list in the guide for your keyboard model. Copy the letters and the number next to the bit. The [makerspace directory](https://makerspace.purduehackers.com/#tools) lists the iFixit set, so ask us about individual bits before heading over.
+Our [tool list](https://makerspace.purduehackers.com/#tools) shows the kit. To check for a specific bit, copy its letters and number from your keyboard’s repair guide into your message. Check [staffed hours](https://makerspace.purduehackers.com/hours) and [ping us for entry](https://makerspace.purduehackers.com/#visit) before you leave.
 
 ### Give each layer a page
 
