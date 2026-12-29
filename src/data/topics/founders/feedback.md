@@ -18,8 +18,8 @@ inset: 'test'
 next:
   - label: 'Find a teammate at Purdue'
     href: '/projects/teammates/'
-  - label: 'Show the new version at midnight'
-    href: '/hack-night/checkpoints/'
+  - label: 'Plan a customer interview'
+    href: '/founders/customer-interviews/'
 ---
 
 ### Ask about the last time
