@@ -5,7 +5,7 @@ description: 'Test a camera idea at Purdue Hackers on Friday. Find a related Ver
 heading:
   - 'Hack Night'
   - 'vs. VIP'
-lead: 'Bring an experiment you’re curious about to Hack Night. For a research project you can work on across semesters with faculty and graduate mentors, look at Purdue VIP.'
+lead: 'You can try a research idea at Hack Night before you join a Purdue VIP team. Bring a question on Friday and run an experiment you can show at midnight.'
 action:
   label: 'Find the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/vs/vip.webp'
 alt: 'A webcam lens points toward a yellow sticky note with a folded corner on a spiral notebook.'
 jump: 'Try a camera experiment'
 section: 'One question'
-summary: 'Can your webcam spot a yellow sticky note against a busy background? At Purdue Hackers we’d start with the camera on your laptop and a stack of notes.'
+summary: 'Can your webcam spot a yellow sticky note against a busy background? Bring your laptop and a stack of notes. Start with one note on an empty table.'
 inset:
   label: 'A test worth keeping'
   text: 'Take ten photos with the note and ten without it. If your code finds nine notes but flags three empty frames, save all four mistakes.'
