@@ -1,5 +1,5 @@
 ---
-question: 'How do I cut a seamless video loop of a moving project at Purdue?'
+question: 'How do I make a video loop without a jump at the cut?'
 title: 'Cut a seamless loop of a moving project | Purdue Hackers'
 description: 'Find two frames where your project is moving the same way. Cut one cycle in Adobe Premiere and check the join for a pause or a jump.'
 heading:
@@ -7,13 +7,13 @@ heading:
   - 'video loop'
 lead: 'Film several repeats with the camera still. Find the same pose twice, moving in the same direction, and cut just before the second copy of that pose.'
 action:
-  label: 'See Premiere’s editing tools'
-  href: 'https://helpx.adobe.com/premiere/desktop/edit-projects/intro-to-editing/edit-video-in-premiere.html'
+  label: 'See Premiere’s Razor tool'
+  href: 'https://helpx.adobe.com/premiere/desktop/edit-projects/trim-clips/cut-clips.html'
 photo: '../../../assets/topics/art/media/loop.webp'
 alt: 'Solid and dashed paper wings show three points in one turn of a hand-built crank.'
 jump: 'Where should the loop end?'
 section: 'One flap'
-summary: 'Take a paper bird you’ve built at Hack Night. Its wing passes the beak twice per flap. We’d start the loop as the wingtip crosses the beak on the way up and cut the next time it does that.'
+summary: 'On a paper bird, the wingtip can pass the beak twice per flap. Use the beak as your mark. Watch for the wingtip to cross it on the way up, then wait for the next upward crossing.'
 inset:
   label: 'Count the frames'
   text: 'If the wing crosses upward in frames 12 and 42, keep frames 12 through 41. That’s 30 frames, exactly one second on a 30 fps timeline.'
@@ -26,7 +26,7 @@ next:
 
 ### Pick a steady stretch
 
-Let the motor settle into a rhythm. Watch the bird’s shadow and the edges of the table, too. A hand reaching into the background will give away the cut even if the wings line up perfectly.
+If you’re filming at Hack Night, aim the camera at a blank wall behind the bird. Turn the crank at a steady pace. Someone walking past the table will give away the cut even if the wings line up perfectly.
 
 ### Step through the flap
 
@@ -34,4 +34,4 @@ In Adobe Premiere, click the timeline and use the left and right arrows to move 
 
 ### Play three copies in a row
 
-[Copy the clip](https://helpx.adobe.com/premiere/desktop/edit-projects/change-clip-sequence/copy-and-paste-clips.html) twice and line up all three copies edge to edge. If the wing hangs in place, check for a repeated frame. If it skips ahead, extend the end by one frame. Once it looks smooth, export just the middle copy for a player set to repeat.
+[Copy the clip](https://helpx.adobe.com/premiere/desktop/edit-projects/change-clip-sequence/copy-and-paste-clips.html) twice and line up all three copies edge to edge. Step through the join. The wingtip should move about as far from frame 41 to 12 as it did from 40 to 41. If it hangs, check for a repeated frame. Export one flap and set your player to repeat.
