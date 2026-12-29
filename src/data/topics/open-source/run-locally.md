@@ -1,11 +1,11 @@
 ---
-question: 'How do I clone and run a Purdue Hackers website on my laptop?'
+question: 'How do I clone and run the Purdue Hackers blog on my laptop?'
 title: 'Run the Purdue Hackers blog locally | GitHub setup'
-description: 'Clone our blog, install its dependencies and preview a Markdown edit on your laptop. Start with Git, Node.js 22 and pnpm 9.'
+description: 'Clone the Purdue Hackers blog with Git, start a local preview with Node.js 22 and pnpm 9, then edit the greeting in hello.mdx.'
 heading:
   - 'Run our blog'
   - 'locally'
-lead: 'You can try a change to the Purdue Hackers blog on your own laptop. The Markdown posts work locally with Git, Node.js 22 and pnpm 9.'
+lead: 'Clone the Purdue Hackers blog, open its folder and run pnpm install followed by pnpm dev. You can preview posts on your laptop without newsletter credentials.'
 action:
   label: 'Open the blog repository'
   href: 'https://github.com/purduehackers/blog'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/open-source/run-locally.webp'
 alt: 'A silver laptop with a yellow Enter key shows a terminal prompt and localhost:3000.'
 jump: 'From a fresh clone to a live edit'
 section: 'Check tools'
-summary: 'Open a terminal in the folder where you keep your projects. Check the tools you have installed so you can spot a version mismatch before you download anything.'
+summary: 'Open a terminal in the folder where you keep your projects. The blog uses Node.js 22 and pnpm 9. You’ll also need Git to download a copy.'
 inset:
   label: 'Version check'
-  text: 'Run git --version, node --version and pnpm --version separately. Check for Git, Node v22.x and pnpm 9.x.'
+  text: 'Run git --version, node --version and pnpm --version separately. Look for a Git version, a Node version starting with v22 and a pnpm version starting with 9.'
 next:
   - label: 'Document a tricky setup step'
     href: '/open-source/fix-the-docs/'
@@ -26,12 +26,12 @@ next:
 
 ### Make a copy on your laptop
 
-On [the blog’s GitHub page](https://github.com/purduehackers/blog), click Code, select HTTPS and copy the address. Type `git clone` followed by a space, paste the address and press Enter. When the download finishes, run `cd blog`.
+Run `git clone https://github.com/purduehackers/blog.git` to download [our blog](https://github.com/purduehackers/blog). When it finishes, run `cd blog` to enter the project folder.
 
 ### Start the preview
 
-Run `pnpm install` to download the packages the blog uses. Once that finishes, run `pnpm dev` and leave the terminal open. Visit `localhost:3000` in your browser or use the address printed in the terminal if that port was busy.
+Run `pnpm install` to download the packages the blog uses. Once that finishes, run `pnpm dev` and leave the terminal open. Open the address it prints in your browser, usually `http://localhost:3000`.
 
 ### Make one word change
 
-Open a Markdown file in `src/content/blog`. Use the [filename rule in our guide](https://github.com/purduehackers/blog/blob/main/docs/content.md) to find it in the preview. For example, a file called `robot.md` would appear at `/posts/robot`. Change a word in the first paragraph, save and check the page. Undo your edit and save again.
+Open `src/content/blog/hello.mdx` in your editor. The [filename gives you the address](https://github.com/purduehackers/blog/blob/main/docs/content.md), so visit `/posts/hello` on your local site. Change `HELLO THERE!` to `HELLO PURDUE!` and save. Look for the new greeting in the first paragraph. Undo your edit, save and press Ctrl+C in the terminal to stop the preview.
