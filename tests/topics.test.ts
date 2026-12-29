@@ -6,6 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { renderTopic, typeSize } from '../src/lib/topicContent';
 import { resolveLink, topicPaths } from '../src/lib/topicPaths';
+import {
+  guideIndex,
+  guideWords,
+  searchGuides,
+  supplementalWords,
+} from '../src/lib/guideSearch';
 import { canonicalUrl } from '../src/lib/seo';
 
 // Tests run in Bun. Keep its YAML reader out of the production dependency tree.
@@ -86,7 +92,7 @@ test('a single guide is useful on its own and cross-links appear as other guides
   const [both] = topicPaths([source, topic(first)]);
   const example = '### When?\n\nCome to [Hack Night](' + path + ').';
   const destination = 'https://events.purduehackers.com/events/hack-night';
-  assert.equal(resolveLink(path, alone.props.published), destination);
+  assert.equal(resolveLink(path, alone.props.published).href, destination);
   assert.ok(
     renderTopic(example, alone.props.published).includes(
       'href="' + destination + '"'
@@ -104,6 +110,75 @@ test('a single guide is useful on its own and cross-links appear as other guides
     renderTopic('<script>alert(1)</script>', alone.props.published),
     /<script>/
   );
+});
+
+test('actions name their actual destination until a linked guide ships', () => {
+  const empty = new Set<string>();
+  const feedback = '/founders/feedback/';
+  const badges = '/hack-night/badge-design/';
+  const print = '/hardware/3d-printed-enclosures/';
+  const all = new Set([feedback, badges, print]);
+  assert.equal(resolveLink(badges + '#artwork', all).href, badges + '#artwork');
+  assert.deepEqual(
+    resolveLink(badges + '#artwork', empty),
+    resolveLink(badges, empty)
+  );
+  assert.equal(
+    resolveLink(feedback, empty).label,
+    'Meet other founders at Purdue'
+  );
+  assert.equal(
+    resolveLink(badges, empty).href,
+    'https://github.com/purduehackers/badge-designs'
+  );
+  assert.equal(resolveLink(print, empty).label, 'Sign in to submit a print');
+  for (const url of [feedback, print]) {
+    const markup = 'Try [this exercise](' + url + ').';
+    assert.doesNotMatch(renderTopic(markup, empty), /href=/);
+    assert.match(renderTopic(markup, empty), /this exercise/);
+    assert.ok(renderTopic(markup, all).includes('href="' + url + '"'));
+  }
+  for (const url of all) assert.deepEqual(resolveLink(url, all), { href: url });
+});
+
+test('search finds plain questions and distinguishes topics from passing mentions', () => {
+  const row = (label: string, id: string, title: string, description = '') => {
+    const words = guideIndex(label, id, '', title);
+    return {
+      topic: guideWords(label).join(' '),
+      id,
+      words,
+      extra: supplementalWords(words, description)?.split(' ') ?? [],
+    };
+  };
+  const firstVisit = row(
+    'Hack Night',
+    first,
+    'Your first Hack Night | Fridays at 8pm'
+  );
+  const hours = row('Makerspace', 'makerspace/hours', 'Visit the shop');
+  const trial = row(
+    'Founders',
+    'founders/cofounder-trial',
+    'A cofounder trial run'
+  );
+  const comparison = row(
+    'Comparisons',
+    'vs/libraries-3d-printing',
+    '3D printing at WALC',
+    'Bring this to Hack Night after class.'
+  );
+  const rows = [firstVisit, hours, trial, comparison];
+  const find = (query: string) => Array.from(searchGuides(rows, query));
+  assert.deepEqual(find('when is Hack Night?'), [firstVisit]);
+  assert.deepEqual(find('Friday'), [firstVisit]);
+  assert.deepEqual(find('hacknight'), [firstVisit]);
+  assert.deepEqual(find('maker space hours'), [hours]);
+  assert.deepEqual(find('find a co-founder'), [trial]);
+  assert.deepEqual(find('3-d printing at WALC'), [comparison]);
+  assert.deepEqual(find('wALc'), [comparison]);
+  assert.deepEqual(find('zzqx'), []);
+  assert.deepEqual(find(''), rows);
 });
 
 test('the display face fits wide and narrow labels in their column', () => {
@@ -147,6 +222,7 @@ test('all topic sources have working links, local artwork and distinct share ima
       return {
         id: file.slice(0, -3),
         data,
+        hasExampleCode: /^\x60{3}\w+/m.test(body),
         links: [...links, data.action.href],
         art: digest(img),
         preview: digest(preview),
@@ -160,8 +236,15 @@ test('all topic sources have working links, local artwork and distinct share ima
   for (const page of sources) {
     for (const url of page.links) {
       if (url.startsWith('https://') || url === '/purdue-founders/') continue;
-      if (url.startsWith('#')) assert.equal(url, '#' + page.data.inset);
-      else assert.ok(resolveLink(url, urls));
+      if (url === '#code') assert.ok(page.hasExampleCode, page.id);
+      else if (url.startsWith('#'))
+        assert.equal(
+          url,
+          typeof page.data.inset === 'string'
+            ? '#' + page.data.inset
+            : '#example'
+        );
+      else assert.ok(resolveLink(url, urls).href);
     }
   }
   const home = await readFile(resolve(root, 'src/pages/index.astro'), 'utf8');
