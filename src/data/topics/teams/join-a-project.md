@@ -5,7 +5,7 @@ description: 'Ask a Purdue project team for a sample, offer one small contributi
 heading:
   - 'Join a'
   - 'project'
-lead: 'Already have a project in mind? Ask the team what’s still open. Offer to finish one piece this week and get a copy of a similar piece they’ve already used.'
+lead: 'Find a project you like on Purdue Hackers Ships and ask its creator on Discord if they’d like help. Offer one thing you can finish this week and ask for an example.'
 action:
   label: 'Browse Purdue Hackers Ships'
   href: 'https://ships.purduehackers.com/'
@@ -13,9 +13,9 @@ photo: '../../../assets/topics/art/teams/join-a-project.webp'
 alt: 'A yellow leaf, its pencil study in a field notebook and a sharpened pencil.'
 jump: 'How to offer your first piece'
 section: 'A field guide'
-summary: 'Imagine you’ve seen a field guide to trees at Purdue on Ships. You walk past a tree on the way to class every day and you’d love to add it. Here’s what we’d ask.'
+summary: 'For a field guide to trees at Purdue, we’d offer to draw a tree we walk past every day.'
 inset:
-  label: 'A first message'
+  label: 'Sample message'
   text: 'Are you still taking entries for the guide? I can draw the tree outside my dorm by Friday. Could you send me a finished page and tell me who checks the drawings?'
 next:
   - label: 'Plan your first meeting together'
@@ -34,4 +34,4 @@ Put your pencil sketch next to the sample at the same size. Send both to the per
 
 ### Stick around for the edit
 
-At [Hack Night](/hack-night/first-visit/), sit with the person laying out the guide. Watch them drop your drawing into the page. If you enjoyed that, ask which tree you can take next.
+Meet the person laying out the guide at [Hack Night](/hack-night/first-visit/). Try your drawing on the page together. If you enjoyed that, ask which tree you can take next.
