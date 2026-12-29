@@ -1,22 +1,22 @@
 ---
-question: 'How do I report my campus pilot results and decide whether to expand?'
+question: 'How do I report pilot results and decide whether to try a second group?'
 title: 'Report your startup pilot results at Purdue | Purdue Hackers'
 description: 'Show a Purdue student group what changed during your pilot, how much help you gave and what would justify trying it with a second team.'
 heading:
   - 'Share your'
   - 'pilot results'
-lead: 'Show the group what changed during your pilot and where you stepped in. If you had to do part of the job yourself, try it again with the same group first.'
+lead: 'Show the group how often they hit their goal without your help, both before and during the pilot. If you had to step in to reach the target, try again with the same group.'
 action:
-  label: 'How we tested midnight demos'
-  href: 'https://blog.purduehackers.com/posts/how-we-cracked-demos'
+  label: 'Read the sample pilot report'
+  href: '#example'
 photo: '../../../assets/topics/art/startups/pilot-results.webp'
 alt: 'A magnifying glass enlarges a basketball photo on a contact sheet with caption lines and a yellow circle.'
-jump: 'Should we try a second team?'
+jump: 'Compare two issues'
 section: 'By deadline'
-summary: 'Say the sports desk at a Purdue student paper tries your caption reminder tool for one issue. The editor wants seven of eight photos ready for layout without anyone chasing down a caption.'
+summary: 'The sports editor at a student paper wants seven of eight photo captions in by the deadline without anyone following up by hand. Here’s how we’d report a trial of a reminder app.'
 inset:
-  label: 'A report to the editor'
-  text: 'Last issue, six of eight captions came in on time without a nudge. This time seven arrived on time. Two of those seven needed a message from me. Five made it with the tool alone.'
+  label: 'Sample report to the editor'
+  text: 'Last issue, 6 of 8 captions came in on time without a personal reminder. This issue, 7 came in on time, but I had to chase down 2 of them. That puts us at 5 of 8, one fewer than last issue.'
 next:
   - label: 'Choose what to keep building'
     href: '/startups/first-version/'
@@ -26,12 +26,12 @@ next:
 
 ### Show where you helped
 
-Pull up the two photos that took an extra message. Did both come in after the tool sent its only reminder? Draw the order of events for the editor so they can check your explanation.
+For each caption you chased down, line up the photo upload, the automatic reminder and your message. A photo uploaded at 6:05pm would miss a 6pm reminder. Ask the editor to check that timeline with you.
 
-### Recommend a repeat
+### Test the timing
 
-If both photos missed the reminder, try sending it when each photo arrives. Ask the sports desk for one more issue with the same deadline and let the tool handle every reminder.
+If both photos missed the reminder, try sending it when each photo arrives. At [Hack Night](/hack-night/first-visit/), test with one upload before 6pm and one after. Check that each gets exactly one reminder.
 
-### Give the editor a choice
+### Decide with the editor
 
-If seven of eight captions make it unaided, ask whether another desk wants to try. If the editor still has to chase people, offer to stop there. Take both counts to [Hack Night](/hack-night/first-visit/) and ask a teammate what they’d change before trying again.
+Ask the sports desk for one more issue with the same deadline. If at least seven of eight captions come in on time without a personal reminder, ask whether another desk wants to try. If you miss that target again, offer to stop there.
