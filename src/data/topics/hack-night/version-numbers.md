@@ -5,7 +5,7 @@ description: 'Read the numbers on a Hack Night badge, look up the Friday it came
 heading:
   - 'Hack Night'
   - 'numbers'
-lead: 'At Purdue Hackers, we number Hack Nights like software releases. The first number tells you which era of Hack Night you’re looking at. The rest tells you which night it was.'
+lead: 'We number Hack Nights like software releases. The first number marks a big change to Hack Night and the number after the dot usually goes up by one each Friday we meet.'
 action:
   label: 'Browse past Hack Nights'
   href: 'https://events.purduehackers.com/?cat=hack-night'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/hack-night/version-numbers.webp'
 alt: 'A metal box of Hack Night photos has dividers marked 7.9, 7.10 and 7.11.'
 jump: 'Which Friday was that?'
 section: 'After the dot'
-summary: 'Read 7.10 out loud as “seven dot ten.” It comes right after 7.9. If you’re sorting your Hack Night photos, keep 7.1 and 7.10 in separate folders. They’re nine Hack Nights apart.'
+summary: 'Read 7.10 as “seven dot ten.” It comes right after 7.9. If you’re sorting your Hack Night photos, keep 7.1 and 7.10 in separate folders.'
 inset:
   label: 'One more dot'
-  text: '7.11, 7.11.1 and 7.11.2 each have their own event page. Copy the whole number when you’re looking for a particular Friday.'
+  text: 'A number like 7.11.2 gets its own event page. Copy all three parts when you look it up or you could end up with photos from 7.11 instead.'
 next:
   - label: 'Match a stamp to its Friday'
     href: '/passports/stamp-index/'
@@ -26,11 +26,11 @@ next:
 
 ### When does the first number change?
 
-We bump it when something big about Hack Night changes. Weekly midnight demos started at 5.0. We gave them the name [Checkpoints](/hack-night/checkpoints/) at 5.2. You can follow those changes through [our history of Hack Night](https://blog.purduehackers.com/posts/how-we-cracked-demos).
+When midnight demos became a weekly part of Hack Night, we called that night 5.0. Two Fridays later, at 5.2, we named the demos [Checkpoints](/hack-night/checkpoints/). We wrote about [how we got there](https://blog.purduehackers.com/posts/how-we-cracked-demos).
 
 ### Find the night you remember
 
-Take the number from a badge or a photo of the welcome board and look under Past in [our event archive](https://events.purduehackers.com/?cat=hack-night). The listings are grouped by semester. Use Load more to go back further.
+Take the number from a badge or a photo of the welcome board and look under **Past** in [our event archive](https://events.purduehackers.com/?cat=hack-night). The listings are grouped by semester. Use **Load more** to go back further.
 
 ### Missing the number?
 
