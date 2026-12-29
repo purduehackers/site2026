@@ -1,5 +1,5 @@
 ---
-question: 'How can I document a project so another Purdue student can build it?'
+question: 'How do I write a build guide someone else can follow?'
 title: 'Write a guide to rebuilding your project | Purdue Hackers'
 description: 'Turn a finished project into a one-page guide another Purdue student can follow. Include the parts, assembly order and a photo of the hidden pieces.'
 heading:
@@ -7,13 +7,13 @@ heading:
   - 'build guide'
 lead: 'Lay out the pieces for a second copy of your project. Give each piece a name, photograph the order they go together and put the matching files beside the instructions.'
 action:
-  label: 'Find a second builder'
-  href: '/projects/teammates/'
+  label: 'See the assembly card'
+  href: '#example'
 photo: '../../../assets/topics/art/projects/rebuild-guide.webp'
 alt: 'An exploded lunch spinner shows a brass fastener, a yellow arrow, a paper washer and the illustrated dial below.'
 jump: 'Draft a one-page guide'
 section: 'In order'
-summary: 'Making a spinner to settle where to get lunch after class? A photo of the dial won’t show the tiny spacer under the arrow. Put a side view right beside that step.'
+summary: 'A spinner can settle where to get lunch after class. A photo from above hides the little paper washer that lets the arrow turn. Take a side view before you close the fastener.'
 inset:
   label: 'Assembly card'
   text: 'Thread one brass paper fastener through the arrow, one paper washer and the dial, in that order. Spread the legs on the back, leaving the arrow room to turn.'
@@ -26,7 +26,7 @@ next:
 
 ### Start with what to print
 
-Put the editable drawing and a printable PDF in the same folder. Give the print instructions at the top. “Print one copy on cardstock at actual size. The dial should measure 12 cm across.” Add the fastener to the parts list.
+Put the editable drawing and a printable PDF in the same folder. Tell the reader to print one copy on cardstock at actual size and check that the dial measures 12 cm across before cutting. Include the brass fastener on the parts list.
 
 ### Show the part that disappears
 
@@ -34,4 +34,4 @@ Draw the washer between the dial and the arrow. Use the same word for it in the 
 
 ### Let someone else do the building
 
-At [Hack Night](/hack-night/first-visit/), offer another Purdue student the parts and the page. When they ask which side faces up, add an arrow to the photo. Give them the revised page to keep.
+At [Hack Night](/hack-night/first-visit/), hand someone the parts and the page. If they ask which side faces up, label the photo. Have them flick the arrow. If it sticks, add a note to loosen the fastener a little and try again.
