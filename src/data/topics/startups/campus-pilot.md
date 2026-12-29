@@ -1,22 +1,22 @@
 ---
-question: 'How small should my startup’s first pilot at Purdue be?'
+question: 'How small should my startup’s first pilot be?'
 title: 'Plan your first campus pilot at Purdue | Purdue Hackers'
 description: 'Give your startup’s first Purdue pilot a clear start and finish. Pick one crew, follow a job they repeat and write down what you’ll leave alone.'
 heading:
   - 'Your first'
   - 'campus pilot'
-lead: 'Try one step of a routine twice with the same group at Purdue. For a costume tracker, we’d start with the crew putting the coats away after rehearsal.'
+lead: 'Try one step of a routine twice with the same group. For a costume tracker, we’d start with one rack of coats and two dress rehearsals.'
 action:
-  label: 'Meet other Purdue founders'
-  href: '/purdue-founders/'
+  label: 'See the one-sentence plan'
+  href: '#example'
 photo: '../../../assets/topics/art/startups/campus-pilot.webp'
 alt: 'A braided theater coat on a hanger with a yellow barcode tag tied to its shoulder.'
-jump: 'What belongs in the pilot?'
+jump: 'What to include in the pilot'
 section: 'One rack'
-summary: 'Picture a theater group with hundreds of costumes. The person about to turn off the lights has a much smaller question. Which coats are still backstage?'
+summary: 'Before the wardrobe crew can turn out the lights, they need to know which coats are missing from rack B. Let them keep assigning costumes and handling repairs the way they do now.'
 inset:
-  label: 'Our pilot in one sentence'
-  text: 'For two dress rehearsals, the wardrobe crew will scan coats as they hang them on rack B and check the missing list before they leave.'
+  label: 'A one-sentence pilot plan'
+  text: 'For two dress rehearsals, the crew will scan each coat as it goes back on rack B and check the list of missing coats before they leave.'
 next:
   - label: 'Set a baseline before rehearsals'
     href: '/startups/pilot-metrics/'
@@ -24,14 +24,14 @@ next:
     href: '/startups/pilot-backup/'
 ---
 
-### Follow a coat home
+### Follow a coat backstage
 
-Walk the route with the wardrobe crew. Does the coat land on a chair, go into a laundry bag or make it straight to its hanger? Ask where the crew considers it returned. That’s where the scan happens.
+Walk the route with the crew. Some coats may go straight into a laundry bag. Start with a rack where the crew expects every coat back on its hanger.
 
-### Decide what stays the same
+### Start a fresh list each night
 
-The crew can keep assigning costumes and handling repairs the way they do now. Start each rehearsal with a list of the coats that went out from rack B. You’ve got everything you need to try the return step.
+List the coats that went out from rack B. Keep the scans from each rehearsal separate. A coat that came back yesterday should still show up as missing if someone’s wearing it tonight.
 
-### Try the awkward case
+### Hide a tag
 
-At [Hack Night](/hack-night/first-visit/), stick three paper tags on the table. Scan two and put the third in your pocket. Can your teammate tell you exactly which coat to go looking for? Bring that version to rehearsal.
+At [Hack Night](/hack-night/first-visit/), make three tags for rack B. Scan B1 and B3. Keep B2 in your pocket. Hand your teammate the phone and ask which coat to look for. The only one on the list should be B2.
