@@ -1,11 +1,11 @@
 ---
-question: 'Which way should I orient a 3D print for strength at Purdue?'
+question: 'Which way should I orient a 3D print for strength?'
 title: 'Orient a 3D print for strength | Purdue Hackers'
 description: 'See why an L-shaped bookend can be stronger printed on its side. Choose the face that touches the bed in the Purdue Hackers print queue.'
 heading:
   - 'Orient your'
   - '3D print'
-lead: 'Picture a book leaning against your printed bookend. It pushes the upright away from the base. Lay the bookend on its side so each layer runs around the bend.'
+lead: 'Lay an L-shaped bookend on its side so each layer runs around the bend. That strengthens the corner where a leaning book pushes the upright away from the base.'
 action:
   label: 'Choose a print orientation'
   href: 'https://print.purduehackers.com/submit'
@@ -26,12 +26,12 @@ next:
 
 ### Find the bend
 
-Hold the base of a bookend against a table. Imagine pushing the top outward. The inside corner opens up. If you print the bookend standing upright, that pull can separate the first few layers of the back from the base.
+Hold the base of a bookend against a table and push the top gently outward. The inside corner opens up. On a bookend printed upright, that pull can separate the first few layers of the back from the base.
 
 ### Put the L on the bed
 
-Upload the STL to the [Purdue Hackers print queue](https://print.purduehackers.com/submit). Choose **Lay on face** and click the flat side shaped like an L. Look down at the bed. You should see both legs of the L.
+Choose your STL in [PrintHive](https://print.purduehackers.com/submit). Click **Lay on face**, then the highlighted side shaped like an L. Check the dimensions below the model. The miniature should measure 40 × 40 × 15 mm.
 
 ### Compare two prints
 
-Try a second miniature with the base down. Keep the material, walls and infill the same. Slide a few pocket notebooks against each one and look closely at the inside corners. Bring both to [Hack Night](/hack-night/first-visit/) so we can try them too.
+For a comparison at [Hack Night](/hack-night/first-visit/), print a second miniature with the base down. Keep the material, walls and infill the same. Lean the same stack of pocket notebooks against each one and look at where the layers meet the corner.
