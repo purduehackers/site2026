@@ -1,11 +1,11 @@
 ---
-question: 'How do I fix a non-manifold STL before printing it at Purdue?'
+question: 'How do I fix a non-manifold STL in Autodesk Fusion?'
 title: 'Repair a non-manifold STL for 3D printing | Purdue Hackers'
 description: 'Tell a missing face from a real opening in your STL. Repair a keychain tag in Autodesk Fusion and check that the keyring still has a way through.'
 heading:
   - 'Repair an'
   - 'open mesh'
-lead: 'Keep a copy of your STL and find the broken edge in Autodesk Fusion. On a keychain tag, a missing triangle needs a patch. The hole for your keys can stay open.'
+lead: 'Open a copy of the STL in Fusion and choose Mesh → Prepare → Repair. On a keychain tag, patch the missing triangle and keep the hole for the keyring.'
 action:
   label: 'Open Fusion’s repair guide'
   href: 'https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-REPAIR.htm'
@@ -28,10 +28,10 @@ next:
 
 If you drew the tag in SOLIDWORKS, Fusion or Inventor, check the original cut. A ring that touches the tag along a single edge can cause trouble. Give the two pieces some overlap, join them into one solid and export again.
 
-### Have only the STL?
+### Repair a copy of the STL
 
-Insert the mesh in Fusion. Choose **Mesh → Prepare → Repair**, select the tag and try **Close Holes** for a missing face. Check **Detailed Analysis**. If a non-manifold edge remains, preview **One Touch Fix** on your copy and inspect what changed.
+Insert the mesh in Fusion. Choose **Mesh → Prepare → Repair**, select the tag and try **Close Holes** for a missing face. Turn on **Preview** and check **Detailed Analysis** for remaining errors. If a non-manifold edge remains, try **One Touch Fix** and inspect the ring before clicking **OK**.
 
 ### Look through the tag
 
-Slice the repaired copy lying flat. Move through the layers and follow the ring opening from bottom to top. Once you see an unbroken loop of plastic around an empty center, send the STL to [Purdue Hackers](https://print.purduehackers.com/submit).
+Export the repaired tag as an STL. In Bambu Studio or PrusaSlicer, slice it lying flat. Step through the layers around the hole. You should see an unbroken loop of plastic with an empty center from bottom to top. [Send us the repaired STL](https://print.purduehackers.com/submit).
