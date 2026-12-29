@@ -7,8 +7,8 @@ heading:
   - 'customer'
 lead: 'Pick a job someone at Purdue has to do over and over. For a carpool app, we’d start with the person who figures out how the whole team gets to every away game.'
 action:
-  label: 'Meet other Purdue founders'
-  href: '/purdue-founders/'
+  label: 'See who to ask first'
+  href: '#example'
 photo: '../../../assets/topics/art/founders/first-customer.webp'
 alt: 'A yellow car seen from above with one open seat and a team jersey hanging from its key ring.'
 jump: 'Narrow down who you mean'
@@ -26,12 +26,12 @@ next:
 
 ### Put the job in a sentence
 
-Try finishing “Every time ___ happens, I have to ___.” For our first customer, it’s “Every time the roster changes, I have to match players to cars all over again.”
+Include the moment the plan falls apart. For the carpool app, we’d write “When a driver drops out, I have to match everyone to cars all over again.”
 
 ### Check how often it comes up
 
-Ask who put the cars together for the last two trips. If a different player takes a turn every week, find out who keeps the list of drivers between games. Who has the whole season’s schedule on hand?
+Ask whoever arranged rides for the last game, “On how many different trips this semester did you have to redo the carpool after you assigned the cars?” If it’s happened on at least two trips, ask them to walk you through the most recent change.
 
 ### See who comes to mind
 
-Read your sentence to someone at [Hack Night](/hack-night/first-visit/). If they know a student who does exactly that for a dance team traveling to competitions, include them. Both people have to redo a carpool when the roster changes.
+Read your sentence to someone at [Hack Night](/hack-night/first-visit/) and ask who they know with that job. If a dance team comes to mind, ask for an introduction to the student who gets everyone to competitions. Ask them the same question about this semester’s trips.
