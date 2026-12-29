@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/grants/project-pitch.webp'
 alt: 'A paper bird flies across a miniature theater under a camera, with a matching bird sketched on a card in front.'
 jump: 'Try a three-sentence description'
 section: 'On paper'
-summary: 'Say you’re making a tiny theater that brings paper puppets to life. Here’s how we’d describe it for a Purdue Hackers µgrant.'
+summary: 'A tiny theater can already put a paper bird in flight. Add a camera and someone in the audience gets to draw the bird.'
 inset:
   label: 'Sample description'
   text: 'Draw a bird on a card and watch it fly across the stage. I can animate drawings I’ve scanned ahead of time. With a camera over the stage, I could try this with a card you draw on the spot.'
@@ -26,11 +26,11 @@ next:
 
 ### Give us a part to play
 
-Start with “interactive puppet theater.” What does the audience get to do? In this version, you draw the star of the show. That’s a good first sentence.
+“Interactive puppet theater” leaves us guessing what we’d do in the audience. Start with the card and a pen. We get to draw the star of the show.
 
 ### Zoom in on what works
 
-The bird already flies. The tricky bit is getting a new drawing into the scene while the audience is still there. If you’re at the sketch stage, walk us through the first experiment you’d run.
+In this example, the tricky bit is getting a new drawing into the scene while the audience is still there. If you’re at the sketch stage, walk us through the first experiment you’d run.
 
 ### Read it to a friend
 
