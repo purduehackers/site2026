@@ -5,7 +5,7 @@ description: 'Purdue Hackers runs Hack Night at Purdue HIVE in BHEE 270/280. Fin
 heading:
   - 'Purdue Hackers'
   - 'vs. HIVE'
-lead: 'Purdue Hackers is the student community that runs Hack Night. Purdue HIVE is the entrepreneurship center where we meet. On Fridays during the semester, we take over two rooms at 8pm.'
+lead: 'Purdue Hackers runs Hack Night in BHEE 270 and 280. The space is called Purdue HIVE. Come by at 8pm on a Friday during the semester and stay for midnight demos.'
 action:
   label: 'Come to Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -14,7 +14,7 @@ alt: 'Two open rooms marked 270 and 280, with laptops around a shared table and 
 place: '270/280'
 jump: 'Where to go in Brown Family Hall'
 section: 'Second floor'
-summary: 'If you saw HIVE on the door and Purdue Hackers on the event page, you’re in the right place. Head up to the second floor of Brown Family Hall in West Lafayette.'
+summary: 'If you saw HIVE on the door and Purdue Hackers on the event page, you’re in the right place. We meet on the second floor of Brown Family Hall in West Lafayette.'
 inset:
   label: 'Send this to a friend'
   text: 'Meet me upstairs at 8 on Friday. It’s Brown Family Hall, 465 Northwestern Ave. I’ll be outside 270.'
@@ -27,11 +27,11 @@ next:
 
 ### BHEE 270 and 280
 
-On Friday nights, walk into either room and grab a seat. Any Purdue student can [come to Hack Night](/hack-night/first-visit/). Bring what you’re working on, meet the people at your table and stick around for demos at midnight.
+Walk into either room at 8pm and grab a seat. Any Purdue student can [come to Hack Night](/hack-night/first-visit/). Bring what you’re working on, meet the people at your table and stick around for demos at midnight.
 
 ### BHEE 280N
 
-That extra letter matters. It’s the door to our [makerspace](https://makerspace.purduehackers.com/). If you’re here to pick up a print or solder a board, check [staffed hours](https://makerspace.purduehackers.com/hours) before you head over.
+BHEE 280N is the [Purdue Hackers makerspace](https://makerspace.purduehackers.com/). To pick up a print or solder a board, check [staffed hours](https://makerspace.purduehackers.com/hours) and [message us on Discord](https://makerspace.purduehackers.com/#visit) before you head over.
 
 ### Looking for the accelerator?
 
