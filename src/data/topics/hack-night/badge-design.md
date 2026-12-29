@@ -18,8 +18,8 @@ inset: 'artwork'
 next:
   - label: 'Make a Purdue Hackers passport'
     href: '/hack-night/passports/'
-  - label: 'Come to your first Hack Night'
-    href: '/hack-night/first-visit/'
+  - label: 'Turn a sketch into an SVG'
+    href: '/badges/sketch-to-svg/'
 ---
 
 ### Draw the badge
