@@ -26,7 +26,7 @@ next:
 
 ### Outlook on the web
 
-In Calendar, pick Add calendar and then Subscribe from web. Paste the address you copied from [our events page](https://events.purduehackers.com/) and save. A subscription picks up changes as Outlook refreshes. Uploading a file gives you a snapshot.
+In Calendar, select Add calendar, then Subscribe from web. Paste the address you copied from [our events page](https://events.purduehackers.com/) and select Import and Save. Updates can take a day or more, so check the listing for room changes before you leave.
 
 ### Google Calendar
 
@@ -34,4 +34,4 @@ Use a browser on your computer. Click the plus next to Other calendars and choos
 
 ### Apple Calendar on Mac
 
-Open the File menu and choose New Calendar Subscription. Paste the address and click Subscribe. Give the calendar a name and a color. Choose iCloud under Location if you’d like to see it on your iPhone too.
+Open the File menu and choose New Calendar Subscription. Paste the address and click Subscribe. Give the calendar a name. Choose iCloud under Location to see it on your other iCloud devices, then click OK.
