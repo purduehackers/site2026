@@ -5,15 +5,15 @@ description: 'Make a field of 400 tiny wind vanes in p5.js. Change the scale of 
 heading:
   - 'Draw a'
   - 'flow field'
-lead: 'Imagine 400 tiny wind vanes on Purdue’s Memorial Mall. Give each vane a direction based on its position and watch a wind pattern appear as p5.js draws the rows.'
+lead: 'Use Perlin noise to pick an angle for each of 400 tiny wind vanes. Nearby vanes point in similar directions, so you can trace the wind across the grid.'
 action:
-  label: 'Start drawing in p5.js'
+  label: 'Open the p5.js Web Editor'
   href: 'https://editor.p5js.org/'
 photo: '../../../assets/topics/art/creative-coding/flow-field.webp'
 alt: 'Four hundred yellow and silver lines with dotted tips turn in groups across a dark contour map.'
 jump: 'Turn a grid into a wind map'
 section: 'Wind vanes'
-summary: 'Our flow field gives every spot on a grid a direction. We’ll use Perlin noise to give nearby vanes similar angles. Change how far apart the samples are and you can go from a steady breeze to little swirls.'
+summary: 'We’ll draw one vane per frame, starting in the top left. The gold dot at the tip tells you which way the wind blows.'
 inset:
   label: 'Check the grid'
   text: 'The first row runs from (10, 10) to (390, 10). Vane 21 starts a new row at (10, 30). The last one lands at (390, 390).'
@@ -24,14 +24,39 @@ next:
     href: '/lightning-time/day-poster/'
 ---
 
-### Lay out 20 rows
+### Fill in the map
 
-In the [p5.js editor](https://editor.p5js.org/), move the background line into `setup()` below the 400 by 400 canvas. Add `noiseSeed(8)` on the next line. Inside the empty `draw()`, write `const i = frameCount - 1`, `const x = 10 + (i % 20) * 20` and `const y = 10 + floor(i / 20) * 20` on separate lines.
+In the [p5.js Web Editor](https://editor.p5js.org/), replace the contents of `sketch.js` with this sketch. Press Play and watch the rows fill in.
 
-### Turn each vane
+```javascript
+const zoom = 100;
 
-Continue in `draw()` with `translate(x, y)` and `rotate(TWO_PI * noise(x / 100, y / 100))`. On the next two lines, put `line(-8, 0, 8, 0)` and `circle(8, 0, 4)`. The little dot marks which way the vane points.
+function setup() {
+  createCanvas(400, 400);
+  background(20);
+  noiseSeed(8);
+}
+
+function draw() {
+  const i = frameCount - 1;
+  const x = 10 + (i % 20) * 20;
+  const y = 10 + floor(i / 20) * 20;
+  translate(x, y);
+  rotate(TWO_PI * noise(x / zoom, y / zoom));
+
+  stroke('silver');
+  line(-8, 0, 8, 0);
+  noStroke();
+  fill('gold');
+  circle(8, 0, 4);
+  if (i === 399) noLoop();
+}
+```
+
+### Read a row
+
+The first two vanes sit at x = 10 and x = 30. Divide by 100 and [`noise()`](https://p5js.org/reference/p5/noise/) gets 0.1 and 0.3, just 0.2 apart. We multiply each result by `TWO_PI`, one full turn in radians. A result of 0.25 gives the vane a quarter turn. Its gold tip points down.
 
 ### Change the wind
 
-End `draw()` with `if (i === 399) noLoop()` and press Play. Try changing both 100s to 250 and run it again. You’re sampling [noise](https://p5js.org/reference/p5/noise/) closer together. Look for bigger patches of vanes turning the same way.
+Set `zoom` to `250` and press Play again. The samples are now 0.08 apart. Look for bigger patches of vanes pointing the same way. Leave `noiseSeed(8)` alone so you’re zooming in on the same field.
