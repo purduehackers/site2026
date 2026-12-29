@@ -1,5 +1,5 @@
 ---
-question: 'What goes in a parts list for a hardware project at Purdue?'
+question: 'What goes in a parts list for a hardware project?'
 title: 'Make a hardware parts list for a Purdue Hackers µgrant'
 description: 'Turn a sketch into a bill of materials for your Purdue project. Count repeated parts, record the dimensions that matter and save the exact variant.'
 heading:
@@ -7,18 +7,18 @@ heading:
   - 'parts list'
 lead: 'Start with a drawing of your project. Give each distinct part a row in your list and mark every place it goes on the drawing with that row number.'
 action:
-  label: 'Explore Purdue Hackers µgrants'
-  href: 'https://grants.purduehackers.com/'
+  label: 'See the first row'
+  href: '#example'
 photo: '../../../assets/topics/art/grants/parts-list.webp'
 alt: 'Exploded view of three numbered score wheels with a pair of ball bearings aligned to each wheel.'
 jump: 'Write your first row'
 section: 'Six bearings'
-summary: 'Imagine a mechanical scoreboard with three wheels. Each wheel spins on a pair of bearings. Mark all six spots with a 1. Here’s what the first row of your bill of materials could look like.'
+summary: 'Each of the three score wheels takes two bearings. Mark all six spots with a 1 on your drawing. That’s the first row of your bill of materials.'
 inset:
   label: 'Row 1'
   text: 'Score wheel bearings · 6 total · 5 mm inside diameter · 16 mm outside diameter · 5 mm wide · 2 per wheel'
 next:
-  - label: 'Check what you can borrow'
+  - label: 'Check which tools the shop has'
     href: '/grants/borrow-or-buy/'
   - label: 'Budget for more than one copy'
     href: '/grants/parts-budget/'
@@ -26,7 +26,7 @@ next:
 
 ### What does it touch?
 
-For each bearing, the hole has to fit the axle and the outside has to fit a pocket in the wheel. Look at the side view of your drawing, too. How much room do you have for the width?
+The axle goes through the 5 mm hole. The 16 mm outside edge sits in a pocket in the wheel. Look at the side view of your drawing to check that there’s room for the full 5 mm width.
 
 ### Save the exact part
 
