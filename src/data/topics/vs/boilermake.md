@@ -1,11 +1,11 @@
 ---
-question: 'Can I keep building the same project at Hack Night and BoilerMake?'
+question: 'Can I bring an existing project to Hack Night or Purdue’s BoilerMake hackathon?'
 title: 'Purdue Hackers vs. BoilerMake | Hack Night or a hackathon?'
-description: 'Purdue Hackers runs Hack Night every Friday during the semester. BoilerMake is a 36-hour hackathon. See when to join, what to build and how demos work.'
+description: 'Start your entry at BoilerMake, Purdue’s 36-hour hackathon. Keep working on it at Hack Night on Fridays and demo the next version at midnight.'
 heading:
   - 'Hack Night'
   - 'vs. BoilerMake'
-lead: 'Hack Night is our weekly meetup for personal projects at Purdue. BoilerMake is a 36-hour hackathon. You can bring the same project to Hack Night every Friday for a year. We’d love to see it.'
+lead: 'Bring an existing project to Hack Night any Friday during the semester. BoilerMake requires you to build your entry at the 36-hour hackathon. You can bring it to Hack Night afterward.'
 action:
   label: 'Find the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -32,6 +32,6 @@ Walk into BHEE 270/280 at 8pm on a Friday during the semester. Every Purdue stud
 
 At [Checkpoints](/hack-night/checkpoints/), anyone can show what they made. You get the mic, the screen and a roomful of people who spent the last four hours making things too.
 
-### When do I start a hackathon project?
+### What can I bring back on Friday?
 
-[BoilerMake](https://boilermake.org/) takes applications for a weekend competition. The project you enter has to be built at the hackathon. Bring it to Hack Night the following Friday and keep going.
+Bring the entire project you made at [BoilerMake](https://boilermake.org/). Pull up the version you submitted, show us the part you ran out of time for and spend Friday getting it working.
