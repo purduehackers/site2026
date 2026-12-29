@@ -5,33 +5,33 @@ description: 'Connect your personal site to other Purdue Hackers. Add three link
 heading:
   - 'Join the'
   - 'webring'
-lead: 'Have a personal website? Purdue Hackers members can join our webring by putting three links on their homepage and sending us the URL in #webring on Discord.'
+lead: 'Purdue Hackers members can join our webring by adding three links to their homepage and sending us the URL and a display name in #webring on Discord.'
 action:
-  label: 'Browse the webring'
-  href: 'https://ring.purduehackers.com/'
+  label: 'Copy the three webring links'
+  href: 'https://github.com/purduehackers/webring#want-to-join'
 photo: '../../../assets/topics/art/publishing/join-webring.webp'
 alt: 'A pixel cat sits above Previous and Next arrows on a vented desktop monitor with a wired mouse.'
-jump: 'Where the three links go'
+jump: 'Add and test the three links'
 section: 'Your footer'
-summary: 'Try a row of links just below your last post. Previous and Next take people to neighboring sites. The link in the middle opens the full list of people in the ring.'
+summary: 'Previous and Next take you to neighboring sites. The middle link opens the full list. Put all three somewhere we can see them on your homepage, like under your last post.'
 inset:
   label: 'What to send in #webring'
-  text: 'I’d love to join the ring! My site is [homepage URL]. Could you list me as [display name]? The links are down by the little pixel cat.'
+  text: 'I’d love to join the ring! My homepage is [URL]. Could you list me as [display name]? Look for the arrows by the little pixel cat.'
 next:
   - label: 'Troubleshoot a 400 error'
     href: '/publishing/webring-error/'
-  - label: 'Join Discord to request membership'
+  - label: 'Join the Purdue Hackers Discord'
     href: '/community/join-discord/'
 ---
 
-### Give each link a destination
+### Add the links
 
-Point the middle link to [ring.purduehackers.com](https://ring.purduehackers.com/). Use that same address with `/previous` at the end for the left link and `/next` for the right one. We’ve got [all three links ready to copy](https://github.com/purduehackers/webring#want-to-join) if you write your site in HTML.
+We’ve got [HTML you can copy](https://github.com/purduehackers/webring#want-to-join). If you’re using a site builder, point the middle link to [ring.purduehackers.com](https://ring.purduehackers.com/). Use `https://ring.purduehackers.com/previous` on the left and `https://ring.purduehackers.com/next` on the right.
 
 ### Make them yours
 
-Draw a pair of arrows or use words in your favorite typeface. Keep all three links visible on your homepage. Leave the `target` attribute off Previous and Next so you can travel around the ring in one tab.
+Draw a pair of arrows or use words in your favorite typeface. Leave the `target` attribute off Previous and Next so you can travel around the ring in one tab.
 
-### Try a lap
+### Look for a 400
 
-Publish your site and click Next. A 400 message saying your site isn’t a member yet means we can tell where you came from. Send your request in #webring. Once your site appears in the list, try both directions from home.
+Publish your site and click Next from your homepage. If the 400 says your domain isn’t in the ring yet, send your request in [#webring](https://discord.com/channels/772576325897945119/1319140464812753009). Once your site appears in the list, try both directions from home.
