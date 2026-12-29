@@ -1,5 +1,5 @@
 ---
-question: 'How can a teammate run my exhibit at The Show at Purdue while I step away?'
+question: 'How can a teammate run my exhibit while I step away at The Show?'
 title: 'Hand off your exhibit to a teammate | Purdue Hackers'
 description: 'Write a short run sheet for your Purdue exhibit, rehearse with a teammate and agree on what to do if a demonstration stops working.'
 heading:
@@ -7,16 +7,16 @@ heading:
   - 'your exhibit'
 lead: 'Before you step away at The Show, let your teammate run the whole exhibit once with you nearby. Write down every answer you had to give them.'
 action:
-  label: 'Find a project teammate'
-  href: '/projects/teammates/'
+  label: 'Read the sample run sheet'
+  href: '#example'
 photo: '../../../assets/topics/art/show/handoff.webp'
 alt: 'Two wheels marked with stars, a crank and a clipped instruction sheet behind a miniature paper theater.'
-jump: 'What goes on a run sheet?'
+jump: 'Write a run sheet'
 section: 'Your turn'
-summary: 'Imagine you built a hand-cranked paper theater. Here’s the run sheet we’d tuck behind the stage so the next person knows how the curtain goes up.'
+summary: 'For a hand-cranked paper theater, we’d clip these instructions behind the stage. The last line tells your teammate when to stop.'
 inset:
   label: 'Paper theater run sheet'
-  text: 'Line up the stars on the two wheels. Invite a visitor to turn the crank clockwise. The moon should rise. If the paper bunches, pause the demo and text me.'
+  text: 'Line up the stars on the backs of the wheels. Ask a visitor to turn the crank clockwise. The moon should rise. If the paper bunches, stop turning and text me.'
 next:
   - label: 'Rehearse the reset together'
     href: '/show/reset/'
@@ -26,12 +26,12 @@ next:
 
 ### Write it where you’ll use it
 
-Point to the actual wheels as you write. If the stars are on the back, say so. Add a sketch of the two stars lined up and agree on how to reach each other.
+Stand behind the table and sketch what the wheels look like when they’re lined up. Put the sketch beside the first instruction.
 
 ### Trade places for a minute
 
-At [Hack Night](/hack-night/first-visit/), play the visitor. Let your teammate read the sheet and walk you through the piece. Give them time to find the stars on their own before you point to the wheels.
+At [Hack Night](/hack-night/first-visit/), play the visitor. Let your teammate read the sheet and walk you through the piece. If you have to point to a wheel, add an arrow to the sketch and try again.
 
 ### Rehearse the awkward part
 
-Ask what happens if the moon stops halfway up. Have your teammate practice pausing the demo and showing you the paper scenery by hand. Before you leave for real, tell them when you’ll be back.
+Stop the moon halfway up. Have your teammate ask you to let go of the crank. Make sure they have your number and know when you’ll be back.
