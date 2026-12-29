@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/publishing/journal-spread.webp'
 alt: 'Facing pages of an open journal show a maze and its solution, with a yellow pencil at the exit.'
 jump: 'Sketch the spread on paper'
 section: 'At the fold'
-summary: 'We printed SIGHORSE, the Purdue Hackers project journal, at A5. To try that size, take a sheet of A4 and bring the short edges together.'
+summary: 'We printed SIGHORSE, the Purdue Hackers project journal, at A5. To try that size, bring the short edges of an A4 sheet together. Number the front 1, the inside 2 and 3, and the back 4.'
 inset:
   label: 'A puzzle for two pages'
-  text: 'Left page, a maze with three entrances and a single exit. Right page, the same maze with two dead ends shaded in and the winning route traced in pen.'
+  text: 'On page 2, draw a maze with three entrances and a single exit. On page 3, trace the same maze, shade the two dead ends and draw the winning route in pen.'
 next:
   - label: 'Fold an eight-page pocket zine'
     href: '/passports/pocket-book/'
@@ -30,8 +30,8 @@ Zoom out in the [SIGHORSE page viewer](https://sig.horse/2025-postlaunch/pages/)
 
 ### Leave space for the binding
 
-Imagine your reader holding the journal open with one hand. Pinch the fold together. If the first turn in your maze disappears, move the drawing toward the outside edge. Keep tiny labels clear of the crease too.
+Pinch the fold together and try tracing the maze with a pencil. If the first turn disappears into the crease, move the drawing toward the outside edge. Keep tiny labels clear of the fold too.
 
 ### Try the page turn
 
-Print the two pages at the size you intend to use. Put them side by side and give a friend the spread. Can they try the puzzle without spotting the answer? If they see the route right away, put the solution on the back of the right page.
+Print the spread at actual size. Give a friend a pencil and the folded sheet. If they spot the winning route before they get to try the puzzle, move the solution to page 4. Use page 3 for a hint.
