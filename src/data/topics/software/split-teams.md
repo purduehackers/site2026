@@ -1,19 +1,19 @@
 ---
-question: 'How do I split a group into two random teams in Python when we have an odd number of players?'
+question: 'How do I split an odd number of players into two random teams in Python?'
 title: 'Split a group into two random teams in Python | Purdue Hackers'
-description: 'Shuffle a roster in Python and deal players into two teams for a pickup game at Purdue. Check that everyone gets a spot even when seven people show up.'
+description: 'Shuffle a roster in Python and deal players into two teams for a pickup game. Check that everyone gets a spot even when seven people show up.'
 heading:
   - 'Two random'
   - 'teams'
-lead: 'For your next pickup game at Purdue, give each player a number. Shuffle the numbers once in Python, then deal them to two teams the way you’d deal a deck of cards.'
+lead: 'Shuffle the roster once with random.shuffle(), then give every other player to Gold and the rest to Black. With seven players, Gold gets four and Black gets three.'
 action:
-  label: 'Read about shuffle'
-  href: 'https://docs.python.org/3/library/random.html#random.shuffle'
+  label: 'See the team picker code'
+  href: '#code'
 photo: '../../../assets/topics/art/software/split-teams.webp'
 alt: 'Four gold pieces face three black pieces on a miniature basketball court.'
 jump: 'Who gets the extra player?'
 section: 'Deal them out'
-summary: 'The first player goes to Gold, the next to Black and the third to Gold again. With an odd crowd, Gold gets one extra player. Swap the team labels in the code to give Black the extra player next time.'
+summary: 'Deal the first player to Gold, the next to Black and the third to Gold again. With an odd number of players, Gold gets the last one. Swap the team names in the two print lines to give Black the extra player next game.'
 inset:
   label: 'One possible draw'
   text: 'If the shuffled order is 4, 7, 3, 1, 6, 2, 5, Gold gets 4, 3, 6, 5 and Black gets 7, 1, 2. Cover every other number to check.'
@@ -24,14 +24,25 @@ next:
     href: '/games/card-game/'
 ---
 
-### Enter the roster
-
-Open `teams.py` in VS Code and put `import random` on the first line. Under it, add `players = input("Players? ").split()`. You’ll type a different number for each player, with a space between numbers.
-
 ### Shuffle once
 
-Write `random.shuffle(players)` on the next line. This rearranges the list in place. Add `print("Gold", *players[::2])` and `print("Black", *players[1::2])` on separate lines. Both take every second player from the same list. The `1` starts Black at the second spot because Python counts from zero.
+Give everyone a different number. In VS Code, save this as `teams.py`.
 
-### Check both teams
+```python
+import random
 
-Click [Run Python File in Terminal](https://code.visualstudio.com/docs/python/run) and enter `1 2 3 4 5 6 7`. Look for every number exactly once across the two lines. At [Hack Night](/hack-night/first-visit/), try it with eight people at your table and check that each side gets four.
+players = input("Players? ").split()
+random.shuffle(players)
+print("Gold", *players[::2])
+print("Black", *players[1::2])
+```
+
+### Deal from the same list
+
+Click [Run Python File in Terminal](https://code.visualstudio.com/docs/python/run), type `1 2 3 4 5 6 7` and press Enter. Check that each number appears exactly once across the two lines.
+
+The `::2` tells Python to take every other player, starting with the first. Black starts with the second player. That’s the `1` in `1::2`, since Python counts from zero.
+
+### Add an eighth player
+
+Run it again with `1 2 3 4 5 6 7 8`. Each team should get four. For a game at [Hack Night](/hack-night/first-visit/), you can type first names instead. Use a nickname if two people share a name.
