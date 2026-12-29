@@ -5,9 +5,9 @@ description: 'Show off your new air dash at Purdue Hack Night. Set up a gap, try
 heading:
   - 'Demo a'
   - 'game mechanic'
-lead: 'Put us at a gap you can almost clear. Jump once, fall in, then try again with your new air dash. Now we know what that extra button does.'
+lead: 'Put us at a gap you can almost clear. Jump once, fall in, then try again with your new air dash.'
 action:
-  label: 'Bring your game to Checkpoints'
+  label: 'See how to demo at Checkpoints'
   href: '/hack-night/checkpoints/'
 photo: '../../../assets/topics/art/demos/gameplay.webp'
 alt: 'A pixel robot dashes between two rocky platforms. A dotted arc falls short of the yellow flag.'
@@ -20,13 +20,13 @@ inset:
 next:
   - label: 'Set the jump distance in Unity'
     href: '/games/platform-jump/'
-  - label: 'Bring a second player on screen'
+  - label: 'Demo a drawing app together'
     href: '/demos/two-people/'
 ---
 
 ### Pick a takeoff spot
 
-Put a stripe on the floor where you’ll jump. Start a few steps back so you hit it at full speed. At [Hack Night](/hack-night/first-visit/), try clearing the gap without the dash. If you make it, widen the gap a tile.
+Put a stripe on the floor where you’ll jump. Start a few steps back so you hit it at full speed. At [Hack Night](/hack-night/first-visit/), try clearing the gap without the dash. If you make it, widen the gap a tile and try both jumps again.
 
 ### Get back to the stripe
 
