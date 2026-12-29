@@ -5,9 +5,9 @@ description: 'Design a midnight poster for Hack Night at Purdue. Use a random se
 heading:
   - 'Generative'
   - 'posters'
-lead: 'Design a poster for our midnight demos at Hack Night. Set the type yourself, let p5.js scatter a sky full of gold moons, then save the arrangement you like.'
+lead: 'Make a poster for Checkpoints, our midnight demos at Hack Night. Give p5.js a seed to scatter 48 gold moons, then click the poster to save a PNG with that seed in the filename.'
 action:
-  label: 'Start a poster'
+  label: 'Open the p5.js Web Editor'
   href: 'https://editor.p5js.org/'
 photo: '../../../assets/topics/art/creative-coding/generative-poster.webp'
 alt: 'Two clipped MIDNIGHT posters show the same 48 circles with the yellow and charcoal inks reversed.'
@@ -24,14 +24,40 @@ next:
     href: '/tools/scribe/'
 ---
 
-### Leave space for a title
-
-In the [p5.js editor](https://editor.p5js.org/), change the canvas to `createCanvas(400, 600)`. Below it in `setup()`, put each command on its own line. Start with `background('navy')`, `noStroke()` and `fill('gold')`. Add `textSize(48)`, `text('MIDNIGHT', 20, 62)` and `randomSeed(7)`.
-
 ### Scatter 48 moons
 
-Replace the contents of `draw()` with `circle(random(10, 390), random(130, 590), random(12, 80))` followed on a new line by `if (frameCount === 48) noLoop()`. Press Play. Even the biggest moon leaves the top 90 pixels clear for the title.
+Open the [p5.js Web Editor](https://editor.p5js.org/), replace everything in `sketch.js` with this code and press Play. You should see MIDNIGHT above a jumble of gold moons.
 
-### Keep the one you love
+```javascript
+const seed = 7;
 
-Below both functions, add `function mousePressed() { saveCanvas('night.png') }`. Press Play again, wait for the moons to stop appearing and click the poster. Rename the PNG with its [seed](https://p5js.org/reference/p5/randomSeed/) before trying another number. At [Hack Night](https://events.purduehackers.com/events/hack-night), ask another Purdue student which of your two posters catches their eye from across the room.
+function setup() {
+  createCanvas(400, 600);
+  background('navy');
+  noStroke();
+  fill('gold');
+  textSize(48);
+  text('MIDNIGHT', 20, 62);
+
+  randomSeed(seed);
+  for (let i = 0; i < 48; i++) {
+    const x = random(10, 390);
+    const y = random(130, 590);
+    circle(x, y, random(12, 80));
+  }
+}
+
+function mousePressed() {
+  saveCanvas('midnight-' + seed + '.png');
+}
+```
+
+### Leave room for the title
+
+A few moons can spill off the edges of the poster. None can touch the title. The highest a moon’s center can go is 130 pixels from the top. Even the biggest moon has a radius of just 40 pixels, so the top 90 pixels are yours.
+
+### Get a layout back
+
+Click the poster to save `midnight-7.png`. Change the [seed](https://p5js.org/reference/p5/randomSeed/) to `8` and press Play. The moons move and the title stays put. Set it back to `7` and run it again to get your first sky back.
+
+At [Hack Night](https://events.purduehackers.com/events/hack-night), put both versions side by side. Ask someone at the next table which one they noticed first.
