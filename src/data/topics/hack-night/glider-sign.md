@@ -5,7 +5,7 @@ description: 'Spot the five squares of the Purdue Hackers logo in DSAI, find the
 heading:
   - 'The glider'
   - 'in DSAI'
-lead: 'Those five glowing squares in Purdue’s Hall of Data Science and AI are our logo. We call it the Sign. There are two on campus, and the original comes to Hack Night.'
+lead: 'Those five glowing squares in Purdue’s Hall of Data Science and AI are the Purdue Hackers logo. We call it the Sign, and the colors tell you the time.'
 action:
   label: 'See both signs'
   href: 'https://blog.purduehackers.com/posts/sign'
@@ -15,8 +15,8 @@ jump: 'How to recognize the glider'
 section: 'Five squares'
 summary: 'Picture a grid three squares wide and three tall. Start with the top center. In the middle row, light up the center and right squares. Finish with both bottom corners. That’s a glider, a little pattern that travels across the grid in the Game of Life.'
 inset:
-  label: 'Spot the pair'
-  text: 'Look at the two blocks on the right. They match each other. So do the two stacked in the center. Only the bottom left gets a color all to itself.'
+  label: 'Read the colors'
+  text: 'The bottom left block shows bolts. The two stacked in the center show zaps. The two on the right show sparks. Watch that last pair change the fastest.'
 next:
   - label: 'See how the Sign mixes colors'
     href: '/tools/sign-colors/'
@@ -34,4 +34,4 @@ We put the original in a gallery show. Purdue’s computer science department sa
 
 ### Watch the colors move
 
-Both signs tell time. Open [our clock](https://time.purduehackers.com/) on your phone beside the Sign. Pick a color on the screen and find its match on the blocks. Keep watching to see which color changes fastest.
+Open [our Lightning Time clock](https://time.purduehackers.com/) beside the Sign. On a narrow phone screen, read the colors from top to bottom. On a laptop, go left to right. Match each color to the blocks on the wall.
