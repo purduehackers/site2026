@@ -5,7 +5,7 @@ description: 'Use Purdue Hackers for a personal 3D print or WALC for education a
 heading:
   - 'Purdue Hackers'
   - 'vs. WALC'
-lead: 'Send a personal print to Purdue Hackers and pick it up in BHEE 280N. Purdue Libraries reserves its 3D printers in WALC for education and research.'
+lead: 'Upload a personal project to the Purdue Hackers print queue and pick it up in BHEE 280N. Purdue Libraries reserves the 3D printers in WALC for education and research.'
 action:
   label: 'Submit a personal print'
   href: 'https://print.purduehackers.com/submit'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/vs/libraries-3d-printing.webp'
 alt: 'A phone above a yellow 3D printed stand with an 80 mm dimension across its base.'
 jump: 'Which queue takes my STL?'
 section: 'Same part'
-summary: 'A little stand can hold your phone on your nightstand or keep a camera steady for a class experiment. Where we’d send the file depends on what you’re using it for.'
+summary: 'The same phone stand can hold your phone on a nightstand or keep a camera steady for a class experiment. The right print queue depends on what you’ll use it for.'
 inset:
   label: 'A note for the library'
   text: '“The stand holds a camera at a fixed height for our lab. Please keep the base 80 mm wide. Any color works.”'
@@ -30,7 +30,7 @@ Export an STL in millimeters from SOLIDWORKS, Fusion or Inventor. Measure the ba
 
 ### For your nightstand
 
-Sign in to [our print queue](https://print.purduehackers.com/submit) with your Purdue Hackers ID. Check the preview and choose a material and color. When the stand is ready, come to Brown Family Hall and pick it up in BHEE 280N during [staffed hours](https://makerspace.purduehackers.com/hours).
+Sign in to [our print queue](https://print.purduehackers.com/submit) with your Purdue Hackers ID. Check the preview and choose a material and color. When the stand is ready, check [staffed hours](https://makerspace.purduehackers.com/hours) and [message us on Discord](https://makerspace.purduehackers.com/#visit) before picking it up in BHEE 280N.
 
 ### For your lab
 
