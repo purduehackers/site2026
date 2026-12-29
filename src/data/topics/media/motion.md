@@ -1,5 +1,5 @@
 ---
-question: 'How do I film a fast mechanism in slow motion on my phone at Purdue?'
+question: 'How do I film a fast mechanism in slow motion on my phone?'
 title: 'Film a mechanism in slow motion | Purdue Hackers'
 description: 'Catch a fast part in motion on an iPhone or Pixel. Light the mechanism, line up a side view and slow down the instant two pieces meet.'
 heading:
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/media/motion.webp'
 alt: 'Yellow glass marbles roll under a sliding gate in four slow-motion frames.'
 jump: 'Catch the instant a part moves'
 section: 'At the gate'
-summary: 'Your marble sorter lets two marbles through every once in a while. At Hack Night we’d point the camera straight across the track, low enough to see the gap under the gate.'
+summary: 'If your sorter sometimes lets two marbles through, point the camera straight across the track. Get low enough to see the gap under the gate.'
 inset:
   label: 'A little frame math'
   text: 'A gate that opens for a tenth of a second gets about 3 frames at 30 frames per second. At 120 frames per second you get about 12.'
@@ -26,7 +26,7 @@ next:
 
 ### Give the gate a backdrop
 
-Put a sheet of paper behind the track and draw a line level with the closed gate. Bring the setup into bright daylight. Tap the edge of the gate to focus and leave the phone in place.
+Put a sheet of paper behind the track and draw a line level with the closed gate. Bring the setup into bright daylight. Tap the gate on your screen to focus and leave the phone in place.
 
 ### Roll a few marbles
 
@@ -34,4 +34,4 @@ Open Camera and choose Slo-mo on iPhone. On a [Pixel](https://support.google.com
 
 ### Look for the second marble
 
-On iPhone, tap [Edit in Photos](https://support.apple.com/en-us/104968) and slide the vertical white bars around the moment the gate lifts. Pause as the second marble slips under. Has the gate stayed open the whole time, or did it hit the track and bounce?
+On iPhone, tap [Edit in Photos](https://support.apple.com/en-us/104968) and move the vertical white lines to slow down the whole pass. Watch the bottom edge of the gate against your pencil line. If it reaches the line and lifts again, the gate reopened. Check for a bounce when it hits the track.
