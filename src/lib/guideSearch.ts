@@ -4,6 +4,7 @@ export function guideWords(text: string) {
     .toLowerCase()
     .replace(/^\s*purdue hackers\s*$/, 'community')
     .replace(/^\s*lt\s*$/, 'lightning time')
+    .replace(/\bee\s*(270|280n?)\b/g, 'bhee $1')
     .replace(
       /\b(?:where(?:[’']s| is| are)|how (?:do|can) i get to)\b/g,
       'location'
@@ -48,7 +49,11 @@ const aliases = new Map([
   ],
   ['hack-night/next-date', 'when where location schedule start tonight'],
   ['makerspace/hours', 'when where location address schedule access'],
-  ['purdue/bhee-rooms', 'electrical engineering'],
+  ['purdue/bhee-rooms', 'electrical engineering BHEE 270 280 280N'],
+  ['3d-printing/materials', 'FDM'],
+  ['games/one-button-game', 'video game'],
+  ['games/platform-jump', 'video game'],
+  ['hack-night/badge-design', 'stamp badge design'],
   ['3d-printing/submit', 'where'],
   ['hardware/3d-printed-enclosures', 'box case'],
   ['projects/choose-an-idea', 'beginner'],

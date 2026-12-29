@@ -82,14 +82,15 @@ export function resolveLink(
   url: string,
   published: ReadonlySet<string>
 ): Destination {
+  const page = url.split('#', 1)[0];
   if (
     /^https:\/\/[^/]/.test(url) ||
     /^#[a-z][\w-]*$/.test(url) ||
     url === '/purdue-founders/' ||
-    published.has(url)
+    published.has(page)
   )
     return { href: url };
-  const fallback = destinations.get(url);
+  const fallback = destinations.get(page);
   if (!fallback) throw new Error('Unknown topic link ' + url);
   return fallback;
 }

@@ -118,6 +118,11 @@ test('actions name their actual destination until a linked guide ships', () => {
   const badges = '/hack-night/badge-design/';
   const print = '/hardware/3d-printed-enclosures/';
   const all = new Set([feedback, badges, print]);
+  assert.equal(resolveLink(badges + '#artwork', all).href, badges + '#artwork');
+  assert.deepEqual(
+    resolveLink(badges + '#artwork', empty),
+    resolveLink(badges, empty)
+  );
   assert.equal(
     resolveLink(feedback, empty).label,
     'Meet other founders at Purdue'
@@ -217,6 +222,7 @@ test('all topic sources have working links, local artwork and distinct share ima
       return {
         id: file.slice(0, -3),
         data,
+        hasExampleCode: /^\x60{3}\w+/m.test(body),
         links: [...links, data.action.href],
         art: digest(img),
         preview: digest(preview),
@@ -230,7 +236,14 @@ test('all topic sources have working links, local artwork and distinct share ima
   for (const page of sources) {
     for (const url of page.links) {
       if (url.startsWith('https://') || url === '/purdue-founders/') continue;
-      if (url.startsWith('#')) assert.equal(url, '#' + page.data.inset);
+      if (url === '#code') assert.ok(page.hasExampleCode, page.id);
+      else if (url.startsWith('#'))
+        assert.equal(
+          url,
+          typeof page.data.inset === 'string'
+            ? '#' + page.data.inset
+            : '#example'
+        );
       else assert.ok(resolveLink(url, urls).href);
     }
   }
