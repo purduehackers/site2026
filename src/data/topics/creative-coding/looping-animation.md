@@ -7,13 +7,13 @@ heading:
   - 'in p5.js'
 lead: 'Draw a moon in 80 positions around a planet and save the orbit as a GIF. End one step shy of a full turn so the moon keeps moving when the loop starts over.'
 action:
-  label: 'Animate in p5.js'
+  label: 'Open the p5.js Web Editor'
   href: 'https://editor.p5js.org/'
 photo: '../../../assets/topics/art/creative-coding/looping-animation.webp'
 alt: 'A white moon leaves a trail along a circular orbit with 80 tick marks around a yellow striped planet.'
 jump: 'Where to end the orbit'
 section: 'One orbit'
-summary: 'At 20 frames a second, a four-second trip takes 80 frames. We’ll use the frame number to set the moon’s angle, so you can predict where it’ll be at any point in the trip.'
+summary: 'At 20 frames a second, a four-second trip takes 80 frames. In the preview, the moon starts at three o’clock and moves clockwise. One second in, it should be at six o’clock.'
 inset:
   label: 'Check the seam'
   text: 'Each step covers 4.5 degrees. The last position is 355.5 degrees. The next step takes you right back to the start.'
@@ -24,14 +24,45 @@ next:
     href: '/creative-coding/flow-field/'
 ---
 
-### Put a planet in the middle
+### Put the moon in orbit
 
-In the [p5.js editor](https://editor.p5js.org/), add `frameRate(20)` below the 400 by 400 canvas in `setup()`. Replace the contents of `draw()` with four lines. Use `background(15)`, `translate(200, 200)`, `fill('coral')` and `circle(0, 0, 100)`. The planet now sits at the center of rotation.
+In the [p5.js Web Editor](https://editor.p5js.org/), replace the contents of `sketch.js` with this code. Press Play to start the orbit.
 
-### Move the moon
+```javascript
+const steps = 80;
 
-Continue inside `draw()` with `const i = (frameCount - 1) % 80`. The remainder counts from 0 through 79 and starts over. On separate lines add `rotate(TWO_PI * i / 80)`, `fill(255)` and `circle(130, 0, 26)`. Press Play. The moon should travel clockwise.
+function setup() {
+  createCanvas(400, 400);
+  frameRate(20);
+  noStroke();
+}
+
+function draw() {
+  background(15);
+  translate(200, 200);
+  fill('coral');
+  circle(0, 0, 100);
+
+  const i = (frameCount - 1) % steps;
+  rotate(TWO_PI * i / steps);
+  fill(255);
+  circle(130, 0, 26);
+}
+
+function mousePressed() {
+  noLoop();
+  requestAnimationFrame(() =>
+    saveGif('orbit', steps, { units: 'frames' })
+  );
+}
+```
+
+### Skip the extra frame
+
+Watch the white moon pass three o’clock. The `%` operator gives you the remainder after division, so `i` counts from 0 to 79 and goes straight back to 0. If you drew position 80 too, you’d see the moon in the same spot twice in a row. That’s the little hitch you’re trying to avoid.
 
 ### Save one trip
 
-After the closing brace of `draw()`, add `function mousePressed() { saveGif('orbit', 4) }`. Restart the sketch and click the canvas once. Open the [saved GIF](https://p5js.org/reference/p5/saveGif/) and watch the moon pass the three o’clock position a few times before you show us at [Purdue Hackers Checkpoints](/hack-night/checkpoints/).
+Click the canvas once. The preview pauses so the browser can finish the current frame before [`saveGif()`](https://p5js.org/reference/p5/saveGif/) takes over. Open `orbit.gif`. The moon can start anywhere on the circle. Watch for an even pace all the way around.
+
+For a slower orbit, change `frameRate(20)` to `frameRate(10)`, press Play and save again. You’ll have the same 80 frames and an eight-second loop to show at [Checkpoints](/hack-night/checkpoints/).
