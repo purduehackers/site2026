@@ -30,8 +30,12 @@ Open the sketch that made the rim. If you drew a polygon, each flat side is part
 
 ### Let CAD add the triangles
 
-In SOLIDWORKS, choose **Save As → STL → Options** and set **Resolution** to **Fine**. In Autodesk Fusion, open **Utilities → Make → 3D Print**, choose **Export** and select STL. Turn on **Preview** and increase **Refinement**. In Inventor, choose **High** under **Resolution** in the STL export options.
+In SOLIDWORKS, choose **Save As → STL → Options** and set **Resolution** to **Fine**.
+
+In Autodesk Fusion, open **Utilities → Make → 3D Print**, choose **Export** and select STL. Turn on **Preview** and increase **Refinement** under **Refinement Settings**.
+
+In Inventor, choose **High** under **Resolution** in the STL export options.
 
 ### Compare the outlines
 
-Open each file in the [Purdue Hackers print preview](https://print.purduehackers.com/submit) at the same zoom. Trace the outside edge with your eye. If the rim looks smooth and the diameter still matches your sketch, send us the finer copy.
+Open each file in the [Purdue Hackers print preview](https://print.purduehackers.com/submit) at the same zoom. Look at the outline from above. You should see shorter straight edges around the same 40 mm rim. Submit just the finer copy.
