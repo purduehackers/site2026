@@ -1,19 +1,19 @@
 ---
-question: 'How do I find out who chooses a tool when someone else in a Purdue club uses it?'
+question: 'How do I find out who can approve new software for a club at Purdue?'
 title: 'Who chooses software for a Purdue club? | Purdue Hackers'
 description: 'Find the student who uses a club tool, the person who can approve it and whoever keeps it running. Start with the last change the club made.'
 heading:
   - 'Who picks'
   - 'club software?'
-lead: 'Ask how the club picked its current tool. The student who uses it every week can tell you how the work gets done and who else had a say in the switch.'
+lead: 'Ask the student who uses the software every week how the club picked it. Find out who approved the last subscription and ask for an introduction.'
 action:
-  label: 'Find Purdue student organizations'
+  label: 'Find a club on BoilerLink'
   href: 'https://www.boilerlink.purdue.edu/'
 photo: '../../../assets/topics/art/founders/buyer-and-user.webp'
 alt: 'A studio microphone and over-ear headphones joined by a looping audio cable.'
 jump: 'Trace the last decision'
 section: 'On the air'
-summary: 'Imagine a Purdue student group makes a weekly podcast. A new host takes the mic each semester, one editor cuts every episode and a club officer manages the software subscriptions.'
+summary: 'For a weekly student podcast, we’d start with the editor. They cut every episode, even when a new host takes the mic each semester.'
 inset:
   label: 'Ask the editor'
   text: 'What happened the last time you switched audio software? Who tried the new app first? Who decided the whole team would use it?'
@@ -26,12 +26,12 @@ next:
 
 ### Start with a rough cut
 
-Ask the editor to walk you through last week’s episode. Who fixed the part where the host’s mic cut out? Who needed to open the project to hear the new cut? Those people will have to learn your tool.
+Ask the editor to walk you through last week’s episode. Who needed to open the project to edit the audio? Who just listened to the exported file? Write down who would have to learn a new app.
 
 ### Find the buyer
 
-The editor may be free to pick any app they already have. Ask about the last subscription the group added. Who suggested it, who approved it and who could have turned it down? Ask for an introduction to the person who made that call.
+The editor may be free to pick any app they already have. Ask about the last subscription the club added. Who suggested it? Who could have turned it down? Try asking “Could you introduce me to the person who approved it?”
 
 ### Check who takes over
 
-Find out who showed the new host where to find the old episodes. Sketch the roles with [your cofounder](/purdue-founders/). If you can name everyone except the person who decides whether to renew, that’s your next conversation.
+Find out who shows each new host how to get to the old episodes. With [your cofounder](/purdue-founders/), put a name next to each job on your list. If you still have a blank next to renewals, ask who gets the reminder each year.
