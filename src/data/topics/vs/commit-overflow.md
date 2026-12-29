@@ -5,18 +5,18 @@ description: 'Build in person at Hack Night or share a project from home over wi
 heading:
   - 'Hack Night'
   - 'vs. Commit Overflow'
-lead: 'Hack Night happens in person on Fridays at Purdue. Over winter break we run Commit Overflow in Discord. Pick one thing to work on and share your progress on ten different days.'
+lead: 'Take your Hack Night project home for Commit Overflow, our winter break challenge on Discord. Share progress on ten different days to earn a badge.'
 action:
-  label: 'See the winter challenge'
-  href: 'https://commit.purduehackers.com/'
+  label: 'See how to join'
+  href: 'https://commit.purduehackers.com/how'
 photo: '../../../assets/topics/art/vs/commit-overflow.webp'
 alt: 'A compact camera with an extended lens and a yellow woven wrist strap.'
 jump: 'Take a project home for break'
 section: 'Ten days'
-summary: 'You can start a project on the last Friday of the semester and spend break making it work. Take a photo or a short video each day you build. Here’s how to turn those into a public project log.'
+summary: 'Pick one thing you want to fix over break. Check the dates on the challenge site and save your first clip for the day you start.'
 inset:
   label: 'Two clips to save'
-  text: 'Record your first attempt before you leave campus. When you get it working over break, shoot the same ten seconds again from the same angle.'
+  text: 'Record your first attempt before you leave campus. Once you’ve made a change, shoot the same ten seconds again from the same angle.'
 next:
   - label: 'What happens at midnight?'
     href: '/hack-night/checkpoints/'
@@ -26,12 +26,12 @@ next:
 
 ### Start one thread
 
-Open the Commit Overflow forum in [our Discord](https://discord.gg/5paFjKzdPE). Name the thread after your project. Keep all your updates in that thread, even if the project takes a completely different turn.
+Join [our Discord](https://discord.gg/5paFjKzdPE). On the [challenge page](https://commit.purduehackers.com/how), choose **Start a thread in Discord**. The thread title becomes your public project name. The opening post doesn’t count toward your badge.
 
-### Publish an update
+### Post your first update
 
-Post a link, photo or video and react to your own update with 🟩. That puts it on your public project page and in the [community feed](https://commit.purduehackers.com/feed). Remove the reaction to take the update off the site.
+Reply in your thread with a link, photo or video of what changed. React to that reply with 🟩 to put it on your public project page and in the [community feed](https://commit.purduehackers.com/feed). Remove the reaction to take the update off the site.
 
 ### What counts as a day?
 
-The [challenge](https://commit.purduehackers.com/how) rolls over at 6am Indianapolis time. A post at 11pm and a second one at 2am count as one day. Your next day starts at 6am. When you’re back on campus, bring the whole thing to [Hack Night](/hack-night/first-visit/).
+Each day starts at 6am Indianapolis time. An update at 11pm and another at 2am count as one day. You can skip a day and pick up where you left off. Bring both clips to [Hack Night](/hack-night/first-visit/) when you’re back.
