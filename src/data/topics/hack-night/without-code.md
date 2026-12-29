@@ -1,11 +1,11 @@
 ---
-question: 'Can I join Purdue Hackers if I don''t know how to code?'
+question: 'Can I join Purdue Hackers if I don’t know how to code?'
 title: 'Hack Night without coding | Purdue Hackers'
 description: 'You can join Purdue Hackers without knowing how to code. Bring a sketchbook, make paper pieces for a friend’s game or work on your own art.'
 heading:
   - 'No coding'
   - 'required'
-lead: 'Yes, you can join Purdue Hackers without ever writing code. Bring something you like making to Hack Night, even if everything you need fits in a pencil case.'
+lead: 'Yes, you can join Purdue Hackers without knowing how to code. Bring a sketchbook to Hack Night and work on your own art or design a game with a friend.'
 action:
   label: 'Browse student projects'
   href: 'https://ships.purduehackers.com/'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/hack-night/without-code.webp'
 alt: 'A gold coin follows a penciled route between rooms on torn graph paper. A key and a sharpened pencil lie beside it.'
 jump: 'What can I do at the table?'
 section: 'Pencil case'
-summary: 'We’ve seen everything from pen drawings to clay sculptures on Ships. Your sketchbook can be your whole project for the night. You can also use it to help a friend build something bigger.'
+summary: 'We’ve seen everything from pen drawings to clay sculptures on Ships. Your sketchbook can be your whole project for the night.'
 inset:
-  label: 'An offer to make'
-  text: '“Want me to draw the rooms in your game? We could lay them out on the table and see how far we get with one key.”'
+  label: 'A game for two'
+  text: 'Draw three rooms and hide a key in one of them. Can your friend find the key and reach the stairs before they get stuck?'
 next:
   - label: 'Playtest a level with a coin'
     href: '/games/paper-prototype/'
@@ -30,8 +30,8 @@ next:
 
 ### Give your drawings a job
 
-Say the friend next to you is making a video game. Draw a room on each scrap of paper, mark the doors and slide the rooms around until you can trace a path through the building. A coin makes a great player.
+Draw a room on each scrap of paper. Put the entrance in the first room, the key in the second and the stairs in the third. Mark the doors and put a lock on the one leading to the stairs.
 
 ### Try the level together
 
-Let your friend move the coin. Circle the doors that need a key and let them choose which one to open. If they walk right past the staircase, try drawing it a different way. Snap a photo of the layout you both like so you can [keep working together](/projects/teammates/).
+Give your friend a coin and ask them to move it from the entrance to the stairs. Watch where they look for the key. If they miss the lock, draw it a little bigger and try again. Save a photo of the layout so you can [keep working together](/projects/teammates/).
