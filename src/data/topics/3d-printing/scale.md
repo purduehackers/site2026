@@ -30,7 +30,7 @@ Lay the nameplate flat in the [print preview](https://print.purduehackers.com/su
 
 ### Match the file units
 
-If both answers are 25.4, choose inches. If the numbers already match, keep millimeters. The **Scale** percentage applies on top of that choice. A drawing dimensioned in inches can still produce a millimeter STL.
+If the dimensions already match, keep millimeters. If both ratios are 25.4, set **Model units** to **Inches (in)**. To fix just one file in a batch, click its name and change the units under **More settings**. Check for 50.8 × 25.4 mm at **100%** scale.
 
 ### Save a copy for next time
 
