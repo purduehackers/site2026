@@ -11,9 +11,9 @@ action:
   href: 'https://grants.purduehackers.com/'
 photo: '../../../assets/topics/art/projects/funding.webp'
 alt: 'Five circuit boards stacked beneath a curled receipt for the parts.'
-jump: 'What goes in a project budget?'
+jump: 'See the example budget'
 section: 'Add it up'
-summary: 'Say you’ve got a circuit working on a breadboard and you’re ready to make your first batch of boards. Here’s an example budget. Swap in prices from your own cart.'
+summary: 'This example covers two prototypes. If a supplier sells bare circuit boards in packs of five, you’ll need five boards but only two microcontrollers.'
 inset: 'budget'
 next:
   - label: 'Make a µgrant parts list'
@@ -28,7 +28,7 @@ PCBs, sensors, microcontrollers, mechanical parts, filament and compute or API c
 
 ### How much should I ask for?
 
-Write down what you want to have working by the end. List what you already have, then price the pieces you need to get there. For compute, multiply the cost per hour by the number of hours you plan to run.
+Open the CSV in a spreadsheet. If you already have one microcontroller, change the quantity in B3 from 2 to 1. The total drops from $43 to $35. Swap in your own parts and prices. For compute, put hours under Qty and the hourly rate under Each.
 
 ### What should I show you?
 
