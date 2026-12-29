@@ -7,16 +7,16 @@ heading:
   - 'interviews'
 lead: 'Put each incident on its own card. Group the cards by what went wrong, then look for a problem that keeps forcing different people to change their plans.'
 action:
-  label: 'Compare notes at Hack Night'
-  href: '/hack-night/first-visit/'
+  label: 'See an incident card'
+  href: '#example'
 photo: '../../../assets/topics/art/founders/customer-evidence.webp'
 alt: 'A film clapperboard with a change of location marked on a map and a stack of interview cards.'
 jump: 'Which problem should you pursue?'
 section: 'Call time'
-summary: 'Say you’ve interviewed four Purdue students who run film shoots. All four complain about messy folders. Two also lost daylight waiting for someone who went to the wrong location. Where would you start?'
+summary: 'Try sorting this example from four student film shoots. All four directors had trouble finding files. On two shoots, someone went to the wrong location and the crew lost daylight.'
 inset:
-  label: 'One director’s card'
-  text: 'Outdoor scene. The crew moved to the other side of campus. The actor had an old copy of the day’s schedule. We lost 30 minutes of daylight.'
+  label: 'Example card for shoot A'
+  text: 'The crew moved across campus for an outdoor scene. An actor went to the location on an old copy of the schedule. The crew lost 30 minutes of daylight.'
 next:
   - label: 'Choose who to build for first'
     href: '/founders/first-customer/'
@@ -26,12 +26,12 @@ next:
 
 ### Keep the story attached
 
-Give each director a letter and write it on their cards. Lay out a row for finding files and another for changes of location. If two directors described the same late arrival, count that incident once.
+Label each card with the shoot it came from. Lay out a row for finding files and another for changes of location. If the actor and the director both describe the same late arrival, keep their notes together and count it once.
 
 ### Look at what got delayed
 
-Say all four directors found their files in a minute. The two who changed locations each lost half an hour on separate shoots. We’d start with how the cast learns about a change. You can point to two scenes the crews had to rush.
+In this example, each director found the missing file in a minute. The two location changes cost the crews half an hour each. We’d start by finding out how the cast learns about a move.
 
-### Bring the exception
+### Who started on time?
 
-At [Hack Night](/hack-night/first-visit/), ask a teammate to find a case that complicates your answer. Did anyone switch locations and still start on time? Find out how they got the word out and how they knew everyone had seen it.
+At [Hack Night](/hack-night/first-visit/), trade cards with a teammate. Look for a shoot where the location changed and everyone still made it on time. If you can’t find one, ask the next director you interview how they checked that everyone got the new address.
