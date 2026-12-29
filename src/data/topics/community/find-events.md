@@ -1,11 +1,11 @@
 ---
-question: 'What Purdue Hackers events are happening near me on campus this week?'
+question: 'How do I find Purdue Hackers events near my last class this week?'
 title: 'Find upcoming Purdue Hackers events by building or day'
 description: 'See what Purdue Hackers has planned near your last class. Search by building, jump to a free evening and check the room and time before you go.'
 heading:
   - 'Find an event'
   - 'after class'
-lead: 'Look under Upcoming on Purdue Hackers Events. Type a building code into the search bar to see what’s nearby, or pick a highlighted day on the desktop calendar.'
+lead: 'On Purdue Hackers Events, search for your building code and check the dates under Upcoming. On a computer, you can also pick a highlighted day on the calendar.'
 action:
   label: 'See upcoming events'
   href: 'https://events.purduehackers.com/'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/community/find-events.webp'
 alt: 'A yellow path turns across a miniature campus block toward a lit doorway under an arch.'
 jump: 'Search near your last class'
 section: 'By building'
-summary: 'Heading out of Brown Family Hall? Try BHEE in the search box. We search the location as well as the event name, so you can look for something in the building you’re already in.'
+summary: 'Try BHEE for Brown Family Hall. The search checks locations as well as event names, so you can find something in the building where your last class ends.'
 inset:
   label: 'Between classes'
-  text: 'Out at 6:20 and meeting a friend at 8? A 6:30 to 7:30 event leaves ten minutes to get there and half an hour to meet up.'
+  text: 'If your class ends at 6:20 and you’re meeting a friend at 8, a 6:30 to 7:30 event leaves you ten minutes to get there and half an hour to meet up.'
 next:
   - label: 'Compare workshops with Hack Night'
     href: '/vs/hack-night-or-workshop/'
@@ -24,13 +24,13 @@ next:
     href: '/purdue/walk-to-hack-night/'
 ---
 
-### See what’s close
+### Check the matches
 
-Try [the search for BHEE](https://events.purduehackers.com/?query=BHEE). Look at the semester above each group under Upcoming. If the only matches are under Past, clear the search with the X to see what else is happening around campus.
+Open [the search for BHEE](https://events.purduehackers.com/?query=BHEE) and check the room on each listing. If all the matches are under Past, use the X to clear the search and see what else is coming up.
 
 ### Pick an evening
 
-On a laptop, use the arrows above the calendar to find the month you want. Click a highlighted date to jump to that day in the list. On your phone, scroll through Upcoming with the earliest events first.
+To see events across campus, clear the building search. On a laptop, use the arrows above the calendar to find the month you want. Click a highlighted date to jump to that day in the list. On your phone, scroll through Upcoming with the earliest events first.
 
 ### Check the whole time slot
 
