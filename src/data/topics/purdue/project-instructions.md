@@ -1,19 +1,19 @@
 ---
-question: 'How can I contribute to a Purdue Hackers project as a writer?'
+question: 'How can I help with a project at Hack Night as a writer?'
 title: 'Write instructions for a student project | Purdue Hackers'
-description: 'Put your writing to work at Purdue Hack Night. Turn a friend’s spoken directions into a pocket guide someone can use the first time they try a project.'
+description: 'Turn a friend’s spoken directions into a pocket guide at Hack Night. Give it to someone new and see if they can use the project on their own.'
 heading:
   - 'Write the'
   - 'instructions'
-lead: 'Writers, come to Hack Night and offer to write the first set of instructions for a friend’s project. Ask them to talk you through it while you take the controls.'
+lead: 'At Hack Night, offer to write a quick start card for someone’s project. Take the controls while they talk you through the first thing a new user would want to do.'
 action:
-  label: 'See projects at Purdue'
+  label: 'Browse projects on Ships'
   href: 'https://ships.purduehackers.com/'
 photo: '../../../assets/topics/art/purdue/project-instructions.webp'
 alt: 'A label printer with a yellow star key, print and repeat buttons, and a curling strip of labels coming out of the left side.'
 jump: 'What goes on a quick start card?'
 section: 'Quick start'
-summary: 'Imagine your friend made a tiny label printer. They know where the paper comes out and how to get a second copy. The next person to pick it up sees a blank screen and a row of buttons.'
+summary: 'If the star button wakes up your label printer, put that on the first line. A blank screen gives the next person nothing to go on.'
 inset:
   label: 'A first draft'
   text: 'Press the star to wake the printer. Type your name. Press Print and look for your label in the slot on the left. For a second copy, press Repeat.'
@@ -26,12 +26,12 @@ next:
 
 ### Catch the steps people skip
 
-At [Purdue Hack Night](/hack-night/first-visit/), have your friend give you directions with their hands in their pockets. Each time they say “over there,” ask what you should look for. That’s how the slot on the left earns a line on the card.
+At [Hack Night](/hack-night/first-visit/), have your friend give you directions with their hands in their pockets. When they tell you to grab your label, ask where it comes out. That’s how the slot on the left earns a line on the card.
 
 ### Borrow words from the project
 
 Copy the labels exactly. If the button says “Repeat,” use that word in the instructions. Put the step for a second copy at the end so someone who needs one label can stop reading early.
 
-### Leave a copy with the builder
+### Hand it to someone new
 
-Walk through the finished card together and check that every action still works. Give your friend a copy they can edit when a button changes. Keep your original notes alongside the final card as a sample of your technical writing.
+Give someone at your table the printer and the card. Ask them to print two labels with their name on them. If they need a hint, put it on the card and give the builder a copy they can edit.
