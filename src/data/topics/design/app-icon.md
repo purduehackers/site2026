@@ -1,22 +1,22 @@
 ---
-question: 'How can I draw an app icon that’s easy to recognize on a phone home screen?'
+question: 'How do I draw an app icon in Illustrator that’s easy to recognize on a phone?'
 title: 'Draw a recognizable app icon in Illustrator | Purdue Hackers'
-description: 'Sketch a campus app icon at Purdue Hack Night. Use Illustrator to try a few silhouettes, check the tiny details and see how it looks on your phone.'
+description: 'Draw a coffee mug in Illustrator, shrink the icon to 32 pixels and check whether you can still see the handle. Try it beside the apps on your phone.'
 heading:
   - 'Draw an'
   - 'app icon'
-lead: 'Pick one object you’d recognize from across the room. Sketch it in a square, shrink it to the size of the icons on your phone and see which details survive.'
+lead: 'Pick one object you’d recognize from across the room. Draw it in a square in Illustrator, shrink a copy to 32 pixels and see which details survive.'
 action:
-  label: 'Bring your sketch on Friday'
-  href: '/hack-night/first-visit/'
+  label: 'Check the handle size'
+  href: '#example'
 photo: '../../../assets/topics/art/design/app-icon.webp'
 alt: 'A gridded yellow coffee mug icon shrinks to a single square on a phone’s home screen.'
 jump: 'Draw a mug from above'
 section: 'Coffee break'
-summary: 'For an app that tracks the coffee shops you’ve tried around Purdue, we’d start with a mug. Sketch it from the side, from above and tipped toward you. Bring all three to Hack Night.'
+summary: 'For an app that tracks the coffee shops you’ve tried around Purdue, we’d start with a mug. Sketch it from the side, from above and tipped toward you.'
 inset:
   label: 'A quick size check'
-  text: 'Shrink a 256 px sketch to 32 px with strokes set to scale. A 2 px line becomes a quarter of a pixel. Try an 8 px line on the original and compare the two small copies.'
+  text: 'Shrink a 256 px square to 32 px and every gap shrinks to one eighth of its width. A 2 px opening becomes a quarter of a pixel. Try a 16 px opening and you’ll get 2 px.'
 next:
   - label: 'Turn a pencil sketch into vectors'
     href: '/badges/sketch-to-svg/'
@@ -30,8 +30,8 @@ Fill each sketch with one dark color. Cover the handle with your thumb. If the m
 
 ### Build the overhead view
 
-In Illustrator, draw a wide oval for the handle. Put a smaller oval in the background color inside it. Overlap the left half with a big cream circle for the cup, then add a smaller brown circle for the coffee.
+In Illustrator, start with a dark 256 px square. Draw a wide yellow oval for the handle and put a smaller oval in the background color inside it. Cover the left half of the handle with a big yellow circle for the cup, then add a smaller brown circle for the coffee.
 
 ### Give it some neighbors
 
-Shrink a copy of the whole square to 32 px and turn on [Pixel Preview](https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/artwork-preview-modes-in-illustrator.html) in the View menu. If the handle fills in, widen its opening. For a final check, place the icon over one spot in a screenshot of your home screen and open the mockup on your phone.
+Group the whole square and shrink a copy to 32 px. Turn on [Pixel Preview](https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/artwork-preview-modes-in-illustrator.html) in the View menu. If the handle fills in, widen its opening on the original and try again. Place the mug over an icon in a screenshot of your home screen. Open the mockup on your phone and ask a friend what they see.
