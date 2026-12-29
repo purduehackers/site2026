@@ -1,5 +1,5 @@
 ---
-question: 'How small can I make readable text on a 3D print at Purdue?'
+question: 'How small can I make readable text on a 3D print?'
 title: 'Make 3D printed lettering easy to read | Purdue Hackers'
 description: 'Print a strip of raised labels at three sizes with Purdue Hackers. Check the gaps in B and 8 and read them from where you’ll use your synthesizer.'
 heading:
@@ -7,7 +7,7 @@ heading:
   - 'lettering'
 lead: 'Try your lettering at 4, 5 and 6 mm tall on a single strip. Put it next to the knobs on your synth and see which size you can read while you’re playing.'
 action:
-  label: 'Print a lettering sample'
+  label: 'Submit your lettering sample'
   href: 'https://print.purduehackers.com/submit'
 photo: '../../../assets/topics/art/3d-printing/readable-text.webp'
 alt: 'A strip below three synth knobs shows B8 in 4, 5 and 6 mm lettering.'
@@ -30,8 +30,8 @@ Sketch a 60 × 15 mm strip and extrude it 2 mm. Put three copies of B8 across th
 
 ### Give the letters some depth
 
-Extrude all three pairs 0.6 mm and join them to the strip. In the [Purdue Hackers print queue](https://print.purduehackers.com/submit), put the plain back on the bed. Check that the letters face up and select a 0.2 mm layer height.
+Extrude all three pairs 0.6 mm and join them to the strip. In [PrintHive](https://print.purduehackers.com/submit), use **Lay on face** to put the plain back on the bed. Check that the letters face up and set **Layer height** to **0.2 mm**.
 
 ### Read it from your seat
 
-Ask someone at [Hack Night](/hack-night/first-visit/) to read the smallest pair out loud. If the openings close up, try a larger size. If the letters run together, increase the spacing. Print your actual knob labels once before committing to the whole panel.
+At [Hack Night](/hack-night/first-visit/), cover the larger pairs and ask someone to read the smallest one from playing distance. If the openings close up, try the next size. If the letters run together, increase the spacing. Try your actual knob labels on a strip before printing the whole panel.
