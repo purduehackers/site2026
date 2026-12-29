@@ -1,22 +1,22 @@
 ---
-question: 'How do I turn my Figma screens into a tappable app prototype at Purdue Hack Night?'
+question: 'How do I turn three Figma screens into a tappable app prototype?'
 title: 'Make a tappable Figma prototype | Purdue Hackers'
-description: 'Connect three phone screens in Figma at Purdue Hack Night. Make the whole button respond to a tap and check that you can undo the action.'
+description: 'Connect three phone screens in Figma. Tap a bike rack on a campus map, drop a pin and undo it. Test the whole button, including the space around its label.'
 heading:
   - 'Tap through'
   - 'your app'
-lead: 'Bring three screens to Hack Night at Purdue. In Figma, connect each button to a frame that shows what happens when you tap it. Give yourself a way back, too.'
+lead: 'In Figma’s Prototype tab, connect the whole button to the frame you want to see next. Try it on a campus map that remembers where you parked your bike.'
 action:
-  label: 'Find us on Friday'
-  href: '/hack-night/first-visit/'
+  label: 'Sketch the three screens'
+  href: '#example'
 photo: '../../../assets/topics/art/design/figma-prototype.webp'
 alt: 'A yellow line connects “Park Here” to a map with a “My Bike” pin and an “Undo” button.'
 jump: 'Connect the first button'
 section: 'Three frames'
-summary: 'You’re making a map of the bike racks on campus. Let’s give it a button that answers the question we always have after class. Where did I leave my bike?'
+summary: 'Start with a bike rack you use at Purdue. We’ll give it a marker you can tap on the way to class and a pin you can find on the way back.'
 inset:
   label: 'Sketch these screens'
-  text: 'A map with a rack marked on it. A detail view with a “Park here” button. The same map with a pin labeled “My bike” and an Undo button.'
+  text: 'Draw a map with the rack marked on it, a detail view with a “Park Here” button and a map with a “My Bike” pin and an Undo button.'
 next:
   - label: 'Choose what to test in code'
     href: '/vs/mockup-or-code/'
@@ -26,12 +26,12 @@ next:
 
 ### Lay out the trip
 
-Put each screen in its own phone frame, side by side on the Figma canvas. Copy the first map to make the last screen so the roads stay put when the pin changes.
+Put each screen in its own phone frame, side by side on the Figma canvas. Duplicate the first map to make the last screen so the roads stay put when the pin changes.
 
 ### Make the rack tappable
 
-Open the **Prototype** tab. Select the rack marker and drag the plus on its edge to the detail frame. In the [interaction settings](https://help.figma.com/hc/en-us/articles/360040315773-Connect-your-prototype), choose **On tap** or **On click**, then **Navigate to**. Connect the entire “Park here” button to the last frame.
+Open the **Prototype** tab. Select the rack marker and drag the plus on its edge to the detail frame. In the [interaction settings](https://help.figma.com/hc/en-us/articles/360040315773-Connect-your-prototype), choose **On tap** or **On click**, then **Navigate to**. Connect the “Park Here” button to the last frame and Undo to the first map.
 
-### Take the trip twice
+### Park twice
 
-Wire Undo to the first map. Click the preview icon beside the flow’s starting point. Park your bike, undo it and park again. If only the letters respond, move the connection from the text layer to the frame around the button.
+Preview the first map. Tap the rack, tap the words “Park Here” and check that the pin appears. Tap Undo. Once the pin disappears, start again. This time tap just inside the edge of the button. If nothing happens, move the connection from the text layer to the frame around it.
