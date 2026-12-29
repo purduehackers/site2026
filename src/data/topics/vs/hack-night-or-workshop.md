@@ -1,19 +1,19 @@
 ---
-question: 'Do I have to follow a workshop project at Purdue Hackers Hack Night?'
+question: 'Can I skip the workshop and work on my own project at Hack Night?'
 title: 'Hack Night vs. a Purdue Hackers workshop | Can I do both?'
 description: 'At Purdue Hackers you can join a guided workshop or work on your own project. See how to turn a shared example into something you can demo on Friday.'
 heading:
   - 'Hack Night'
   - 'vs. workshops'
-lead: 'At Hack Night you pick what to make. A Purdue Hackers workshop gives you a project to follow along with. When one runs during Hack Night, you can join in or keep working at your table.'
+lead: 'At Hack Night you pick what to make. When we run a workshop, you’re welcome to follow along with the host or keep working on your project at your table.'
 action:
   label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/vs/hack-night-or-workshop.webp'
 alt: 'The same four panels of a flower growing in a pot appear in a grid on paper and a single column on a phone.'
-jump: 'Can I do both in one night?'
+jump: 'Take a workshop project further'
 section: 'A first try'
-summary: 'Say you want to make a website for your comics. If you’ve never put a page online, a website workshop can get you started. Already have a page? Bring a strip and see how it reads on a friend’s phone.'
+summary: 'Bring your comic to Hack Night. If you need help putting the first strip online, look for a website workshop. If you’ve already got a site, try a new layout.'
 inset:
   label: 'One thing to try'
   text: 'Take a four-panel comic. Put two panels on each row on a laptop and stack them on a phone. Can a reader follow the joke without zooming in?'
@@ -26,12 +26,12 @@ next:
 
 ### Look at the start time
 
-We meet for [Hack Night](/hack-night/first-visit/) on Fridays at 8pm during the semester. Some workshops have their own day and room. Check the [event listing](https://events.purduehackers.com/) for the one you want to join.
+We meet for [Hack Night](/hack-night/first-visit/) on Fridays at 8pm in BHEE 270/280 during the semester. Some workshops have their own day and room. Check the [event listing](https://events.purduehackers.com/) for the one you want to join.
 
-### Follow the shared example
+### Keep a working copy
 
-If the workshop covers something you need, try the host’s example with everyone else. Save the first version that works. Then make a copy and swap in the first panel of your comic.
+Follow the host’s example until you’ve got a page you can open in a browser. Save a copy. Replace the sample images with your four panels in reading order.
 
-### Take it back to the table
+### Hand someone your phone
 
-Hand a friend your phone and watch where their thumb goes after the last panel. If they swipe for another strip, you’ve got a good next project. Show us the first one at [midnight](/hack-night/checkpoints/).
+At your table, watch a friend read the comic. If they have to pinch and zoom to get to the punchline, try stacking the panels and hand it back. At midnight, show us the strip at [Checkpoints](/hack-night/checkpoints/).
