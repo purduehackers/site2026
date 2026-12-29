@@ -1,11 +1,11 @@
 ---
-question: 'How do I make command line output readable for a demo at Purdue Hack Night?'
+question: 'How do I make my terminal readable for a demo at Purdue Hack Night?'
 title: 'Demo a command-line tool at Hack Night | Purdue Hackers'
 description: 'Make your command and its output fit on one screen at Purdue Hack Night. Try a tiny folder of test files and a readability check across the table.'
 heading:
   - 'Demo your'
   - 'CLI'
-lead: 'Can we read the command after it finishes? At Checkpoints, make the type big enough to read across the room and give your tool just enough input to show what it does.'
+lead: 'Enlarge the terminal text and give your tool a tiny test folder. At Checkpoints, we should still be able to read the command when the answer appears.'
 action:
   label: 'See how Checkpoints works'
   href: '/hack-night/checkpoints/'
@@ -13,14 +13,14 @@ photo: '../../../assets/topics/art/demos/terminal.webp'
 alt: 'Two identical owl pictures labeled owl.jpg and moon.jpg appear as a match on a vintage computer terminal.'
 jump: 'Fit a run on one screen'
 section: 'Three files'
-summary: 'Say you built a tool that finds duplicate photos. Make a folder with two copies of one picture and a different picture. Give all three short names so we can follow along.'
+summary: 'For a duplicate photo finder, give two copies of the same picture completely different names. Then give a different picture a name that looks like a match.'
 inset:
   label: 'Try this test'
   text: 'Copy owl.jpg to moon.jpg. Add a different photo called owl2.jpg. A tool that compares file contents should pair owl.jpg with moon.jpg.'
 next:
   - label: 'Record just the terminal window'
     href: '/media/screen-recording/'
-  - label: 'Share your demo on Ships'
+  - label: 'Turn a demo into a Ships post'
     href: '/vs/checkpoints-or-ships/'
 ---
 
@@ -30,8 +30,8 @@ Open a fresh terminal in your test folder. Enlarge the text until a friend acros
 
 ### Keep the command in sight
 
-Clear the window, list the three files and type your command. Pause before you hit Enter. Tell us which two photos you think will match. Leave the result up long enough for us to check your guess.
+Clear the window, list the three files and type your command. Pause before you hit Enter. Ask us which two files we think will match. Leave the result up long enough for us to check our guess.
 
 ### Put the count at the bottom
 
-If you’re still building the tool, have it print a short summary after the detailed output. Even when you run it on a whole album, we’ll know what it found if the last line reads “84 photos checked, 6 duplicate pairs.”
+Have your tool end with a count. For this folder, we should see “3 photos checked, 1 duplicate pair.” Remove moon.jpg from the test folder and run it again. Now we should see two photos and zero pairs.
