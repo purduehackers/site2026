@@ -1,22 +1,22 @@
 ---
 question: 'What’s a good one-night trial project for a potential cofounder at Purdue?'
 title: 'Try a cofounder project in one night | Purdue Hackers'
-description: 'Build a timer with a potential cofounder at Purdue Hack Night. Swap jobs halfway through and see how you handle a surprise together.'
+description: 'Build a stage timer with a potential cofounder at Hack Night. Start at 8pm, swap jobs at 10pm and show us the one-minute warning at midnight.'
 heading:
   - 'A cofounder'
   - 'trial run'
-lead: 'Give a potential cofounder a turn at your half of the project. At Purdue Hack Night, spend two hours building, swap seats and see how well you can pick up each other’s work.'
+lead: 'Build a stage timer at Hack Night from 8pm to midnight, with one of you on the clock and the other on the one-minute warning. At 10pm, swap seats and finish each other’s work.'
 action:
-  label: 'Pick a Friday'
+  label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/founders/cofounder-trial.webp'
 alt: 'A wired microphone lies beside a digital timer showing one minute.'
 jump: 'What fits in four hours?'
 section: 'Last minute'
-summary: 'Suppose you’re making software for student shows. Start with the moment a performer has a minute left and the host is waving frantically from the back of the room.'
+summary: 'A performer has one minute left and the host is waving frantically from the back of the room. What could you put on a laptop screen that the performer could read from the stage?'
 inset:
   label: 'Tonight’s entire demo'
-  text: 'I start the timer on my laptop. From the other end of the table, you can read the one-minute warning. I clear the screen for the next act.'
+  text: 'Start the clock at 1:05. Five seconds later, you should be able to read “ONE MINUTE” from across the room. Clear the screen for the next act.'
 next:
   - label: 'Talk through how the trial went'
     href: '/founders/cofounder-debrief/'
@@ -24,14 +24,16 @@ next:
     href: '/founders/cofounder-disagreements/'
 ---
 
-### Start with a sheet of paper
+### At 8pm, try it on paper
 
-At 8pm, draw the cue and hold it up. How big do the letters have to be? Decide what the performer should see and which keys the host needs. One of you builds the display. The other makes the clock tick.
+Draw the warning and hold it up. Have your partner walk to the other side of the room. How big do the letters have to be? Agree on how the clock will tell the display how many seconds are left, then split up the work.
 
-### Swap seats at ten
+### At 10pm, swap seats
 
-Give each other a minute to explain what works and what’s still loose. Now try to run a whole set in thirty seconds. Can you shorten the timer? Can your cofounder change when the warning appears?
+Give each other a minute to explain how to run what you’ve built. Whoever drew the warning gets to set the clock to 1:05. Whoever built the clock gets to make the letters bigger. Run those five seconds together.
 
-### Give the host a surprise
+### Show us at midnight
 
-Halfway through, the performer asks for an extra minute. You’ve got time for one change before [midnight demos](/hack-night/checkpoints/). See how the two of you pick between adding a minute and pausing the clock, then play the set again.
+Try one last change together. The host gives the performer an extra minute just as the warning comes on. How would you make the clock jump back to 2:00 and clear the warning?
+
+At [Checkpoints](/hack-night/checkpoints/), start at 1:05 and ask the back row to read the warning out loud.
