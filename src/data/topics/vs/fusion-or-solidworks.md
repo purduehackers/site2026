@@ -5,15 +5,15 @@ description: 'Pick a CAD tool for your Purdue project team. Try a shared Fusion 
 heading:
   - 'Fusion'
   - 'vs. SOLIDWORKS'
-lead: 'If your teammate already has a SOLIDWORKS assembly, keep it there. Starting together from a sketch? We’d try Fusion if you can both edit the same project in a shared hub.'
+lead: 'If you already have a SOLIDWORKS assembly, share it with Pack and Go. For a new design, we’d try Fusion if you can both edit the same project in a shared hub.'
 action:
-  label: 'Find a project teammate'
-  href: '/projects/teammates/'
+  label: 'Try the two-part handoff'
+  href: '#example'
 photo: '../../../assets/topics/art/vs/fusion-or-solidworks.webp'
 alt: 'A yellow stepped shaft lines up with a hole dimensioned 22 mm from the left edge of a machined plate.'
 jump: 'Can you both change the design?'
 section: 'Swap seats'
-summary: 'Bring two laptops to Hack Night at Purdue. Before you spend the evening modeling a whole gearbox, take ten minutes to find out what happens when the other person needs to move a shaft.'
+summary: 'Bring two laptops to Hack Night. Before you spend the evening modeling a whole gearbox, try handing off just the plate and shaft. Make the first version on your laptop and the first edit on theirs.'
 inset:
   label: 'A two-part test'
   text: 'Draw a plate with a hole 18 mm from the left edge. Constrain a shaft to the center of the hole. Ask your teammate to move the hole to 22 mm and see if the shaft follows.'
@@ -26,12 +26,12 @@ next:
 
 ### Share a Fusion project
 
-If you manage the project, open **Members and Permissions** in the Fusion web client and [invite your teammate](https://help.autodesk.com/view/fusion360/ENU/index.html?guid=FT-INVITE-PEOPLE-PROJECT) with permission to edit. Have them save the change. Open the latest version on your laptop and check the new distance.
+If you manage the project, open **Members and Permissions** in the Fusion web client. Use **Add member** to [invite your teammate](https://help.autodesk.com/view/fusion360/ENU/index.html?guid=FT-INVITE-PEOPLE-PROJECT) with permission to edit. Have them change the dimension to 22 mm and save. Open the latest version on your laptop.
 
 ### Hand off a SOLIDWORKS assembly
 
-Open the assembly and choose **File → Pack and Go**. [Bundle the assembly](https://blogs.solidworks.com/products/solidworks/duplicating-a-solidworks-assembly-project/) with the plate and shaft in a ZIP file. Ask your teammate to extract it and open the assembly on their laptop. They should see both parts and be able to edit the plate’s sketch.
+Open the assembly and choose **File → Pack and Go**. [Bundle the assembly](https://blogs.solidworks.com/products/solidworks/duplicating-a-solidworks-assembly-project/) with the plate and shaft in a ZIP file. Ask your teammate to extract it, open the assembly and edit the plate’s sketch. Have them save and send the updated set back the same way.
 
 ### Agree on the next edit
 
-If you’re trading copies, decide who has the current assembly before you leave [Hack Night](/hack-night/first-visit/). If you’re sharing a Fusion project, bookmark it together. Either way, keep the editable design when you export a part to print.
+On your laptop, check that the shaft moved 4 mm with the hole. If you still see 18 mm, check which copy you opened. If the hole moved but the shaft stayed put, check the constraint between them. Before you leave [Hack Night](/hack-night/first-visit/), agree on which version you’ll both use next.
