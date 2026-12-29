@@ -1,22 +1,22 @@
 ---
-question: 'How can I use Lightning Time to make generative art from a day at Purdue?'
+question: 'How do I turn a day into a Lightning Time poster with JavaScript?'
 title: 'Draw a day in 256 squares | Purdue Hackers'
 description: 'Make a poster of a day at Purdue with JavaScript and Lightning Time. Plot one square per zap, then mark the moments you want to remember.'
 heading:
   - 'A day in'
   - '256 squares'
-lead: 'Draw a 16 by 16 grid. Each row is one bolt of Lightning Time and each square is one zap. You’ve got a whole day at Purdue on one sheet of paper.'
+lead: 'Draw a day as a 16 by 16 grid in JavaScript, then circle the moment Hack Night starts. Each row is one bolt of Lightning Time and each square is one zap.'
 action:
-  label: 'Explore the color system'
-  href: 'https://blog.purduehackers.com/posts/lightning-time#colors'
+  label: 'See the poster code'
+  href: '#code'
 photo: '../../../assets/topics/art/lightning-time/day-poster.webp'
 alt: 'On a 16 by 16 print fading from blue to pink, the sixth square in row fourteen is circled for 8pm.'
 jump: 'Plot a Friday in JavaScript'
 section: 'One moment'
-summary: 'Think of a moment you’d like to save. Take the first time your robot made it all the way across the table. Write down the time. You’ll give that moment its own spot on the poster.'
+summary: 'At 8pm, 1,200 minutes of the day’s 1,440 have passed. Multiply that fraction by 256 and round down. You get square 213, counting from zero.'
 inset:
-  label: 'Find the first square'
-  text: 'Midnight goes in the top left. Noon starts the ninth row. At 8pm, when Hack Night begins, you’re six squares into row fourteen.'
+  label: 'Three places to check'
+  text: 'Midnight goes in the top left. Noon starts the ninth row. At 8pm the circle belongs in the sixth square of row fourteen.'
 next:
   - label: 'Choose a palette for your day'
     href: '/lightning-time/color-palette/'
@@ -24,14 +24,39 @@ next:
     href: '/creative-coding/generative-poster/'
 ---
 
-### Lay out the day
+### Draw the grid
 
-Start with a 320 by 320 pixel canvas and call its 2D drawing context `ctx`. Loop over the integers `i` from 0 through 255. For each square, use `const x = (i % 16) * 20` and `const y = Math.floor(i / 16) * 20`.
+Paste this into the JS panel of a [new CodePen](https://codepen.io/pen/). You’ll get a blue and pink grid with a white circle around the start of [Hack Night](/hack-night/first-visit/).
 
-### Give every zap a color
+```js
+const canvas = document.createElement('canvas')
+canvas.width = canvas.height = 320
+document.body.append(canvas)
+const ctx = canvas.getContext('2d')
 
-In [Lightning Time](https://blog.purduehackers.com/posts/lightning-time#colors), the bolt and zap together set the red channel of the first color. That’s exactly your square number. Set `ctx.fillStyle` to `'rgb(' + i + ', 80, 150)'`, then call `ctx.fillRect(x, y, 19, 19)`. The extra pixel leaves a gap between squares.
+const minutes = 20 * 60
+const mark = Math.floor(minutes * 256 / 1440)
 
-### Leave a mark
+for (let i = 0; i < 256; i++) {
+  const x = (i % 16) * 20
+  const y = Math.floor(i / 16) * 20
+  ctx.fillStyle = `rgb(${i}, 80, 150)`
+  ctx.fillRect(x, y, 19, 19)
 
-Multiply the minutes since midnight by 256, divide by 1,440 and round down. That’s the square number for your moment. Draw a white circle in its center and write what happened in the margin. Bring your print to [Hack Night](/hack-night/first-visit/) and let a friend add theirs.
+  if (i === mark) {
+    ctx.strokeStyle = 'white'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.arc(x + 9.5, y + 9.5, 7, 0, Math.PI * 2)
+    ctx.stroke()
+  }
+}
+```
+
+### Follow the red
+
+In [Lightning Time](https://blog.purduehackers.com/posts/lightning-time#colors), the bolt and zap together set the red channel of the first color. That’s your square number, `i`. Red starts at 0 in the top left and reaches 255 in the bottom right.
+
+### Circle your own moment
+
+Change `minutes` to `12 * 60` and the circle jumps to noon. Now put in a time you want to remember. For 3:17pm, use `15 * 60 + 17`. The circle should land in row eleven, column four. Right-click the canvas to save the image, then write what happened in the margin of your print.
