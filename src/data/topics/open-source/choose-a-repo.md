@@ -5,7 +5,7 @@ description: 'Find a Purdue Hackers repository by following a feature you use. T
 heading:
   - 'Pick a'
   - 'repository'
-lead: 'Start with something you’ve used at Purdue Hackers. Can you find the line that puts a printer on our website or makes a digit tick on our clock?'
+lead: 'Start with a feature you use. Try the makerspace website for a printer listing or the Lightning Time clock to see how a digit changes the background color.'
 action:
   label: 'Browse our GitHub repositories'
   href: 'https://github.com/orgs/purduehackers/repositories'
@@ -16,7 +16,7 @@ section: 'Two leads'
 summary: 'A repository is where we keep a project’s files and the conversations about changing them. Here are two you can explore in your browser, even if you’ve never used Git.'
 inset:
   label: 'A clue in plain sight'
-  text: 'The clock has a little vertical bar between two digits. Search App.svelte for timeString to see where that bar gets added.'
+  text: 'Search App.svelte for timeString. Find the vertical bar in the line that builds the clock display. It separates sparks from charges.'
 next:
   - label: 'Run our blog on your laptop'
     href: '/open-source/run-locally/'
@@ -24,14 +24,14 @@ next:
     href: '/open-source/small-pull-request/'
 ---
 
-### Curious about the makerspace?
+### Find a printer listing
 
-Pick a machine on our [equipment list](https://makerspace.purduehackers.com/). Open [equipment.ts](https://github.com/purduehackers/makerspace-website/blob/main/src/data/equipment.ts) and use Find to look up the model. Match the photo description and specs to what you saw on the page.
+Find the Prusa CORE One on our [equipment list](https://makerspace.purduehackers.com/). Search [equipment.ts](https://github.com/purduehackers/makerspace-website/blob/main/src/data/equipment.ts) for `Prusa`. You should see the same build volume in both places, 250 × 220 × 270 mm.
 
-### Want to know why the clock changes color?
+### Follow a clock digit
 
-Open [the Lightning Time clock’s source](https://github.com/purduehackers/lightning-time-demo/blob/main/src/App.svelte). Find `linear-gradient` and pick one variable, like `bolts`. Follow it up the page to see how the clock uses the same number for a color and a digit.
+Search [the Lightning Time clock’s source](https://github.com/purduehackers/lightning-time-demo/blob/main/src/App.svelte) for `bolts`. In `timeString`, it gives you the first digit. In `linear-gradient`, the same number helps set how much red goes into the first color.
 
 ### Pick the one you’d keep exploring
 
-Open the repository’s Pull requests tab and look through past changes. Check the Issues tab for a question you can answer with what you just found. If you can point someone to the right file, you can already help.
+Look through recent changes in **Pull requests**. Check **Issues** for a question you can answer with what you just found. If someone’s asking where to update a printer spec, you can already point them to the file.
