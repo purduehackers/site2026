@@ -5,7 +5,7 @@ description: 'Give your Commit Overflow project a new name, explain what it does
 heading:
   - 'Edit your'
   - 'project page'
-lead: 'Your Discord thread title gives your Commit Overflow project its first name. Open the editor to change the public title, describe what works and add a project link.'
+lead: 'Sign in to the Commit Overflow editor with Purdue Hackers ID. Change Project name and paste the full address of your app or website into Project link.'
 action:
   label: 'Edit my project'
   href: 'https://commit.purduehackers.com/me?edit=1'
@@ -13,10 +13,10 @@ photo: '../../../assets/topics/art/winter/project-page.webp'
 alt: 'A calculator reading 1.25 beside a ring of three measuring spoons, one filled with a mound of sugar.'
 jump: 'Fill in the three text fields'
 section: 'The name'
-summary: 'Think about what you’d type to find your build in the Purdue Hackers winter gallery. If you called it Crumbs, try “Crumbs, a recipe scaler” in the Project name field. You have 100 characters.'
+summary: 'Your Discord thread title gives your project its first name. You have 100 characters to make it easier to find. Try “Crumbs, a recipe scaler” if you started with “Crumbs” alone.'
 inset:
   label: 'About the project'
-  text: 'Pick a pancake recipe and tell Crumbs how many people are eating. It adjusts the ingredients and rounds them to amounts I can measure with the spoons in my kitchen.'
+  text: 'Open the pancake recipe and change the number of servings from four to five. A teaspoon of sugar becomes 1¼ teaspoons.'
 next:
   - label: 'Crop a photo for your cover'
     href: '/winter/project-cover/'
@@ -26,7 +26,7 @@ next:
 
 ### Find your thread
 
-Open the [editor](https://commit.purduehackers.com/me?edit=1) and sign in with the Purdue Hackers ID tied to the Discord account you used to start the thread. Check the project name before you start typing.
+Open the [editor](https://commit.purduehackers.com/me?edit=1) and choose Sign in with ID. Use the Purdue Hackers ID connected to the Discord account you used to start the thread. Check the handle above the form.
 
 ### Write for someone who just arrived
 
@@ -34,4 +34,4 @@ Use About the project to tell us what we can do with it today. You have room for
 
 ### Choose where the link goes
 
-Paste the full address of your working app into Project link. Still building it? You can leave that field empty. Select Claim project the first time or Save changes on a return visit. Open your page from [Projects](https://commit.purduehackers.com/projects) and try the link yourself.
+Include `https://` or `http://` in **Project link**. You can leave it blank until you have something to share. Select Claim project the first time or Save changes on a return visit. Search [Projects](https://commit.purduehackers.com/projects) for your new name and try the link.
