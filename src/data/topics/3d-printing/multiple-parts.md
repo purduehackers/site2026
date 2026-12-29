@@ -5,7 +5,7 @@ description: 'Send up to 10 STL files together in PrintHive. Set copies for each
 heading:
   - 'Print'
   - 'a whole set'
-lead: 'Send up to 10 STL files at once to Purdue Hackers, each up to 500 MiB. Upload each distinct part once and choose between one and five copies per file.'
+lead: 'In PrintHive, choose up to 10 STL files at once, each up to 500 MiB. Add each distinct part once and set Copies to a number from 1 to 5 for each file.'
 action:
   label: 'Choose your STL files'
   href: 'https://print.purduehackers.com/submit'
@@ -26,12 +26,12 @@ next:
 
 ### Give the set a name
 
-Open [PrintHive](https://print.purduehackers.com/submit), enter a project title and select all three STLs. Click each filename to expand its options. Set **Copies** for that piece and check the count beside the filename before moving on.
+Open [PrintHive](https://print.purduehackers.com/submit), enter a project title and select all three STLs. For a project called “Pinball,” a file named `bumper.stl` gets the public title “Pinball · bumper.” Click each filename and set **Copies** for that piece.
 
 ### Pick a bumper color
 
-Use **Default settings** below the list to pick a color for the game. Want the bumpers to stand out? Open the bumper file and choose another available color under **More settings**. That color applies to all four bumpers.
+Under **Default settings**, pick a color for the game. To make the bumpers stand out, click the bumper file and choose a different **Filament color** under **More settings**. That color applies to all four bumpers.
 
 ### Count the set
 
-Choose **Review 3 prints**. Compare **Total parts** with your sketch and check each file’s settings. If you spot an extra paddle, choose **Edit settings**. Once you confirm, keep the tab open until all three files finish uploading and you see **Prints queued**.
+Choose **Review 3 prints**. Compare **Total parts** with your sketch. If you spot an extra paddle, choose **Edit settings**. Click **Confirm & queue 3 prints** and wait for **Prints queued**. Open **Manage this submission** to find a reference number for each file.
