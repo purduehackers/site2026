@@ -5,15 +5,15 @@ description: 'Decide what to run live and what to record for a midnight demo at 
 heading:
   - 'Live demo'
   - 'vs. video'
-lead: 'Give us something to choose in a live demo at Checkpoints. If the best bit takes six minutes or happened outside, bring a video to Hack Night and play it from your laptop.'
+lead: 'At Checkpoints, go live if the room can pick what happens next. If your pen plotter takes six minutes to draw the Purdue skyline, show us a time-lapse.'
 action:
   label: 'See how Checkpoints works'
   href: '/hack-night/checkpoints/'
 photo: '../../../assets/topics/art/vs/live-demo-or-video.webp'
 alt: 'A yellow carriage holds a black pen against an unfinished skyline on a desktop plotter.'
-jump: 'What should the room see live?'
+jump: 'Choose a view for Checkpoints'
 section: 'Pen plotter'
-summary: 'Imagine your pen plotter can draw the Purdue skyline. It takes seconds to draw one window and six minutes to finish the buildings. We’d love to see both.'
+summary: 'If you spent the week getting the pen to turn a corner, we’d love to see that part up close. One window is enough.'
 inset:
   label: 'A little editing math'
   text: 'Six minutes of drawing at 24× speed takes 15 seconds. Add two seconds at the end so we can recognize the buildings before you hit replay.'
@@ -24,13 +24,13 @@ next:
     href: '/media/motion/'
 ---
 
-### Give us a choice
+### Live from your table
 
-Ask the room to pick a round window or a square one. Put the pen tip and a patch of blank paper in the camera frame. Run just that shape so we can see our choice turn into ink.
+On your phone, choose **Share my camera** in Checkpoints. Frame the pen tip and a patch of blank paper. Ask us to pick a round window or a square one, then draw just that shape.
 
-### Record the whole sheet
+### Six minutes in one clip
 
-For the skyline, keep the camera still and all four corners of the paper in view. Speed up the drawing and label the clip with the actual drawing time. Tell us which part of the drawing you got working this week.
+Keep the camera still and all four corners of the paper in view. Speed up the drawing and label it with the actual drawing time. At Hack Night, open Checkpoints in Chrome or Edge on your laptop and choose **Pick a screen to share**.
 
 ### Try it from across the table
 
