@@ -5,7 +5,7 @@ description: 'Use a concert program and Purdue’s student organization director
 heading:
   - 'Find future'
   - 'users'
-lead: 'Start with something you can pick up on campus. If you want to help people put together concert programs, grab one at a show and work backward from the printed page.'
+lead: 'Look up the group behind a campus event on BoilerLink and ask who did the job you want to help with. For a concert program, we’d start with whoever collected the song titles.'
 action:
   label: 'Explore clubs on BoilerLink'
   href: 'https://www.boilerlink.purdue.edu/'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/founders/customer-search.webp'
 alt: 'A concert program sits open on a music stand with two entries marked to change places.'
 jump: 'Follow a program back to its editor'
 section: 'In print'
-summary: 'Open to the song list. Somebody collected the titles from the performers, put them in order and checked the spellings. Each of those jobs gives you a way to ask for an introduction.'
+summary: 'Grab a program at a show and open to the song list. Somebody had to put those titles in order and check the spellings. Either job gives you a way to ask for an introduction.'
 inset:
   label: 'Try asking the group'
   text: 'Who put the song list together for your last concert? I’m curious how late changes made it into the printed program. Could you pass my question along?'
@@ -30,7 +30,7 @@ Look for the host on the cover. Search for that group on [BoilerLink](https://ww
 
 ### Follow one change
 
-Say a singer swapped songs the night before the concert. Who heard about it first? Who opened the file and fixed the title? If you care about getting edits to the right person, talk to both of them.
+Ask about the last time a singer swapped songs before a concert. Who heard about it first? Who opened the file and fixed the title? If those are different people, see if you can talk to both of them.
 
 ### Look for a second program
 
