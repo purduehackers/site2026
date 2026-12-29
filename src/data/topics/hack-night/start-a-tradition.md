@@ -5,7 +5,7 @@ description: 'Try a question at your Hack Night table, pass it on to someone els
 heading:
   - 'Hack Night'
   - 'traditions'
-lead: 'Start with the people at your table. At Purdue Hackers, students have brought everything from homemade bread to impromptu interviews to Hack Night. Give your idea one Friday.'
+lead: 'Bring a question on an index card to Hack Night. Draw your answer, pass it around your table and let someone else pick next Friday’s question.'
 action:
   label: 'Find the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/hack-night/start-a-tradition.webp'
 alt: 'A yellow drafting pencil rests over a ruled card with a sketch of a bus carrying a potted plant.'
 jump: 'A tradition you can try tonight'
 section: 'Pass it on'
-summary: 'Borrow an idea from the people who interviewed hackers about their projects. Bring an index card with a question on it, answer it yourself and slide it across the table. Leave room for a few more answers.'
+summary: 'People have started all kinds of traditions at Hack Night, from baking bread to interviewing each other about projects. A card and a pencil are enough to try your own.'
 inset:
   label: 'On the card'
   text: 'What’s the strangest thing you’ve carried across campus for a project? Draw it here. Bonus points if it had to ride the bus.'
@@ -26,12 +26,12 @@ next:
 
 ### Let people wander in
 
-Set the card and a pen somewhere easy to reach. When a friend stops by, show them your answer. Someone who’s deep in a project can come back to it whenever they take a break.
+Set the card and a pencil somewhere easy to reach. When a friend stops by, show them your answer. Someone who’s deep in a project can come back to it whenever they take a break.
 
 ### Ask for next week’s question
 
-When the front fills up, hand the card to someone else and ask them to write next week’s question on the back. Now you’ve got a reason to bring the card back to [Hack Night](/hack-night/first-visit/) and someone else has a say in what happens next.
+Ask someone who drew on the front to write next week’s question on the back. Bring the first card and a blank one to [Hack Night](/hack-night/first-visit/) so new people can see how to play.
 
-### See where it goes
+### Make something out of the cards
 
-Some of our favorite projects started in small groups. People in our Spoken Language Circle invented a way to write with leaves and berries. That script wound up running through [a puzzle in seven pieces](https://blog.purduehackers.com/posts/the-best-badge). What would your table do with a semester’s worth of drawings?
+Our Spoken Language Circle invented a way to write with leaves and berries. We hid a message in that script across [seven hexagonal badges](https://blog.purduehackers.com/posts/the-best-badge). Try laying out your cards so a drawing on one continues onto the next.
