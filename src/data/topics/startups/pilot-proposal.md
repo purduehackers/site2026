@@ -1,22 +1,22 @@
 ---
-question: 'How do I ask a Purdue student organization to try my startup for one meeting?'
+question: 'How do I ask a club at Purdue to try my app for one meeting?'
 title: 'Ask a Purdue student org to try a pilot | Purdue Hackers'
 description: 'Write a short pilot proposal for a Purdue student org. Show the organizer how much time you need, what you’ll handle and how they can call it off.'
 heading:
   - 'Pitch a pilot'
   - 'to a club'
-lead: 'Write to the person running the next practice. Tell them what you’d like to try, how many minutes it takes and what they can do if they want to stop.'
+lead: 'Ask the person running practice for ten minutes to try one change. Tell them what you’ll handle and how they can switch back.'
 action:
-  label: 'Work on it at Hack Night'
-  href: 'https://events.purduehackers.com/events/hack-night'
+  label: 'Read the sample request'
+  href: '#example'
 photo: '../../../assets/topics/art/startups/pilot-proposal.webp'
 alt: 'A high-top dance sneaker with yellow laces above a curling roll of numbered rehearsal tickets.'
-jump: 'What should I send the organizer?'
+jump: 'A note to the rehearsal lead'
 section: 'Ten minutes'
-summary: 'Say you’ve built a queue for dancers who take turns recording a routine. Here’s what we’d send the rehearsal lead of a dance group at Purdue.'
+summary: 'For a dance group taking turns recording a routine, we’d offer to keep track of who’s next so the rehearsal lead can keep the music going.'
 inset:
   label: 'A message you can adapt'
-  text: 'Could we try my video queue for ten minutes at practice? I’ll bring a tablet and run the line. You can switch back to calling turns anytime. Totally fine to pass if you’re busy!'
+  text: 'Could I run the line for ten minutes at your next practice? I built an app that shows who’s up next to record. I’ll bring a tablet. Give me a wave anytime and we’ll go back to calling turns.'
 next:
   - label: 'Keep the first trial small'
     href: '/startups/campus-pilot/'
@@ -26,11 +26,11 @@ next:
 
 ### Explain the one change
 
-If they’re curious, walk them through a turn. A dancer takes a paper number, taps it on your tablet and goes back to warming up. The screen shows who’s next. The rehearsal lead can keep the music going.
+Walk the lead through a turn. A dancer takes a paper number, taps it on your tablet and goes back to warming up. The screen shows whose turn it is and who’s up next.
 
-### Give them a way to end it
+### Hand the line back
 
-Agree on a cue before the music starts. If the lead waves you over, read out the remaining numbers in order and put the tablet away. Do the same when your ten minutes run out.
+If the lead waves you over with dancers 4, 6 and 8 still waiting, write those numbers down in order and hand over the list. Do the same when your ten minutes run out.
 
 ### Confirm what a yes covers
 
