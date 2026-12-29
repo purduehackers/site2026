@@ -5,7 +5,7 @@ description: 'Bring your robot to Hack Night or join Boiler Robotics Club to wor
 heading:
   - 'Purdue Hackers'
   - 'vs. BRC'
-lead: 'Bring the parts for your own robot to Hack Night. To help build Purdue’s Mars rover for the University Rover Challenge, look for a Boiler Robotics Club callout.'
+lead: 'Build your own robot at Purdue Hackers’ Hack Night. To work on Purdue’s Mars rover for the University Rover Challenge, look for a Boiler Robotics Club callout.'
 action:
   label: 'Bring your robot on Friday'
   href: 'https://events.purduehackers.com/events/hack-night'
@@ -34,4 +34,4 @@ The [Boiler Robotics subteams](https://www.purduebrc.org/teams) split the work. 
 
 ### Join the rover team
 
-Look for a [Boiler Robotics Club](https://engineering.purdue.edu/Engr/Academics/Undergraduate/student-organizations/PEPC-Groups/brc) callout at the start of the semester. The club welcomes beginners and asks for four to eight hours a week. Want to keep working on the pen sorter? Come back next Friday and show us what it can pick up.
+Look for a [Boiler Robotics Club](https://engineering.purdue.edu/Engr/Academics/Undergraduate/student-organizations/PEPC-Groups/brc) callout at the start of the semester. For your own robot, bring the cardboard fingers back to Hack Night next Friday. We want to see what they can pick up.
