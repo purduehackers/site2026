@@ -1,19 +1,19 @@
 ---
-question: 'How can Purdue students in different majors work together on a software project?'
+question: 'How can I build software with someone in a different major at Purdue?'
 title: 'Build a project across majors at Purdue | Purdue Hackers'
-description: 'Turn something you know from your major into rules a friend can code at Purdue Hack Night. Try a theatre rehearsal schedule with a tricky conflict.'
+description: 'Bring a rehearsal schedule to Hack Night at Purdue. Work with a friend to build a planner that catches two scenes calling for the same actor at once.'
 heading:
   - 'A team across'
   - 'majors'
-lead: 'Bring a problem from your major to Purdue Hack Night and walk a friend through how you solve it by hand. Together you can turn those decisions into software.'
+lead: 'Bring a problem from your major to Hack Night and show a friend how you solve it by hand. Try building a rehearsal planner together that catches double bookings.'
 action:
-  label: 'Bring a friend Friday'
+  label: 'See the next Hack Night'
   href: 'https://events.purduehackers.com/events/hack-night'
 photo: '../../../assets/topics/art/purdue/mixed-majors.webp'
 alt: 'Two stage lights cross over comedy and tragedy masks. A clock below marks a half hour in yellow.'
-jump: 'How do we turn a rule into code?'
+jump: 'Turn a rehearsal schedule into code'
 section: 'Two scenes'
-summary: 'Imagine a theatre student and a computer science student building a rehearsal planner. Booking two rooms at once looks easy until both scenes call for the same actor.'
+summary: 'Two scenes can rehearse at once in different rooms. The tricky part is figuring out who has to be in both places.'
 inset:
   label: 'Try this schedule'
   text: 'Scene A runs from 6 to 7. Scene B runs from 6:30 to 8 in another room. Both need the baker. The planner should flag a 30-minute overlap.'
@@ -24,14 +24,14 @@ next:
     href: '/vs/epics/'
 ---
 
-### Bring the paperwork
+### Sketch the cast list
 
-We welcome every major at [Hack Night](/hack-night/first-visit/). If you’re the one who plans rehearsals, sketch a schedule for a made-up play. Show your friend how you check who needs to be in each room.
+Every major is welcome at [Hack Night](/hack-night/first-visit/). If you’re the one who plans rehearsals, write down who plays each part in a made-up play. Show your friend how you’d catch the conflict on paper.
 
-### Work through an exception
+### Give the baker a second role
 
-What if the same actor plays the baker in one scene and a ghost in the other? Suppose your friend wrote “check for matching roles.” Cross out “roles” and write “actors.” Now you know what the planner needs to keep track of.
+Change the baker in Scene B to a ghost. Give the ghost to the same actor. A planner that checks for matching roles will happily book both scenes. Have it check the actor’s name instead.
 
-### Split up for the first draft
+### Try all three schedules
 
-One of you can write the conflict check while the other draws up three schedules. Include one where two different actors rehearse at the same time. Run all three together and see if the planner flags only the impossible ones.
+While your friend writes the check, make one more schedule with a different actor playing the ghost. Run all three through the planner. It should flag the first two and let the third through.
