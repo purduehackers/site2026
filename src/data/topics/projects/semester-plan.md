@@ -5,7 +5,7 @@ description: 'Fit a side project around classes at Purdue. Count your free Frida
 heading:
   - 'Plan your'
   - 'semester'
-lead: 'Pull up your syllabi and cross out the weeks you’ll be buried in exams or lab reports. How many Fridays do you have left before finals?'
+lead: 'Cross exam weeks and big lab deadlines off your calendar. Count the Fridays you have left before finals, then save one for catching up and one for finishing the project.'
 action:
   label: 'Open the Purdue Hackers calendar'
   href: 'https://events.purduehackers.com/'
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/projects/semester-plan.webp'
 alt: 'A spiral desk calendar with a campus building above a column of Fridays marked in yellow and a pencil beside it.'
 jump: 'Put ten Fridays on paper'
 section: 'Ten Fridays'
-summary: 'Say you want to draw a calendar with a different Purdue building for each month. At two drawings a week, that’s six weeks of illustration. Here’s where the other four go.'
+summary: 'With ten free Fridays, you could make a calendar with a different Purdue building for each month. Draw two a week and you’ll have all twelve in six weeks.'
 inset:
   label: 'Calendar plan'
   text: 'Week 1, lay out a month. Weeks 2–7, draw two buildings each. Week 8, catch up. Week 9, print a proof. Week 10, make corrections and print the calendar.'
@@ -30,8 +30,8 @@ We get together on Fridays at 8pm during the semester for [Hack Night](/hack-nig
 
 ### Give the slow parts a head start
 
-Ask how long printing takes while you’re still drawing. If the printer needs a week, move the proof to week eight and send the corrected pages in week nine.
+Ask how long printing takes while you’re still drawing. If the printer needs a week, order the proof in week eight and send the corrected pages in week nine. That leaves week ten for pickup.
 
 ### Count again after midterms
 
-Lay the finished pages out on your desk. If you have eight buildings and three drawing sessions left, pencil in two pairs and leave the third session open. It’s a great time to go back and draw all those windows you skipped.
+Lay the finished pages out on your desk. If you have eight buildings and three drawing sessions left, pencil in two pairs and leave the third session open. If you lose a Friday, you’re still on schedule. If you don’t, go back and draw all those windows you skipped.
