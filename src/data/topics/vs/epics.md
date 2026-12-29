@@ -1,5 +1,5 @@
 ---
-question: 'Should I join EPICS or Purdue Hackers for a design project at Purdue?'
+question: 'Who picks the design problem in EPICS and at Hack Night?'
 title: 'Purdue Hackers vs. EPICS | Who picks the design problem?'
 description: 'Bring your own design to Hack Night or join an EPICS team for course credit at Purdue. See how the community partner and lab section shape your project.'
 heading:
@@ -13,7 +13,7 @@ photo: '../../../assets/topics/art/vs/epics.webp'
 alt: 'Two yellow-handled paintbrushes rest across notches in a folded piece of corrugated cardboard.'
 jump: 'Who will use your design?'
 section: 'Art tools'
-summary: 'Say you love making things for artists. You could spend Friday designing a brush rest for your desk. Purdue’s EPICS ArtMix team works with a studio on adaptive tools for artists.'
+summary: 'At Hack Night, you can build a brush rest for your own desk. On the EPICS ArtMix team, you design adaptive tools with a studio. Start by watching an artist change brushes.'
 inset:
   label: 'A studio question'
   text: '“Can you walk me through switching brushes? I’d like to see where you put the wet one while you reach for the next.”'
