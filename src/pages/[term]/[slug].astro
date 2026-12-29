@@ -34,7 +34,7 @@ const {
   inset,
 } = page.data;
 const compare = Astro.params.term === 'vs';
-const href = resolveLink(action.href, published);
+const { href, label = action.label } = resolveLink(action.href, published);
 const next = page.data.next.filter(({ href }) => published.has(href));
 if (next.length < 2)
   next.push({ label: 'Explore our guides', href: '/explore/' });
@@ -92,18 +92,13 @@ if (!card)
         <div class="lead">
           <p>{lead}</p>
           <a href={href} class="action">
-            {action.label}
+            {label}
             <span aria-hidden="true">{href.startsWith('#') ? '↓' : '↗'}</span>
           </a>
           {
             place && (
-              <a
-                class="location font-inconsolata"
-                href={GOOGLE_MAPS_URL}
-                aria-label={
-                  'Get directions to Brown Family Hall, BHEE ' + place
-                }
-              >
+              <a class="location font-inconsolata" href={GOOGLE_MAPS_URL}>
+                <span class="sr-only">Directions to Brown Family Hall, </span>
                 BHEE {place} · 465 Northwestern Ave{' '}
                 <span aria-hidden="true">↗</span>
               </a>
@@ -129,7 +124,11 @@ if (!card)
           <p>{summary}</p>
           <Inset item={inset} />
         </div>
-        <div class="copy" set:html={body} />
+        <div
+          class="copy"
+          id={body.includes('<pre>') ? 'code' : undefined}
+          set:html={body}
+        />
       </section>
     </article>
     <nav aria-label="Related pages" class="next font-inconsolata">
@@ -143,6 +142,49 @@ if (!card)
     </nav>
   </main>
 </NightLayout>
+
+<script>
+  for (const code of document.querySelectorAll<HTMLElement>(
+    '.copy pre > code'
+  )) {
+    const pre = code.parentElement!;
+    const tools = document.createElement('div');
+    tools.className = 'code-tools font-inconsolata';
+    const language = Array.from(code.classList)
+      .find((c) => c.startsWith('language-'))
+      ?.slice(9);
+    const label = document.createElement('span');
+    label.textContent = language ?? 'Example';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Copy';
+    copy.setAttribute('aria-live', 'polite');
+    let reset: ReturnType<typeof setTimeout>;
+    copy.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        copy.textContent = 'Copied';
+      } catch {
+        // Sandboxed previews can block clipboard writes.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copy.textContent = /Mac|iPhone|iPad/.test(navigator.platform)
+          ? 'Press ⌘C'
+          : 'Press Ctrl+C';
+      }
+      reset = setTimeout(() => {
+        copy.textContent = 'Copy';
+      }, 2800);
+    });
+    tools.append(label, copy);
+    pre.before(tools);
+    pre.tabIndex = 0;
+  }
+</script>
 
 <style>
   .topic {
@@ -274,6 +316,53 @@ if (!card)
     color: var(--color-secondary);
     overflow-wrap: anywhere;
   }
+  .copy {
+    min-width: 0;
+    scroll-margin-top: 2rem;
+  }
+  .copy :global(.code-tools) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    padding-left: 1rem;
+    background: #1c1c19;
+    color: #cfcec2;
+    text-transform: uppercase;
+  }
+  .copy :global(.code-tools button) {
+    min-height: 2.7rem;
+    padding: 0 1rem;
+    cursor: pointer;
+    color: var(--yellow);
+  }
+  .copy :global(.code-tools button:hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+  .copy :global(pre) {
+    color: #f9f8f2;
+    background: #111110;
+    overflow-x: auto;
+    font-size: clamp(0.98rem, 1.19vw, 1.16rem);
+    line-height: 1.48;
+    padding: 0.95rem 1rem;
+    margin-block: 1rem;
+    tab-size: 2;
+    white-space: pre;
+  }
+  .copy :global(.code-tools + pre) {
+    margin-top: 0;
+  }
+  .copy :global(pre code) {
+    font-weight: 400;
+    color: inherit;
+    overflow-wrap: normal;
+  }
+  .feature :global(#example) {
+    scroll-margin-top: 2rem;
+  }
   .copy :global(h3) {
     font-size: 1.36em;
     font-weight: 600;
@@ -283,7 +372,7 @@ if (!card)
     margin-bottom: 0.4em;
     scroll-margin-top: 2rem;
   }
-  .copy :global(p + h3) {
+  .copy :global(* + h3) {
     margin-top: 1.55em;
   }
   #details :global(a) {
