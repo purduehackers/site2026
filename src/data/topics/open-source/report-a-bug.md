@@ -5,18 +5,18 @@ description: 'Give us the clicks, browser and result we need to reproduce a bug.
 heading:
   - 'Report'
   - 'a bug'
-lead: 'Found a bug on a Purdue Hackers site? Walk us through the shortest way to make it happen again. A link, a couple of clicks and what you saw are enough to start a GitHub issue.'
+lead: 'Open the site’s GitHub repository and check Issues for the bug. If it’s new, give us the page link, your browser, the shortest steps to repeat it and what you saw.'
 action:
   label: 'Check existing badge issues'
   href: 'https://github.com/purduehackers/badges/issues'
 photo: '../../../assets/topics/art/open-source/report-a-bug.webp'
 alt: 'A magnifying glass reveals a yellow beetle on a phone screen.'
-jump: 'What goes in a bug report?'
+jump: 'Practice with the badge viewer'
 section: 'Try it twice'
-summary: 'Say you’re looking through the Purdue Hackers badge collection and the viewer goes blank. Open a fresh tab and repeat what you did. Keep track of the first click where things go wrong.'
+summary: 'Open the Purdue Hackers badge collection and tap 3D viewer. Repeat in a fresh tab. Write down what happened each time, even if everything worked.'
 inset:
-  label: 'Sample report'
-  text: 'On my phone in Safari, I opened Collection and tapped 3D viewer. I expected the viewer to load. The page stayed blank both times. Opening /viewer directly worked.'
+  label: 'Hypothetical bug report'
+  text: 'In Safari on an iPhone, tapping 3D viewer from Collection opens a blank page twice in a row. Opening /viewer directly loads the viewer.'
 next:
   - label: 'Find the right GitHub repository'
     href: '/open-source/choose-a-repo/'
@@ -26,12 +26,12 @@ next:
 
 ### Narrow it down to one click
 
-Compare the trip from the [badge collection](https://badges.purduehackers.com/) with opening the [3D viewer](https://badges.purduehackers.com/viewer) directly. If only one route breaks, tell us which one. That gives us two things to try on our own phones.
+Compare tapping **3D viewer** in the [badge collection](https://badges.purduehackers.com/) with opening the [viewer](https://badges.purduehackers.com/viewer) directly. If both work, you’re done. Only report a problem you actually saw.
 
-### Check whether someone beat you to it
+### Look for an existing report
 
-Search the [badges repository](https://github.com/purduehackers/badges/issues) for “viewer” and look through closed issues too. If you find the same problem, add anything new you learned to that conversation, like which browser worked.
+In [badge issues](https://github.com/purduehackers/badges/issues), replace the search text with `is:issue viewer` to include closed issues. If you find the same problem, add anything new you learned, like which browser worked.
 
 ### Name the action and the result
 
-For a new bug, choose New issue. A title like “Tapping 3D viewer opens a blank page in Safari” gives us a place to start. Paste the full starting URL, your steps and the result. Mention how often it happened, even if it only happened once.
+For a new bug, sign in and choose **New issue**. Give it a title like “Tapping 3D viewer opens a blank page in Safari”. Include the starting URL, device, browser, steps, expected result and what happened. Mention how often it happened, even if it was just once. Remove private details before you submit.
