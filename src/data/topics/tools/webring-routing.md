@@ -5,7 +5,7 @@ description: 'Follow a Next click through the Purdue Hackers Webring, trace a sk
 heading:
   - 'Around'
   - 'the Webring'
-lead: 'Next takes you to the first site ahead of you that’s passing our Webring checks. When your neighbor’s site fails a check, the server looks further around the ring.'
+lead: 'When a site fails its latest check, the Purdue Hackers Webring skips it in both directions. Next takes you to the first available site ahead of you.'
 action:
   label: 'Explore the Webring'
   href: 'https://ring.purduehackers.com/'
@@ -24,14 +24,14 @@ next:
     href: '/publishing/join-webring/'
 ---
 
-### Who picks the destination?
+### Follow the Next link
 
-A member’s Next link points to the [Purdue Hackers Webring](https://ring.purduehackers.com/). Our server uses the site you came from to find your place in the ring. It walks forward until it finds an available neighbor, then sends your browser there.
+A’s Next link points to `ring.purduehackers.com/next`. Our [Webring](https://ring.purduehackers.com/) looks up A in the member list and reads the last check for each site in order. It can send you straight to C without making you wait for B to load.
 
-### What if B comes back?
+### Put B back in the ring
 
-Erase the cross over B. Now start at C and go backwards. Once B passes its checks, Previous takes you to B again. Neither A nor C has to edit a link.
+A site can load just fine and still fail a check if it’s missing a required Webring link. Once B passes again, erase the cross. Try Previous from C. You’re back at B without anyone editing A or C.
 
 ### Give the loop a stopping point
 
-Cross out every site except A. Our [Rust code](https://github.com/purduehackers/webring/blob/master/src/webring.rs) checks at most three other sites in this example. It returns an error if all three fail. If you’re building a ring of your own, try that case before adding more sites.
+Cross out every site except A. In [our Rust code](https://github.com/purduehackers/webring/blob/master/src/webring.rs), `next_page` stops after three other sites in a ring of four. If all three fail, the server returns 503 Service Unavailable. The limit keeps the loop from sending you right back to A.
