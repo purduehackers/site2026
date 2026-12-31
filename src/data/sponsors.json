@@ -41,7 +41,11 @@
     "src": "/logos/roblox-color.svg",
     "url": "https://www.roblox.com"
   },
-  { "name": "Zed", "src": "/logos/zed-color.svg", "url": "https://zed.dev" },
+  {
+    "name": "Zed",
+    "src": "/logos/zed-color.svg",
+    "url": "https://zed.dev"
+  },
   {
     "name": "SpaceXAI",
     "src": "/logos/spacexai-color.svg",
@@ -97,5 +101,37 @@
     "url": "https://duckietown.com",
     "scale": 1.5,
     "brandClip": "inset(0 69% 0 0)"
+  },
+  {
+    "name": "iFixit",
+    "src": "/logos/ifixit-color.svg",
+    "url": "https://www.ifixit.com/"
+  },
+  {
+    "name": "Milwaukee Tool",
+    "src": "/logos/milwaukee-color.svg",
+    "url": "https://www.milwaukeetool.com/"
+  },
+  {
+    "name": "SUNLU",
+    "src": "/logos/sunlu-color.png",
+    "url": "https://www.sunlu.com/"
+  },
+  {
+    "name": "LDO Motion",
+    "src": "/logos/ldo-color.svg",
+    "url": "https://ldomotion.com/"
+  },
+  {
+    "name": "eufyMake",
+    "src": "/logos/eufymake-color.png",
+    "url": "https://www.eufymake.com/",
+    "brandColor": "#ffffff"
+  },
+  {
+    "name": "Digilent (Analog Discovery)",
+    "src": "/logos/digilent-color.png",
+    "url": "https://digilent.com/",
+    "brandClip": "inset(0 80% 0 0)"
   }
 ]

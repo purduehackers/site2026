@@ -156,5 +156,55 @@
     "height": 37,
     "transform": "translate(0em, -0.0104em)",
     "brandClip": "inset(0 69% 0 0)"
+  },
+  {
+    "name": "iFixit",
+    "src": "/logos/ifixit-color.svg",
+    "url": "https://www.ifixit.com/",
+    "width": 89,
+    "height": 27,
+    "transform": null
+  },
+  {
+    "name": "Milwaukee Tool",
+    "src": "/logos/milwaukee-color.svg",
+    "url": "https://www.milwaukeetool.com/",
+    "width": 79,
+    "height": 34,
+    "transform": "translate(0em, 0.0292em)"
+  },
+  {
+    "name": "SUNLU",
+    "src": "/logos/sunlu-color.png",
+    "url": "https://www.sunlu.com/",
+    "width": 102,
+    "height": 23,
+    "transform": "translate(0em, -0.0187em)"
+  },
+  {
+    "name": "LDO Motion",
+    "src": "/logos/ldo-color.svg",
+    "url": "https://ldomotion.com/",
+    "width": 122,
+    "height": 22,
+    "transform": null
+  },
+  {
+    "name": "eufyMake",
+    "src": "/logos/eufymake-color.png",
+    "url": "https://www.eufymake.com/",
+    "width": 118,
+    "height": 25,
+    "transform": null,
+    "brandColor": "#ffffff"
+  },
+  {
+    "name": "Digilent (Analog Discovery)",
+    "src": "/logos/digilent-color.png",
+    "url": "https://digilent.com/",
+    "width": 103,
+    "height": 22,
+    "transform": null,
+    "brandClip": "inset(0 80% 0 0)"
   }
 ]
